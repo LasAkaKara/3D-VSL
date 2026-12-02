@@ -1,0 +1,242 @@
+{
+ "_about": "Reviewed per-take source decisions for multiview3d.fusion_v2.fuse_v2(override=...). exclude = drop that view for the whole take; hold = do not reconstruct. Mirror/hand-swap takes (005912, 001795) and duplicate files are held automatically.",
+ "overrides": {
+  "001008": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "001919": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: arms overhead; left/right: forearms rolled at chest"
+  },
+  "003386": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: different clothing (grey T-shirt vs blue jacket) - another recording"
+  },
+  "004906": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: hand stays low; front/right: hand to mouth"
+  },
+  "012937": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: different clothing and a two-arm overhead action"
+  },
+  "015748": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: different clothing (beige vs white shirt)"
+  },
+  "017844": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "018702": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "019649": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "020892": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: hands at chest; front/left: both hands above head"
+  },
+  "020907": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: two hands at chest; front/left: index finger raised"
+  },
+  "021539": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: one hand overhead; front/right: two hands at face then palms up"
+  },
+  "021542": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: two hands low; front/right: one raised hand"
+  },
+  "021548": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "021549": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: one raised hand; front/right: crossed hands at chest"
+  },
+  "021556": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: one raised hand; front/right: both hands at shoulders"
+  },
+  "021654": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: crossed hands at chest; left/right: one arm overhead"
+  },
+  "021656": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "021661": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: hands up then crossed; left/right: one arm overhead"
+  },
+  "021662": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: one arm overhead; left/right: both arms up to head"
+  },
+  "023246": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "front: crossed hands; left/right: arms spread at waist"
+  },
+  "023417": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: hands low/crossing; front/left: two hands at forehead"
+  },
+  "023421": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023424": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023425": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: fists at chest; front/left: one hand raised by face"
+  },
+  "023681": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023684": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023694": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023700": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: two hands at mouth; front/left: one raised hand"
+  },
+  "023728": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023759": {
+   "action": "exclude",
+   "view": "front",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "023887": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: forearm across chest; front/left: hand to face"
+  },
+  "023936": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: hands at waist; front/left: hand to forehead"
+  },
+  "024025": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "right: raised index finger; front/left: arm swing across chest"
+  },
+  "024027": {
+   "action": "exclude",
+   "view": "right",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "024599": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "visually incompatible action or other recording (2026-11-20 contact sheets)"
+  },
+  "024627": {
+   "action": "exclude",
+   "view": "left",
+   "reason": "left: fists at waist; front/right: salute to forehead"
+  },
+  "022593": {
+   "action": "hold",
+   "reason": "right clip is another recording of the same sign; pose agreement picks the wrong pair"
+  },
+  "023406": {
+   "action": "hold",
+   "reason": "front/right incompatible, front/left unresolved (RECONSTRUCTION_PROBLEM.md)"
+  },
+  "012882": {
+   "action": "hold",
+   "reason": "left shows the same action shifted in time; needs retiming"
+  },
+  "016060": {
+   "action": "hold",
+   "reason": "left shows the same action shifted in time; needs retiming"
+  },
+  "018092": {
+   "action": "hold",
+   "reason": "right shows the same action shifted in time; needs retiming"
+  },
+  "000123": {
+   "action": "hold",
+   "reason": "left shows the same action shifted in time; needs retiming"
+  },
+  "010176": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet"
+  },
+  "015784": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet"
+  },
+  "022277": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet; strong motion disagreement"
+  },
+  "022683": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet; strong motion disagreement"
+  },
+  "023403": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet"
+  },
+  "017820": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet"
+  },
+  "023407": {
+   "action": "hold",
+   "reason": "uncertain on contact sheet; strong motion disagreement"
+  }
+ }
+}

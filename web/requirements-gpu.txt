@@ -1,0 +1,13 @@
+# Isolated CPython 3.13 GPU overlay. Reuse existing pipeline dependencies via .pth.
+onnxruntime-gpu[cuda,cudnn]==1.30.0
+numpy==2.5.3
+flatbuffers==25.12.19
+packaging==26.3
+protobuf==7.36.2
+nvidia-cublas==13.10.1.6
+nvidia-cuda-nvrtc==13.5.37
+nvidia-cuda-runtime==13.5.37
+nvidia-cudnn-cu13==9.28.1.4
+nvidia-cufft==12.5.0.14
+nvidia-curand==10.4.5.25
+nvidia-nvjitlink==13.5.37

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Phone camera · VSL Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/phone-camera.js" defer></script>
+</head>
+<body class="room-app">
+  <header class="site-header">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">v.</span> VSL Studio · phone camera</span>
+  </header>
+  <main class="phone-camera panel">
+    <form id="joinForm" class="input-actions">
+      <label for="code">Code from the Studio page</label>
+      <input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <button class="button" type="submit">Connect camera</button>
+    </form>
+    <video id="preview" autoplay playsinline muted hidden aria-label="Camera preview"></video>
+    <div class="input-actions">
+      <button id="flip" class="button secondary" type="button" hidden>Switch camera</button>
+      <button id="reconnect" class="button secondary" type="button" hidden>Reconnect</button>
+    </div>
+    <p id="status" role="status">Enter the 6-digit code shown under the camera picker on the Studio page.</p>
+    <p id="stats" class="small"></p>
+    <p class="small">Keep this page open and the screen on. Place the phone so your hands, shoulders and hips stay in view.</p>
+  </main>
+</body>
+</html>

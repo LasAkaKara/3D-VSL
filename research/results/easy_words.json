@@ -1,0 +1,3771 @@
+{
+ "scale": 0.05254218727350235,
+ "lists": {
+  "30": [
+   {
+    "word": "Múa",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 9.160430908203125,
+    "report_gap_in_list": 9.199319839477539,
+    "nearest_in_400": "Giới thiệu",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 6,
+    "external_top1": "9/10"
+   },
+   {
+    "word": "Con trâu",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 8.116089820861816,
+    "report_gap_in_list": 8.771142959594727,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 6,
+    "external_top1": "9/11"
+   },
+   {
+    "word": "Nhân viên phục vụ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 7.5943450927734375,
+    "report_gap_in_list": 7.895068168640137,
+    "nearest_in_400": "Nhân viên văn phòng",
+    "nearest_in_list": "Nhân viên văn phòng",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Con dê",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.220804691314697,
+    "report_gap_in_list": 8.962292671203613,
+    "nearest_in_400": "Đá cầu",
+    "nearest_in_list": "Chủ tịch",
+    "report_queries": 7,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Chủ tịch",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.403489112854004,
+    "report_gap_in_list": 9.540103912353516,
+    "nearest_in_400": "Con thỏ",
+    "nearest_in_list": "Con dê",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   },
+   {
+    "word": "Nhân viên văn phòng",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.606012344360352,
+    "report_gap_in_list": 6.606012344360352,
+    "nearest_in_400": "Bận",
+    "nearest_in_list": "Nhân viên phục vụ",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Tháng sáu",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.637357234954834,
+    "report_gap_in_list": 6.368041515350342,
+    "nearest_in_400": "Tháng mười",
+    "nearest_in_list": "Xa",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Áo đầm",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.807692527770996,
+    "report_gap_in_list": 7.448178291320801,
+    "nearest_in_400": "Không cần",
+    "nearest_in_list": "Nhân viên văn phòng",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Phở",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.317294597625732,
+    "report_gap_in_list": 7.293701171875,
+    "nearest_in_400": "Mua bán",
+    "nearest_in_list": "Nồi cơm điện",
+    "report_queries": 6,
+    "external_top1": "2/14"
+   },
+   {
+    "word": "Bóng bàn",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.457053184509277,
+    "report_gap_in_list": 6.616816520690918,
+    "nearest_in_400": "Không nên",
+    "nearest_in_list": "Thay đổi",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Mũ bảo hiểm",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.075277328491211,
+    "report_gap_in_list": 5.6317009925842285,
+    "nearest_in_400": "Bánh tét",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Thể dục (thể thao)",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.123030662536621,
+    "report_gap_in_list": 6.871362209320068,
+    "nearest_in_400": "Thành phố",
+    "nearest_in_list": "Nhân viên phục vụ",
+    "report_queries": 5,
+    "external_top1": ""
+   },
+   {
+    "word": "Mới",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.691335678100586,
+    "report_gap_in_list": 7.05843448638916,
+    "nearest_in_400": "Quả dừa",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   },
+   {
+    "word": "Mùa khô",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.070099830627441,
+    "report_gap_in_list": 4.523096561431885,
+    "nearest_in_400": "Mùa mưa",
+    "nearest_in_list": "Thay đổi",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Bàn phím",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.163430690765381,
+    "report_gap_in_list": 4.467402458190918,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Xa",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.292986869812012,
+    "report_gap_in_list": 4.76688289642334,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 8,
+    "external_top1": ""
+   },
+   {
+    "word": "Bơi lội",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.177446365356445,
+    "report_gap_in_list": 5.374547004699707,
+    "nearest_in_400": "Cái bàn",
+    "nearest_in_list": "Xa",
+    "report_queries": 6,
+    "external_top1": "0/1"
+   },
+   {
+    "word": "Con mèo",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.9313604831695557,
+    "report_gap_in_list": 6.431235313415527,
+    "nearest_in_400": "Sáng tạo",
+    "nearest_in_list": "Siêu thị",
+    "report_queries": 6,
+    "external_top1": "17/21"
+   },
+   {
+    "word": "Nhảy dây",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.4557905197143555,
+    "report_gap_in_list": 9.644643783569336,
+    "nearest_in_400": "Nhẹ",
+    "nearest_in_list": "Bơi lội",
+    "report_queries": 5,
+    "external_top1": "6/7"
+   },
+   {
+    "word": "Máy bay",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.9527981281280518,
+    "report_gap_in_list": 10.231100082397461,
+    "nearest_in_400": "Bia",
+    "nearest_in_list": "Tháng sáu",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Siêu thị",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.451141834259033,
+    "report_gap_in_list": 5.277683258056641,
+    "nearest_in_400": "Chợ",
+    "nearest_in_list": "Xa",
+    "report_queries": 8,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Nồi cơm điện",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.429191589355469,
+    "report_gap_in_list": 5.93288516998291,
+    "nearest_in_400": "Máy giặt",
+    "nearest_in_list": "Nhảy cao",
+    "report_queries": 10,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Phút",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.4658539295196533,
+    "report_gap_in_list": 4.926413536071777,
+    "nearest_in_400": "Cũ",
+    "nearest_in_list": "Nhảy cao",
+    "report_queries": 6,
+    "external_top1": "0/6"
+   },
+   {
+    "word": "Võ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.100081443786621,
+    "report_gap_in_list": 5.410103797912598,
+    "nearest_in_400": "Nhà trọ",
+    "nearest_in_list": "Bóng bàn",
+    "report_queries": 5,
+    "external_top1": ""
+   },
+   {
+    "word": "Buổi tối",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.825451374053955,
+    "report_gap_in_list": 4.401284694671631,
+    "nearest_in_400": "Gần",
+    "nearest_in_list": "Mùa khô",
+    "report_queries": 6,
+    "external_top1": "2/9"
+   },
+   {
+    "word": "Màu xanh lá cây",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.7762436866760254,
+    "report_gap_in_list": 5.180668830871582,
+    "nearest_in_400": "Vợ",
+    "nearest_in_list": "Mũ bảo hiểm",
+    "report_queries": 6,
+    "external_top1": "1/3"
+   },
+   {
+    "word": "Thay đổi",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.8304548263549805,
+    "report_gap_in_list": 3.0559353828430176,
+    "nearest_in_400": "Buổi tối",
+    "nearest_in_list": "Buổi tối",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Nhảy cao",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.3323633670806885,
+    "report_gap_in_list": 4.527170181274414,
+    "nearest_in_400": "Cũ",
+    "nearest_in_list": "Phút",
+    "report_queries": 6,
+    "external_top1": "0/1"
+   },
+   {
+    "word": "Trẻ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.001214027404785,
+    "report_gap_in_list": 4.100378036499023,
+    "nearest_in_400": "Xa",
+    "nearest_in_list": "Xa",
+    "report_queries": 6,
+    "external_top1": "2/12"
+   },
+   {
+    "word": "Ngày Quốc tế Lao động",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.423323154449463,
+    "report_gap_in_list": 8.995307922363281,
+    "nearest_in_400": "Ngày Quốc tế Thiếu nhi",
+    "nearest_in_list": "Phở",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   }
+  ],
+  "50": [
+   {
+    "word": "Múa",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 9.160430908203125,
+    "report_gap_in_list": 9.199319839477539,
+    "nearest_in_400": "Giới thiệu",
+    "nearest_in_list": "Trường Đại học",
+    "report_queries": 6,
+    "external_top1": "9/10"
+   },
+   {
+    "word": "Con trâu",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 8.116089820861816,
+    "report_gap_in_list": 8.771142959594727,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 6,
+    "external_top1": "9/11"
+   },
+   {
+    "word": "Nhân viên phục vụ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 7.5943450927734375,
+    "report_gap_in_list": 7.895068168640137,
+    "nearest_in_400": "Nhân viên văn phòng",
+    "nearest_in_list": "Nhân viên văn phòng",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Con dê",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.220804691314697,
+    "report_gap_in_list": 8.962292671203613,
+    "nearest_in_400": "Đá cầu",
+    "nearest_in_list": "Chủ tịch",
+    "report_queries": 7,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Chủ tịch",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.403489112854004,
+    "report_gap_in_list": 6.908603191375732,
+    "nearest_in_400": "Con thỏ",
+    "nearest_in_list": "Con thỏ",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   },
+   {
+    "word": "Nhân viên văn phòng",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.606012344360352,
+    "report_gap_in_list": 6.606012344360352,
+    "nearest_in_400": "Bận",
+    "nearest_in_list": "Trường Đại học",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Tháng sáu",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.637357234954834,
+    "report_gap_in_list": 6.368041515350342,
+    "nearest_in_400": "Tháng mười",
+    "nearest_in_list": "Xa",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Áo đầm",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.807692527770996,
+    "report_gap_in_list": 5.807692527770996,
+    "nearest_in_400": "Không cần",
+    "nearest_in_list": "Không cần",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Phở",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.317294597625732,
+    "report_gap_in_list": 5.745924949645996,
+    "nearest_in_400": "Mua bán",
+    "nearest_in_list": "Mua bán",
+    "report_queries": 6,
+    "external_top1": "2/14"
+   },
+   {
+    "word": "Bóng bàn",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.457053184509277,
+    "report_gap_in_list": 6.616816520690918,
+    "nearest_in_400": "Không nên",
+    "nearest_in_list": "Thay đổi",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Mũ bảo hiểm",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.075277328491211,
+    "report_gap_in_list": 5.6317009925842285,
+    "nearest_in_400": "Bánh tét",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Thể dục (thể thao)",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 6.123030662536621,
+    "report_gap_in_list": 6.871362209320068,
+    "nearest_in_400": "Thành phố",
+    "nearest_in_list": "Nhân viên phục vụ",
+    "report_queries": 5,
+    "external_top1": ""
+   },
+   {
+    "word": "Mới",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 5.691335678100586,
+    "report_gap_in_list": 6.103151321411133,
+    "nearest_in_400": "Quả dừa",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   },
+   {
+    "word": "Mùa khô",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.070099830627441,
+    "report_gap_in_list": 4.523096561431885,
+    "nearest_in_400": "Mùa mưa",
+    "nearest_in_list": "Thay đổi",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Bàn phím",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.163430690765381,
+    "report_gap_in_list": 4.467402458190918,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Xa",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.292986869812012,
+    "report_gap_in_list": 4.76688289642334,
+    "nearest_in_400": "Trẻ",
+    "nearest_in_list": "Trẻ",
+    "report_queries": 8,
+    "external_top1": ""
+   },
+   {
+    "word": "Bơi lội",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.177446365356445,
+    "report_gap_in_list": 5.374547004699707,
+    "nearest_in_400": "Cái bàn",
+    "nearest_in_list": "Xa",
+    "report_queries": 6,
+    "external_top1": "0/1"
+   },
+   {
+    "word": "Con mèo",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.9313604831695557,
+    "report_gap_in_list": 6.431235313415527,
+    "nearest_in_400": "Sáng tạo",
+    "nearest_in_list": "Siêu thị",
+    "report_queries": 6,
+    "external_top1": "17/21"
+   },
+   {
+    "word": "Nhảy dây",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.4557905197143555,
+    "report_gap_in_list": 9.644643783569336,
+    "nearest_in_400": "Nhẹ",
+    "nearest_in_list": "Bơi lội",
+    "report_queries": 5,
+    "external_top1": "6/7"
+   },
+   {
+    "word": "Máy bay",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.9527981281280518,
+    "report_gap_in_list": 9.082571983337402,
+    "nearest_in_400": "Bia",
+    "nearest_in_list": "Trường Đại học",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Siêu thị",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.451141834259033,
+    "report_gap_in_list": 5.277683258056641,
+    "nearest_in_400": "Chợ",
+    "nearest_in_list": "Xa",
+    "report_queries": 8,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Nồi cơm điện",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.429191589355469,
+    "report_gap_in_list": 5.352252006530762,
+    "nearest_in_400": "Máy giặt",
+    "nearest_in_list": "Nhảy cao",
+    "report_queries": 10,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Phút",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.4658539295196533,
+    "report_gap_in_list": 3.909749746322632,
+    "nearest_in_400": "Cũ",
+    "nearest_in_list": "Cũ",
+    "report_queries": 6,
+    "external_top1": "0/6"
+   },
+   {
+    "word": "Võ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.100081443786621,
+    "report_gap_in_list": 5.410103797912598,
+    "nearest_in_400": "Nhà trọ",
+    "nearest_in_list": "Mua bán",
+    "report_queries": 5,
+    "external_top1": ""
+   },
+   {
+    "word": "Buổi tối",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.825451374053955,
+    "report_gap_in_list": 4.401284694671631,
+    "nearest_in_400": "Gần",
+    "nearest_in_list": "Mùa khô",
+    "report_queries": 6,
+    "external_top1": "2/9"
+   },
+   {
+    "word": "Màu xanh lá cây",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.7762436866760254,
+    "report_gap_in_list": 5.153420448303223,
+    "nearest_in_400": "Vợ",
+    "nearest_in_list": "Mũ bảo hiểm",
+    "report_queries": 6,
+    "external_top1": "1/3"
+   },
+   {
+    "word": "Thay đổi",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.8304548263549805,
+    "report_gap_in_list": 3.0559353828430176,
+    "nearest_in_400": "Buổi tối",
+    "nearest_in_list": "Buổi tối",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Nhảy cao",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.3323633670806885,
+    "report_gap_in_list": 3.3340492248535156,
+    "nearest_in_400": "Cũ",
+    "nearest_in_list": "Cũ",
+    "report_queries": 6,
+    "external_top1": "0/1"
+   },
+   {
+    "word": "Trẻ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.001214027404785,
+    "report_gap_in_list": 4.001214027404785,
+    "nearest_in_400": "Xa",
+    "nearest_in_list": "Xa",
+    "report_queries": 6,
+    "external_top1": "2/12"
+   },
+   {
+    "word": "Ngày Quốc tế Lao động",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 4.423323154449463,
+    "report_gap_in_list": 4.542642116546631,
+    "nearest_in_400": "Ngày Quốc tế Thiếu nhi",
+    "nearest_in_list": "Ngày Quốc tế Phụ nữ",
+    "report_queries": 6,
+    "external_top1": "2/3"
+   },
+   {
+    "word": "Cũ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.9189417362213135,
+    "report_gap_in_list": 3.909608840942383,
+    "nearest_in_400": "Quả địa cầu",
+    "nearest_in_list": "Phút",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Quả đu đủ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.1055445671081543,
+    "report_gap_in_list": 4.744187355041504,
+    "nearest_in_400": "Ốm",
+    "nearest_in_list": "Đọc",
+    "report_queries": 6,
+    "external_top1": "0/3"
+   },
+   {
+    "word": "Diễn viên",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.8457727432250977,
+    "report_gap_in_list": 5.65458345413208,
+    "nearest_in_400": "Công viên",
+    "nearest_in_list": "Không cần",
+    "report_queries": 9,
+    "external_top1": ""
+   },
+   {
+    "word": "Ngày Nhà giáo Việt Nam",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.844852924346924,
+    "report_gap_in_list": 2.885967254638672,
+    "nearest_in_400": "Ngày Quốc tế Phụ nữ",
+    "nearest_in_list": "Ngày Quốc tế Phụ nữ",
+    "report_queries": 12,
+    "external_top1": "2/2"
+   },
+   {
+    "word": "Trà",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.884183406829834,
+    "report_gap_in_list": 5.377481460571289,
+    "nearest_in_400": "Sữa",
+    "nearest_in_list": "Nồi cơm điện",
+    "report_queries": 6,
+    "external_top1": "9/19"
+   },
+   {
+    "word": "Đọc",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.1574771404266357,
+    "report_gap_in_list": 5.178762435913086,
+    "nearest_in_400": "Bánh bao",
+    "nearest_in_list": "Màu xanh lá cây",
+    "report_queries": 6,
+    "external_top1": "0/10"
+   },
+   {
+    "word": "Tháng ba",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.9059951305389404,
+    "report_gap_in_list": 6.259880065917969,
+    "nearest_in_400": "Tháng tư",
+    "nearest_in_list": "Tường",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Xe máy",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.500702381134033,
+    "report_gap_in_list": 3.3058156967163086,
+    "nearest_in_400": "Điền kinh",
+    "nearest_in_list": "Siêu thị",
+    "report_queries": 6,
+    "external_top1": "12/24"
+   },
+   {
+    "word": "Không cần",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.211158037185669,
+    "report_gap_in_list": 4.181236267089844,
+    "nearest_in_400": "Dừng lại",
+    "nearest_in_list": "Tường",
+    "report_queries": 6,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Giáng sinh",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.254995346069336,
+    "report_gap_in_list": 6.676175117492676,
+    "nearest_in_400": "Mát mẻ",
+    "nearest_in_list": "Nồi cơm điện",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Buổi trưa",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.9589762687683105,
+    "report_gap_in_list": 4.197563171386719,
+    "nearest_in_400": "Quạt (đứng)",
+    "nearest_in_list": "Tường",
+    "report_queries": 6,
+    "external_top1": "7/9"
+   },
+   {
+    "word": "Trường Đại học",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.612478256225586,
+    "report_gap_in_list": 2.797481060028076,
+    "nearest_in_400": "Dụng cụ học tập",
+    "nearest_in_list": "Dụng cụ học tập",
+    "report_queries": 10,
+    "external_top1": ""
+   },
+   {
+    "word": "Mua bán",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.323364734649658,
+    "report_gap_in_list": 3.1487855911254883,
+    "nearest_in_400": "Xe đạp",
+    "nearest_in_list": "Nhảy cao",
+    "report_queries": 6,
+    "external_top1": "1/1"
+   },
+   {
+    "word": "Ngày Quốc tế Phụ nữ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.686156749725342,
+    "report_gap_in_list": 3.057431221008301,
+    "nearest_in_400": "Ngày Quốc tế Thiếu nhi",
+    "nearest_in_list": "Ngày Nhà giáo Việt Nam",
+    "report_queries": 8,
+    "external_top1": ""
+   },
+   {
+    "word": "Dụng cụ học tập",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.512986183166504,
+    "report_gap_in_list": 2.512986183166504,
+    "nearest_in_400": "Trường Đại học",
+    "nearest_in_list": "Trường Đại học",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Tường",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.5096445083618164,
+    "report_gap_in_list": 2.9296560287475586,
+    "nearest_in_400": "Cháu",
+    "nearest_in_list": "Buổi trưa",
+    "report_queries": 11,
+    "external_top1": "7/9"
+   },
+   {
+    "word": "Con thỏ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.4817557334899902,
+    "report_gap_in_list": 5.103588104248047,
+    "nearest_in_400": "Gội đầu",
+    "nearest_in_list": "Buổi tối",
+    "report_queries": 6,
+    "external_top1": "0/1"
+   },
+   {
+    "word": "Chụp hình",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.508148670196533,
+    "report_gap_in_list": 4.606180667877197,
+    "nearest_in_400": "Cắm trại",
+    "nearest_in_list": "Phút",
+    "report_queries": 7,
+    "external_top1": ""
+   },
+   {
+    "word": "Bảo vệ",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 3.0651907920837402,
+    "report_gap_in_list": 5.853516578674316,
+    "nearest_in_400": "Thái Lan",
+    "nearest_in_list": "Nhảy dây",
+    "report_queries": 6,
+    "external_top1": ""
+   },
+   {
+    "word": "Nông dân",
+    "tune_top1": 1.0,
+    "report_top1_all400": 1.0,
+    "report_top1_in_list": 1.0,
+    "report_gap_all400": 2.604722023010254,
+    "report_gap_in_list": 3.7951040267944336,
+    "nearest_in_400": "Viên phấn",
+    "nearest_in_list": "Cũ",
+    "report_queries": 6,
+    "external_top1": "0/9"
+   }
+  ]
+ },
+ "all_words": [
+  {
+   "word": "Múa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 9.160430908203125,
+   "nearest": "Giới thiệu"
+  },
+  {
+   "word": "Con trâu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 8.116089820861816,
+   "nearest": "Trẻ"
+  },
+  {
+   "word": "Nhân viên phục vụ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 7.5943450927734375,
+   "nearest": "Nhân viên văn phòng"
+  },
+  {
+   "word": "Con dê",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 6.220804691314697,
+   "nearest": "Đá cầu"
+  },
+  {
+   "word": "Chủ tịch",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 6.403489112854004,
+   "nearest": "Con thỏ"
+  },
+  {
+   "word": "Nhân viên văn phòng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 6.606012344360352,
+   "nearest": "Bận"
+  },
+  {
+   "word": "Tháng sáu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.637357234954834,
+   "nearest": "Tháng mười"
+  },
+  {
+   "word": "Áo đầm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.807692527770996,
+   "nearest": "Không cần"
+  },
+  {
+   "word": "Phở",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.317294597625732,
+   "nearest": "Mua bán"
+  },
+  {
+   "word": "Bóng bàn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.457053184509277,
+   "nearest": "Không nên"
+  },
+  {
+   "word": "Mũ bảo hiểm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.075277328491211,
+   "nearest": "Bánh tét"
+  },
+  {
+   "word": "Thể dục (thể thao)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 6.123030662536621,
+   "nearest": "Thành phố"
+  },
+  {
+   "word": "Mới",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 5.691335678100586,
+   "nearest": "Quả dừa"
+  },
+  {
+   "word": "Mùa khô",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.070099830627441,
+   "nearest": "Mùa mưa"
+  },
+  {
+   "word": "Bàn phím",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.163430690765381,
+   "nearest": "Trẻ"
+  },
+  {
+   "word": "Xa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.292986869812012,
+   "nearest": "Trẻ"
+  },
+  {
+   "word": "Bơi lội",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.177446365356445,
+   "nearest": "Cái bàn"
+  },
+  {
+   "word": "Con mèo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.9313604831695557,
+   "nearest": "Sáng tạo"
+  },
+  {
+   "word": "Nhảy dây",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.4557905197143555,
+   "nearest": "Nhẹ"
+  },
+  {
+   "word": "Máy bay",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.9527981281280518,
+   "nearest": "Bia"
+  },
+  {
+   "word": "Siêu thị",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.451141834259033,
+   "nearest": "Chợ"
+  },
+  {
+   "word": "Nồi cơm điện",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.429191589355469,
+   "nearest": "Máy giặt"
+  },
+  {
+   "word": "Phút",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.4658539295196533,
+   "nearest": "Cũ"
+  },
+  {
+   "word": "Võ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.100081443786621,
+   "nearest": "Nhà trọ"
+  },
+  {
+   "word": "Buổi tối",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.825451374053955,
+   "nearest": "Gần"
+  },
+  {
+   "word": "Màu xanh lá cây",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.7762436866760254,
+   "nearest": "Vợ"
+  },
+  {
+   "word": "Thay đổi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.8304548263549805,
+   "nearest": "Buổi tối"
+  },
+  {
+   "word": "Nhảy cao",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.3323633670806885,
+   "nearest": "Cũ"
+  },
+  {
+   "word": "Trẻ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.001214027404785,
+   "nearest": "Xa"
+  },
+  {
+   "word": "Ngày Quốc tế Lao động",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 4.423323154449463,
+   "nearest": "Ngày Quốc tế Thiếu nhi"
+  },
+  {
+   "word": "Cũ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9189417362213135,
+   "nearest": "Quả địa cầu"
+  },
+  {
+   "word": "Quả đu đủ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.1055445671081543,
+   "nearest": "Ốm"
+  },
+  {
+   "word": "Diễn viên",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.8457727432250977,
+   "nearest": "Công viên"
+  },
+  {
+   "word": "Ngày Nhà giáo Việt Nam",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.844852924346924,
+   "nearest": "Ngày Quốc tế Phụ nữ"
+  },
+  {
+   "word": "Trà",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.884183406829834,
+   "nearest": "Sữa"
+  },
+  {
+   "word": "Đọc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.1574771404266357,
+   "nearest": "Bánh bao"
+  },
+  {
+   "word": "Tháng ba",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9059951305389404,
+   "nearest": "Tháng tư"
+  },
+  {
+   "word": "Xe máy",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.500702381134033,
+   "nearest": "Điền kinh"
+  },
+  {
+   "word": "Không cần",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.211158037185669,
+   "nearest": "Dừng lại"
+  },
+  {
+   "word": "Giáng sinh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.254995346069336,
+   "nearest": "Mát mẻ"
+  },
+  {
+   "word": "Buổi trưa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9589762687683105,
+   "nearest": "Quạt (đứng)"
+  },
+  {
+   "word": "Trường Đại học",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.612478256225586,
+   "nearest": "Dụng cụ học tập"
+  },
+  {
+   "word": "Mua bán",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.323364734649658,
+   "nearest": "Xe đạp"
+  },
+  {
+   "word": "Ngày Quốc tế Phụ nữ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.686156749725342,
+   "nearest": "Ngày Quốc tế Thiếu nhi"
+  },
+  {
+   "word": "Dụng cụ học tập",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.512986183166504,
+   "nearest": "Trường Đại học"
+  },
+  {
+   "word": "Tường",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.5096445083618164,
+   "nearest": "Cháu"
+  },
+  {
+   "word": "Con thỏ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.4817557334899902,
+   "nearest": "Gội đầu"
+  },
+  {
+   "word": "Chụp hình",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.508148670196533,
+   "nearest": "Cắm trại"
+  },
+  {
+   "word": "Bảo vệ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.0651907920837402,
+   "nearest": "Thái Lan"
+  },
+  {
+   "word": "Nông dân",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.604722023010254,
+   "nearest": "Viên phấn"
+  },
+  {
+   "word": "Kính lúp",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.1102066040039062,
+   "nearest": "Ngân hàng"
+  },
+  {
+   "word": "Cái nồi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.7404587268829346,
+   "nearest": "Mạnh"
+  },
+  {
+   "word": "Bình minh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.556851387023926,
+   "nearest": "Quạt (đứng)"
+  },
+  {
+   "word": "Học sinh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.225642681121826,
+   "nearest": "Ghét"
+  },
+  {
+   "word": "Quần đùi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9039509296417236,
+   "nearest": "Cái quần"
+  },
+  {
+   "word": "Đồ buộc tóc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.839491844177246,
+   "nearest": "Gối (đầu)"
+  },
+  {
+   "word": "Tham lam",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.232280731201172,
+   "nearest": "Nhanh"
+  },
+  {
+   "word": "Quả dừa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.510286331176758,
+   "nearest": "Mới"
+  },
+  {
+   "word": "Hiệu trưởng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.3257875442504883,
+   "nearest": "Trường học"
+  },
+  {
+   "word": "Đúng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.255424976348877,
+   "nearest": "Nước"
+  },
+  {
+   "word": "Xe đạp",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.0359456539154053,
+   "nearest": "Chợ"
+  },
+  {
+   "word": "Trung thu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8725268840789795,
+   "nearest": "Cái chảo"
+  },
+  {
+   "word": "Mát mẻ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.458639621734619,
+   "nearest": "Làm bài tập"
+  },
+  {
+   "word": "Giặt đồ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.124528169631958,
+   "nearest": "Quả bơ"
+  },
+  {
+   "word": "Vâng lời",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.5794308185577393,
+   "nearest": "Không nghe lời"
+  },
+  {
+   "word": "Bóng chuyền",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.5933640003204346,
+   "nearest": "Cái nồi"
+  },
+  {
+   "word": "Đá cầu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.993398666381836,
+   "nearest": "Bánh tét"
+  },
+  {
+   "word": "Hay (khen)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.578218698501587,
+   "nearest": "Thứ sáu"
+  },
+  {
+   "word": "Cầu lông",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.2816128730773926,
+   "nearest": "Gội đầu"
+  },
+  {
+   "word": "Quả chuối",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.0859293937683105,
+   "nearest": "Quả bơ"
+  },
+  {
+   "word": "Hài hước",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.1858232021331787,
+   "nearest": "Mập"
+  },
+  {
+   "word": "Quả địa cầu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.7080883979797363,
+   "nearest": "Cũ"
+  },
+  {
+   "word": "Họ hàng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.176237106323242,
+   "nearest": "Yên tĩnh"
+  },
+  {
+   "word": "Trễ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7892956733703613,
+   "nearest": "Trung Quốc"
+  },
+  {
+   "word": "Chợ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.8785181045532227,
+   "nearest": "Xe đạp"
+  },
+  {
+   "word": "Cảm thấy",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8271088600158691,
+   "nearest": "Dơ"
+  },
+  {
+   "word": "Mùa mưa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8161300420761108,
+   "nearest": "Mưa"
+  },
+  {
+   "word": "Màu cam",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6311033964157104,
+   "nearest": "Tàu hỏa"
+  },
+  {
+   "word": "Kẹo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.9333322048187256,
+   "nearest": "Dây chuyền"
+  },
+  {
+   "word": "Bóng rổ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.8330750465393066,
+   "nearest": "Buổi sáng"
+  },
+  {
+   "word": "Trung Quốc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7951281070709229,
+   "nearest": "Rẻ"
+  },
+  {
+   "word": "Hoàng hôn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.5020182132720947,
+   "nearest": "Công viên"
+  },
+  {
+   "word": "Cao (người)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.366044759750366,
+   "nearest": "Hư"
+  },
+  {
+   "word": "Bánh xèo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.889113187789917,
+   "nearest": "Quả bơ"
+  },
+  {
+   "word": "Dép",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.437091112136841,
+   "nearest": "Chăm chỉ"
+  },
+  {
+   "word": "Ấm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.013423442840576,
+   "nearest": "Tàu hỏa"
+  },
+  {
+   "word": "Nhà sách",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8086607456207275,
+   "nearest": "Nhà trọ"
+  },
+  {
+   "word": "Mũ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6124520301818848,
+   "nearest": "Cái đèn"
+  },
+  {
+   "word": "Xin",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7686169147491455,
+   "nearest": "Thú vị"
+  },
+  {
+   "word": "Ngày Quốc tế Thiếu nhi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8613982200622559,
+   "nearest": "Ngày Quốc tế Lao động"
+  },
+  {
+   "word": "Kế toán",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7126965522766113,
+   "nearest": "Cảm ơn"
+  },
+  {
+   "word": "Con bò",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.238089084625244,
+   "nearest": "Đầu bếp"
+  },
+  {
+   "word": "Nói chuyện",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.0910580158233643,
+   "nearest": "Tháng"
+  },
+  {
+   "word": "Giới thiệu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.9682955741882324,
+   "nearest": "Trường học"
+  },
+  {
+   "word": "Nghỉ ngơi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6213324069976807,
+   "nearest": "Thịt"
+  },
+  {
+   "word": "Rửa mặt",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4807424545288086,
+   "nearest": "Cảm ơn"
+  },
+  {
+   "word": "Màu xanh da trời",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.2462730407714844,
+   "nearest": "Từ chối"
+  },
+  {
+   "word": "Tàu hỏa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5872249603271484,
+   "nearest": "Màu cam"
+  },
+  {
+   "word": "Tháng mười hai",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9866058826446533,
+   "nearest": "Tháng hai"
+  },
+  {
+   "word": "Bóng đá",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.0959417819976807,
+   "nearest": "Giờ"
+  },
+  {
+   "word": "Sữa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6871124505996704,
+   "nearest": "Trà"
+  },
+  {
+   "word": "Khăn quàng cổ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.9878642559051514,
+   "nearest": "Trường học"
+  },
+  {
+   "word": "Quen",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.376326084136963,
+   "nearest": "Trung Quốc"
+  },
+  {
+   "word": "Bệnh viện",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5008100271224976,
+   "nearest": "Bác sĩ"
+  },
+  {
+   "word": "Thành phố",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 3.022752285003662,
+   "nearest": "Cháu"
+  },
+  {
+   "word": "Thái Lan",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3693180084228516,
+   "nearest": "Lười biếng"
+  },
+  {
+   "word": "Cảm ơn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.420938491821289,
+   "nearest": "Sách"
+  },
+  {
+   "word": "Con chó",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.452378273010254,
+   "nearest": "Gối (đầu)"
+  },
+  {
+   "word": "Thước kẻ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3614275455474854,
+   "nearest": "Buổi chiều"
+  },
+  {
+   "word": "Chồng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4938769340515137,
+   "nearest": "Vợ"
+  },
+  {
+   "word": "Máy giặt",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.9311535358428955,
+   "nearest": "Trà"
+  },
+  {
+   "word": "Ngân hàng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6031864881515503,
+   "nearest": "Nhà trọ"
+  },
+  {
+   "word": "Ngày",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.776341438293457,
+   "nearest": "Có"
+  },
+  {
+   "word": "Dừng lại",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5511999130249023,
+   "nearest": "Tủ lạnh"
+  },
+  {
+   "word": "Hy vọng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4122636318206787,
+   "nearest": "Hiền"
+  },
+  {
+   "word": "Con rùa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.0642547607421875,
+   "nearest": "Trực thăng"
+  },
+  {
+   "word": "Vợ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1975829601287842,
+   "nearest": "Chồng"
+  },
+  {
+   "word": "Mập",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.0407333374023438,
+   "nearest": "Tham lam"
+  },
+  {
+   "word": "Làm bài tập",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.243361473083496,
+   "nearest": "Mưa"
+  },
+  {
+   "word": "Nấu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5668338537216187,
+   "nearest": "Cà phê"
+  },
+  {
+   "word": "Xấu (người)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8233859539031982,
+   "nearest": "Bia"
+  },
+  {
+   "word": "Cần",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.595573902130127,
+   "nearest": "Dụng cụ học tập"
+  },
+  {
+   "word": "Trường học",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.089404821395874,
+   "nearest": "Giới thiệu"
+  },
+  {
+   "word": "Cháu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8189187049865723,
+   "nearest": "Tivi"
+  },
+  {
+   "word": "Dở",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4208990335464478,
+   "nearest": "Nhật Bản"
+  },
+  {
+   "word": "Giúp đỡ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5696349143981934,
+   "nearest": "Nghèo"
+  },
+  {
+   "word": "Việt Nam",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1760954856872559,
+   "nearest": "Chú"
+  },
+  {
+   "word": "Mì gói",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.38950514793396,
+   "nearest": "Điện thoại"
+  },
+  {
+   "word": "Tháng mười một",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4529476165771484,
+   "nearest": "Tháng mười"
+  },
+  {
+   "word": "Tốt bụng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1445012092590332,
+   "nearest": "Khoe khoang"
+  },
+  {
+   "word": "Nhà trọ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0838444232940674,
+   "nearest": "Nhà hàng"
+  },
+  {
+   "word": "Công ty",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.8916544914245605,
+   "nearest": "Quả đào"
+  },
+  {
+   "word": "Trực thăng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.149391770362854,
+   "nearest": "Gọi"
+  },
+  {
+   "word": "Viên phấn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6681381464004517,
+   "nearest": "Cũ"
+  },
+  {
+   "word": "Ngon miệng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.438990831375122,
+   "nearest": "Hư"
+  },
+  {
+   "word": "Sáng tạo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.286258578300476,
+   "nearest": "Buổi sáng"
+  },
+  {
+   "word": "Cao (đồ vật)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6866073608398438,
+   "nearest": "Thời tiết"
+  },
+  {
+   "word": "Mệt",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2153069972991943,
+   "nearest": "Con trai"
+  },
+  {
+   "word": "Năm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.841472864151001,
+   "nearest": "Ô tô"
+  },
+  {
+   "word": "Cái chảo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.2368674278259277,
+   "nearest": "Trung thu"
+  },
+  {
+   "word": "Quán cà phê",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1257917881011963,
+   "nearest": "Bánh chưng"
+  },
+  {
+   "word": "Quạt (đứng)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4833241701126099,
+   "nearest": "Ghét"
+  },
+  {
+   "word": "Chủ nhật",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7716434001922607,
+   "nearest": "Làm việc"
+  },
+  {
+   "word": "Cái ghế",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1315207481384277,
+   "nearest": "Gội đầu"
+  },
+  {
+   "word": "Phơi đồ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.9435280561447144,
+   "nearest": "Con chó"
+  },
+  {
+   "word": "Gội đầu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2009097337722778,
+   "nearest": "Mưa"
+  },
+  {
+   "word": "Không quen",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4405449628829956,
+   "nearest": "Gió"
+  },
+  {
+   "word": "Đi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4440897703170776,
+   "nearest": "Có"
+  },
+  {
+   "word": "Con trai",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9759852886199951,
+   "nearest": "Mệt"
+  },
+  {
+   "word": "Điền kinh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3466544151306152,
+   "nearest": "Xe máy"
+  },
+  {
+   "word": "Thời gian",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.5443451404571533,
+   "nearest": "Tủ lạnh"
+  },
+  {
+   "word": "Kẹp tóc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.6772089004516602,
+   "nearest": "Xấu (người)"
+  },
+  {
+   "word": "Máy điều hòa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.193130373954773,
+   "nearest": "Thịt"
+  },
+  {
+   "word": "Đậm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.597264051437378,
+   "nearest": "Không nên"
+  },
+  {
+   "word": "Cung cấp",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1914193630218506,
+   "nearest": "Quạt (đứng)"
+  },
+  {
+   "word": "Mùa xuân",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.680700421333313,
+   "nearest": "Quả mận"
+  },
+  {
+   "word": "Quả mận",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0281023979187012,
+   "nearest": "Con rùa"
+  },
+  {
+   "word": "Ghét",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9551432132720947,
+   "nearest": "Đau"
+  },
+  {
+   "word": "Đẹp (người)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3478525876998901,
+   "nearest": "Yếu"
+  },
+  {
+   "word": "Xấu (vật)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.352529764175415,
+   "nearest": "Đẹp (vật)"
+  },
+  {
+   "word": "Khoe khoang",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1411640644073486,
+   "nearest": "Tốt bụng"
+  },
+  {
+   "word": "Gạo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0759131908416748,
+   "nearest": "Trung thu"
+  },
+  {
+   "word": "Chậm chạp",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3037787675857544,
+   "nearest": "Yên tĩnh"
+  },
+  {
+   "word": "Buổi sáng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.7875076532363892,
+   "nearest": "Sáng tạo"
+  },
+  {
+   "word": "Luật sư",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9453733563423157,
+   "nearest": "Gạo"
+  },
+  {
+   "word": "Cái cửa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3695987462997437,
+   "nearest": "Con mèo"
+  },
+  {
+   "word": "Dì",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.158117413520813,
+   "nearest": "Yêu thương"
+  },
+  {
+   "word": "Dây chuyền",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2716189622879028,
+   "nearest": "Mền"
+  },
+  {
+   "word": "Buổi chiều",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.335150957107544,
+   "nearest": "Thước kẻ"
+  },
+  {
+   "word": "Tham ăn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1916003227233887,
+   "nearest": "Nói chuyện"
+  },
+  {
+   "word": "Dỗi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8554804921150208,
+   "nearest": "Ngon miệng"
+  },
+  {
+   "word": "Xe buýt",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8954648971557617,
+   "nearest": "Taxi"
+  },
+  {
+   "word": "Tháng tư",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9612973928451538,
+   "nearest": "Tháng năm"
+  },
+  {
+   "word": "Máy chiếu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4450550079345703,
+   "nearest": "Công viên"
+  },
+  {
+   "word": "Y tá",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0712065696716309,
+   "nearest": "Màu xanh da trời"
+  },
+  {
+   "word": "Ốm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0217039585113525,
+   "nearest": "Vòng tay"
+  },
+  {
+   "word": "Ô tô",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1642727851867676,
+   "nearest": "Phở"
+  },
+  {
+   "word": "Tắm rửa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.98249751329422,
+   "nearest": "Không quen"
+  },
+  {
+   "word": "Tivi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0243282318115234,
+   "nearest": "Từ chối"
+  },
+  {
+   "word": "Gối (đầu)",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1617202758789062,
+   "nearest": "Đồ buộc tóc"
+  },
+  {
+   "word": "Ba lô",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9102573394775391,
+   "nearest": "Cứng"
+  },
+  {
+   "word": "Khỏe",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8365098834037781,
+   "nearest": "Tham ăn"
+  },
+  {
+   "word": "Tỉnh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2483150959014893,
+   "nearest": "Họ hàng"
+  },
+  {
+   "word": "Thời tiết",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.4512649774551392,
+   "nearest": "Cao (đồ vật)"
+  },
+  {
+   "word": "Dũng cảm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 2.237816572189331,
+   "nearest": "Mỹ"
+  },
+  {
+   "word": "Thịt",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8793385028839111,
+   "nearest": "Đồng hồ đeo tay"
+  },
+  {
+   "word": "Bia",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2424004077911377,
+   "nearest": "Xấu (người)"
+  },
+  {
+   "word": "Chạy",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1555910110473633,
+   "nearest": "Ô tô"
+  },
+  {
+   "word": "Tết Âm lịch",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8103083372116089,
+   "nearest": "Mua bán"
+  },
+  {
+   "word": "Khám bệnh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6542043685913086,
+   "nearest": "Yếu"
+  },
+  {
+   "word": "Màu đen",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6332655549049377,
+   "nearest": "Nói"
+  },
+  {
+   "word": "Bún",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.7036881446838379,
+   "nearest": "Cái kéo"
+  },
+  {
+   "word": "Hư",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.7437006235122681,
+   "nearest": "Y tá"
+  },
+  {
+   "word": "Gió",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1092318296432495,
+   "nearest": "Ca sĩ"
+  },
+  {
+   "word": "Yếu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8424177765846252,
+   "nearest": "Khám bệnh"
+  },
+  {
+   "word": "Đầu bếp",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.334073543548584,
+   "nearest": "Con bò"
+  },
+  {
+   "word": "Vòng tay",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.981520414352417,
+   "nearest": "Cháu"
+  },
+  {
+   "word": "Giây",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.348862886428833,
+   "nearest": "Đọc"
+  },
+  {
+   "word": "Rẻ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.7629150152206421,
+   "nearest": "Có"
+  },
+  {
+   "word": "Laptop",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.2716407775878906,
+   "nearest": "Rạp chiếu phim"
+  },
+  {
+   "word": "Lễ tân",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1153783798217773,
+   "nearest": "Bánh tét"
+  },
+  {
+   "word": "Cứng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8150947093963623,
+   "nearest": "Chật"
+  },
+  {
+   "word": "Khó",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8617537021636963,
+   "nearest": "Khám bệnh"
+  },
+  {
+   "word": "Hứa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5249058604240417,
+   "nearest": "Nói"
+  },
+  {
+   "word": "Mềm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8922193646430969,
+   "nearest": "Quả đào"
+  },
+  {
+   "word": "Bảng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8199105262756348,
+   "nearest": "Con chó"
+  },
+  {
+   "word": "Tháng bảy",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.8481292128562927,
+   "nearest": "Tháng một"
+  },
+  {
+   "word": "Con gái",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9771804809570312,
+   "nearest": "Ông nội"
+  },
+  {
+   "word": "Mỹ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.3744773864746094,
+   "nearest": "Thư ký"
+  },
+  {
+   "word": "Chìa khóa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5768293142318726,
+   "nearest": "Tắm rửa"
+  },
+  {
+   "word": "Hiền",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5785923600196838,
+   "nearest": "Hy vọng"
+  },
+  {
+   "word": "Lười biếng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.4399000406265259,
+   "nearest": "Thái Lan"
+  },
+  {
+   "word": "Xe tải",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.7782292366027832,
+   "nearest": "Công viên"
+  },
+  {
+   "word": "Nhà hàng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6942059993743896,
+   "nearest": "Nhà trọ"
+  },
+  {
+   "word": "Áo sơ mi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.4046176075935364,
+   "nearest": "Chơi cờ"
+  },
+  {
+   "word": "Yêu thương",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5131609439849854,
+   "nearest": "Rượu"
+  },
+  {
+   "word": "Rộng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0759055614471436,
+   "nearest": "Dài"
+  },
+  {
+   "word": "Tháng tám",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6157680749893188,
+   "nearest": "Tháng hai"
+  },
+  {
+   "word": "Nước",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5401911735534668,
+   "nearest": "Ướt"
+  },
+  {
+   "word": "Hôi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.4516257047653198,
+   "nearest": "Xấu (vật)"
+  },
+  {
+   "word": "Tủ lạnh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9609603881835938,
+   "nearest": "Dừng lại"
+  },
+  {
+   "word": "Giờ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1135449409484863,
+   "nearest": "Bắt buộc"
+  },
+  {
+   "word": "Mùa thu",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6070907115936279,
+   "nearest": "Ngoan"
+  },
+  {
+   "word": "Đồng ý",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.4539056718349457,
+   "nearest": "Có"
+  },
+  {
+   "word": "Sinh viên",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.4787183105945587,
+   "nearest": "Nhật Bản"
+  },
+  {
+   "word": "Quả cam",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.7306835055351257,
+   "nearest": "Có"
+  },
+  {
+   "word": "Quả dứa",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6765714883804321,
+   "nearest": "Đồ dùng"
+  },
+  {
+   "word": "Báo cáo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1505101919174194,
+   "nearest": "Tháng"
+  },
+  {
+   "word": "Giỏi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5806162357330322,
+   "nearest": "Điện thoại"
+  },
+  {
+   "word": "Cho",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.063988208770752,
+   "nearest": "Ướt"
+  },
+  {
+   "word": "Cái áo",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.41658151149749756,
+   "nearest": "Cái kéo"
+  },
+  {
+   "word": "Điện thoại",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.0543341636657715,
+   "nearest": "Mì gói"
+  },
+  {
+   "word": "Bà ngoại",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.35738709568977356,
+   "nearest": "Ông ngoại"
+  },
+  {
+   "word": "Công viên",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.440443515777588,
+   "nearest": "Xe tải"
+  },
+  {
+   "word": "Bắt buộc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6745954751968384,
+   "nearest": "Khô"
+  },
+  {
+   "word": "Nóng",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6974068880081177,
+   "nearest": "Hư"
+  },
+  {
+   "word": "Thuyền",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.45677077770233154,
+   "nearest": "Nhẹ"
+  },
+  {
+   "word": "Đau",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5127595663070679,
+   "nearest": "Ghét"
+  },
+  {
+   "word": "Tháng năm",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.43403029441833496,
+   "nearest": "Tháng tư"
+  },
+  {
+   "word": "Chật",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.46863052248954773,
+   "nearest": "Cứng"
+  },
+  {
+   "word": "Giám đốc",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6722983121871948,
+   "nearest": "Quả dâu"
+  },
+  {
+   "word": "Khô",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.59601229429245,
+   "nearest": "Bắt buộc"
+  },
+  {
+   "word": "Ngửi",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5357495546340942,
+   "nearest": "Nhạt"
+  },
+  {
+   "word": "Chị",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9387390613555908,
+   "nearest": "Nghe"
+  },
+  {
+   "word": "Túi xách",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5868019461631775,
+   "nearest": "Nhảy dây"
+  },
+  {
+   "word": "Mặn",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.5132107734680176,
+   "nearest": "Màu tím"
+  },
+  {
+   "word": "Quả xoài",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.9456939697265625,
+   "nearest": "Quả bơ"
+  },
+  {
+   "word": "Lạnh",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.23743177950382233,
+   "nearest": "Mùa đông"
+  },
+  {
+   "word": "Thức dậy",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.28400731086730957,
+   "nearest": "Chua"
+  },
+  {
+   "word": "Mẹ",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.3754768967628479,
+   "nearest": "Đẹp (vật)"
+  },
+  {
+   "word": "Không cho",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 1.1500611305236816,
+   "nearest": "Sạch sẽ"
+  },
+  {
+   "word": "Cái quần",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.6263719797134399,
+   "nearest": "Quần đùi"
+  },
+  {
+   "word": "Ông nội",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.30857712030410767,
+   "nearest": "Bà nội"
+  },
+  {
+   "word": "Già",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.2212224155664444,
+   "nearest": "Kem"
+  },
+  {
+   "word": "Chua",
+   "tune_top1": 1.0,
+   "report_top1": 1.0,
+   "report_gap": 0.13282546401023865,
+   "nearest": "Đắt"
+  },
+  {
+   "word": "Giường",
+   "tune_top1": 0.9166666666666666,
+   "report_top1": 0.9166666666666666,
+   "report_gap": 1.4145145416259766,
+   "nearest": "Quả bơ"
+  },
+  {
+   "word": "Cửa sổ",
+   "tune_top1": 0.9,
+   "report_top1": 0.9,
+   "report_gap": 2.665858507156372,
+   "nearest": "Mát mẻ"
+  },
+  {
+   "word": "Hàn Quốc",
+   "tune_top1": 0.9,
+   "report_top1": 0.9,
+   "report_gap": 0.35333454608917236,
+   "nearest": "Em"
+  },
+  {
+   "word": "Bác",
+   "tune_top1": 0.9,
+   "report_top1": 0.9,
+   "report_gap": 0.26340252161026,
+   "nearest": "Màu vàng"
+  },
+  {
+   "word": "Chú",
+   "tune_top1": 0.9,
+   "report_top1": 0.9,
+   "report_gap": 0.2678132951259613,
+   "nearest": "Xem"
+  },
+  {
+   "word": "Mền",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 1.383111596107483,
+   "nearest": "Nghỉ ngơi"
+  },
+  {
+   "word": "Taxi",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 0.6916139721870422,
+   "nearest": "Xe buýt"
+  },
+  {
+   "word": "Ngắn",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 0.4067663252353668,
+   "nearest": "Hẹp"
+  },
+  {
+   "word": "Rửa tay",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 0.6108303070068359,
+   "nearest": "Thú vị"
+  },
+  {
+   "word": "Màu vàng",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 0.22112712264060974,
+   "nearest": "Bác"
+  },
+  {
+   "word": "Bánh chưng",
+   "tune_top1": 0.8888888888888888,
+   "report_top1": 0.8888888888888888,
+   "report_gap": 0.21314607560634613,
+   "nearest": "Bánh tét"
+  },
+  {
+   "word": "Bác sĩ",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 1.8304831981658936,
+   "nearest": "Bệnh viện"
+  },
+  {
+   "word": "Tháng",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 1.3492848873138428,
+   "nearest": "Vở"
+  },
+  {
+   "word": "Nặng",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.7495183348655701,
+   "nearest": "Bây giờ"
+  },
+  {
+   "word": "Giàu",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.6667209267616272,
+   "nearest": "Hàn Quốc"
+  },
+  {
+   "word": "Nhật Bản",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.3054956793785095,
+   "nearest": "Màu nâu"
+  },
+  {
+   "word": "Nhà",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.36812475323677063,
+   "nearest": "Quả đào"
+  },
+  {
+   "word": "Thông minh",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.6730042695999146,
+   "nearest": "Từ chối"
+  },
+  {
+   "word": "Ca sĩ",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.40648114681243896,
+   "nearest": "Kem"
+  },
+  {
+   "word": "Ngọt",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.47235190868377686,
+   "nearest": "Nếm"
+  },
+  {
+   "word": "Đẹp (vật)",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.16181160509586334,
+   "nearest": "Mẹ"
+  },
+  {
+   "word": "Tiếp tục",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.6946720480918884,
+   "nearest": "Rửa tay"
+  },
+  {
+   "word": "Gần",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 1.0511149168014526,
+   "nearest": "Ba lô"
+  },
+  {
+   "word": "Ngoan",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.5789715647697449,
+   "nearest": "Sạch sẽ"
+  },
+  {
+   "word": "Sớm",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.1601964831352234,
+   "nearest": "Em"
+  },
+  {
+   "word": "Màu nâu",
+   "tune_top1": 0.875,
+   "report_top1": 0.875,
+   "report_gap": 0.10224609822034836,
+   "nearest": "Chua"
+  },
+  {
+   "word": "Rạp chiếu phim",
+   "tune_top1": 0.8571428571428571,
+   "report_top1": 0.8571428571428571,
+   "report_gap": 2.8092942237854004,
+   "nearest": "Laptop"
+  },
+  {
+   "word": "Nghèo",
+   "tune_top1": 0.8571428571428571,
+   "report_top1": 0.8571428571428571,
+   "report_gap": 1.0511287450790405,
+   "nearest": "Viên phấn"
+  },
+  {
+   "word": "Quả dâu",
+   "tune_top1": 0.8571428571428571,
+   "report_top1": 0.8571428571428571,
+   "report_gap": 0.6887504458427429,
+   "nearest": "Thức dậy"
+  },
+  {
+   "word": "Màu tím",
+   "tune_top1": 0.8571428571428571,
+   "report_top1": 0.8571428571428571,
+   "report_gap": 1.0205923318862915,
+   "nearest": "Mặn"
+  },
+  {
+   "word": "Giấy nháp",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 2.5974531173706055,
+   "nearest": "Trường Đại học"
+  },
+  {
+   "word": "Chơi cờ",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 1.8535144329071045,
+   "nearest": "Máy tính cầm tay"
+  },
+  {
+   "word": "Giày",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 1.1827621459960938,
+   "nearest": "Máy tính cầm tay"
+  },
+  {
+   "word": "Cắm trại",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 2.518702983856201,
+   "nearest": "Chủ tịch"
+  },
+  {
+   "word": "Tháng hai",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.75667405128479,
+   "nearest": "Tháng tám"
+  },
+  {
+   "word": "Nướng",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.5724189877510071,
+   "nearest": "Bún"
+  },
+  {
+   "word": "Con gà",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.7729296684265137,
+   "nearest": "Luật sư"
+  },
+  {
+   "word": "Mạnh",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.9355782270431519,
+   "nearest": "Cái nồi"
+  },
+  {
+   "word": "Viết",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.9039075374603271,
+   "nearest": "Đắt"
+  },
+  {
+   "word": "Con vịt",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.463520884513855,
+   "nearest": "Tìm"
+  },
+  {
+   "word": "Quả bơ",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.7098881006240845,
+   "nearest": "Quả chuối"
+  },
+  {
+   "word": "Có",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.5070558786392212,
+   "nearest": "Quen"
+  },
+  {
+   "word": "Sách",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.41117507219314575,
+   "nearest": "Nhà sách"
+  },
+  {
+   "word": "Bắt chước",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 1.5007143020629883,
+   "nearest": "Quạt (đứng)"
+  },
+  {
+   "word": "Ông ngoại",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.21798677742481232,
+   "nearest": "Bà ngoại"
+  },
+  {
+   "word": "Ngu ngốc",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.5383338928222656,
+   "nearest": "Học"
+  },
+  {
+   "word": "Cười",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.07346350699663162,
+   "nearest": "Kem"
+  },
+  {
+   "word": "Mùa hè",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.25897645950317383,
+   "nearest": "Nắng"
+  },
+  {
+   "word": "Sai",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.1609867513179779,
+   "nearest": "Màu tím"
+  },
+  {
+   "word": "Thứ hai",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.3354315459728241,
+   "nearest": "Đắng"
+  },
+  {
+   "word": "Nhầm lẫn",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.1910962462425232,
+   "nearest": "Hát"
+  },
+  {
+   "word": "Tìm",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.3141290247440338,
+   "nearest": "Quan sát"
+  },
+  {
+   "word": "Ồn ào",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.1919880360364914,
+   "nearest": "Nắng"
+  },
+  {
+   "word": "Thấp (đồ vật)",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.6505839228630066,
+   "nearest": "Đồng ý"
+  },
+  {
+   "word": "Sạch sẽ",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.24501660466194153,
+   "nearest": "Không cho"
+  },
+  {
+   "word": "Quan sát",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.8746780157089233,
+   "nearest": "Tìm"
+  },
+  {
+   "word": "Ngủ",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.5139662027359009,
+   "nearest": "Con vịt"
+  },
+  {
+   "word": "Bánh bao",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.8007028102874756,
+   "nearest": "Chơi cờ"
+  },
+  {
+   "word": "Em",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 0.26859062910079956,
+   "nearest": "Hàn Quốc"
+  },
+  {
+   "word": "Chăm chỉ",
+   "tune_top1": 0.8333333333333334,
+   "report_top1": 0.8333333333333334,
+   "report_gap": 2.705780029296875,
+   "nearest": "Xe đạp"
+  },
+  {
+   "word": "Quần thun",
+   "tune_top1": 0.8,
+   "report_top1": 0.8,
+   "report_gap": 1.1192580461502075,
+   "nearest": "Cứng"
+  },
+  {
+   "word": "Ăn",
+   "tune_top1": 0.8,
+   "report_top1": 0.8,
+   "report_gap": 0.1646314114332199,
+   "nearest": "Hát"
+  },
+  {
+   "word": "Cái đèn",
+   "tune_top1": 0.8,
+   "report_top1": 0.8,
+   "report_gap": 0.3159789443016052,
+   "nearest": "Trứng"
+  },
+  {
+   "word": "Thích",
+   "tune_top1": 0.7777777777777778,
+   "report_top1": 0.7777777777777778,
+   "report_gap": 0.13962990045547485,
+   "nearest": "Muốn"
+  },
+  {
+   "word": "Con heo",
+   "tune_top1": 0.7777777777777778,
+   "report_top1": 0.7777777777777778,
+   "report_gap": 0.10617706179618835,
+   "nearest": "Dơ"
+  },
+  {
+   "word": "Chú ý",
+   "tune_top1": 0.7777777777777778,
+   "report_top1": 0.7777777777777778,
+   "report_gap": 0.10869666934013367,
+   "nearest": "Xem"
+  },
+  {
+   "word": "Làm việc",
+   "tune_top1": 0.7777777777777778,
+   "report_top1": 0.7777777777777778,
+   "report_gap": 0.27753761410713196,
+   "nearest": "Nghề nghiệp"
+  },
+  {
+   "word": "Mùa đông",
+   "tune_top1": 0.75,
+   "report_top1": 0.75,
+   "report_gap": 0.19512420892715454,
+   "nearest": "Lạnh"
+  },
+  {
+   "word": "Tháng mười",
+   "tune_top1": 0.75,
+   "report_top1": 0.75,
+   "report_gap": 0.1772180199623108,
+   "nearest": "Tháng mười một"
+  },
+  {
+   "word": "Nếm",
+   "tune_top1": 0.75,
+   "report_top1": 0.75,
+   "report_gap": 0.17983156442642212,
+   "nearest": "Thèm"
+  },
+  {
+   "word": "Hát",
+   "tune_top1": 0.7142857142857143,
+   "report_top1": 0.7142857142857143,
+   "report_gap": 0.29443103075027466,
+   "nearest": "Nhầm lẫn"
+  },
+  {
+   "word": "Lùn",
+   "tune_top1": 0.7142857142857143,
+   "report_top1": 0.7142857142857143,
+   "report_gap": 0.1786872297525406,
+   "nearest": "Nghe"
+  },
+  {
+   "word": "Trứng",
+   "tune_top1": 0.7142857142857143,
+   "report_top1": 0.7142857142857143,
+   "report_gap": 0.15111243724822998,
+   "nearest": "Cái đèn"
+  },
+  {
+   "word": "Trường Cao đẳng",
+   "tune_top1": 0.7142857142857143,
+   "report_top1": 0.7142857142857143,
+   "report_gap": 1.2802048921585083,
+   "nearest": "Cái chảo"
+  },
+  {
+   "word": "Đồ dùng",
+   "tune_top1": 0.7,
+   "report_top1": 0.7,
+   "report_gap": 0.16861751675605774,
+   "nearest": "Quả dứa"
+  },
+  {
+   "word": "Cái bàn",
+   "tune_top1": 0.7,
+   "report_top1": 0.7,
+   "report_gap": 0.3552895784378052,
+   "nearest": "Yên tĩnh"
+  },
+  {
+   "word": "Cậu",
+   "tune_top1": 0.7,
+   "report_top1": 0.7,
+   "report_gap": 0.275671124458313,
+   "nearest": "Màu hồng"
+  },
+  {
+   "word": "Quần tây",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.07215921580791473,
+   "nearest": "Dữ"
+  },
+  {
+   "word": "Uống",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.5333349108695984,
+   "nearest": "Con gái"
+  },
+  {
+   "word": "Đắng",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.23469790816307068,
+   "nearest": "Không cần"
+  },
+  {
+   "word": "Anh",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.014993846416473389,
+   "nearest": "Bố"
+  },
+  {
+   "word": "Thư ký",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.8450702428817749,
+   "nearest": "Mỹ"
+  },
+  {
+   "word": "Bút chì",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.12274540960788727,
+   "nearest": "Lùn"
+  },
+  {
+   "word": "Áo thun",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.21677911281585693,
+   "nearest": "Bóng bàn"
+  },
+  {
+   "word": "Bố",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.024153608828783035,
+   "nearest": "Thơm"
+  },
+  {
+   "word": "Màu trắng",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.13658058643341064,
+   "nearest": "Con heo"
+  },
+  {
+   "word": "Màu đỏ",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.29191070795059204,
+   "nearest": "Màu hồng"
+  },
+  {
+   "word": "Kem",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.3485874533653259,
+   "nearest": "Màu hồng"
+  },
+  {
+   "word": "Dài",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.3055747449398041,
+   "nearest": "Rộng"
+  },
+  {
+   "word": "Nói",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.17391270399093628,
+   "nearest": "Thèm"
+  },
+  {
+   "word": "Xin lỗi",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.2746526300907135,
+   "nearest": "Chơi cờ"
+  },
+  {
+   "word": "Hẹp",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.1681903451681137,
+   "nearest": "Ngắn"
+  },
+  {
+   "word": "Học",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.056214235723018646,
+   "nearest": "Bận"
+  },
+  {
+   "word": "Nghề nghiệp",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.6558472514152527,
+   "nearest": "Làm việc"
+  },
+  {
+   "word": "Đắt",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.22281414270401,
+   "nearest": "Quả dâu"
+  },
+  {
+   "word": "Mưa",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.7254379987716675,
+   "nearest": "Mùa mưa"
+  },
+  {
+   "word": "Rửa chén",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.430686891078949,
+   "nearest": "Xin lỗi"
+  },
+  {
+   "word": "Cà phê",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.35624414682388306,
+   "nearest": "Nấu"
+  },
+  {
+   "word": "Tháng một",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.4276326298713684,
+   "nearest": "Tháng bảy"
+  },
+  {
+   "word": "Thứ năm",
+   "tune_top1": 0.6666666666666666,
+   "report_top1": 0.6666666666666666,
+   "report_gap": 0.17254650592803955,
+   "nearest": "Thứ tư"
+  },
+  {
+   "word": "Cô",
+   "tune_top1": 0.6428571428571429,
+   "report_top1": 0.6428571428571429,
+   "report_gap": 0.12664416432380676,
+   "nearest": "Chị"
+  },
+  {
+   "word": "Nghe",
+   "tune_top1": 0.6363636363636364,
+   "report_top1": 0.6363636363636364,
+   "report_gap": 0.11639239639043808,
+   "nearest": "Lùn"
+  },
+  {
+   "word": "Bây giờ",
+   "tune_top1": 0.625,
+   "report_top1": 0.625,
+   "report_gap": 0.1428678035736084,
+   "nearest": "Nhẹ"
+  },
+  {
+   "word": "Thú vị",
+   "tune_top1": 0.625,
+   "report_top1": 0.625,
+   "report_gap": 0.24321602284908295,
+   "nearest": "Rửa tay"
+  },
+  {
+   "word": "Từ chối",
+   "tune_top1": 0.625,
+   "report_top1": 0.625,
+   "report_gap": 0.353412389755249,
+   "nearest": "Tivi"
+  },
+  {
+   "word": "Thứ sáu",
+   "tune_top1": 0.625,
+   "report_top1": 0.625,
+   "report_gap": 0.014658626168966293,
+   "nearest": "Màu vàng"
+  },
+  {
+   "word": "Ướt",
+   "tune_top1": 0.6153846153846154,
+   "report_top1": 0.6153846153846154,
+   "report_gap": 0.21867720782756805,
+   "nearest": "Xôi"
+  },
+  {
+   "word": "Nhẹ",
+   "tune_top1": 0.6,
+   "report_top1": 0.6,
+   "report_gap": 0.20464931428432465,
+   "nearest": "Bây giờ"
+  },
+  {
+   "word": "Đồng hồ đeo tay",
+   "tune_top1": 0.5833333333333334,
+   "report_top1": 0.5833333333333334,
+   "report_gap": 0.04846348613500595,
+   "nearest": "Buổi chiều"
+  },
+  {
+   "word": "Cái kéo",
+   "tune_top1": 0.5714285714285714,
+   "report_top1": 0.5714285714285714,
+   "report_gap": 0.2653554081916809,
+   "nearest": "Hư"
+  },
+  {
+   "word": "Nhạt",
+   "tune_top1": 0.5555555555555556,
+   "report_top1": 0.5555555555555556,
+   "report_gap": 0.02878578007221222,
+   "nearest": "Bố"
+  },
+  {
+   "word": "Bà nội",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.01798650436103344,
+   "nearest": "Bà ngoại"
+  },
+  {
+   "word": "Thử",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.034121785312891006,
+   "nearest": "Bút chì"
+  },
+  {
+   "word": "Quả đào",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.1362023949623108,
+   "nearest": "Nhà"
+  },
+  {
+   "word": "Tháng chín",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.23260654509067535,
+   "nearest": "Tháng mười"
+  },
+  {
+   "word": "Thèm",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": -0.001676629763096571,
+   "nearest": "Dữ"
+  },
+  {
+   "word": "Không nên",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.22289283573627472,
+   "nearest": "Nên"
+  },
+  {
+   "word": "Nhanh",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.10864632576704025,
+   "nearest": "Mát mẻ"
+  },
+  {
+   "word": "Chết",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": -0.09014352411031723,
+   "nearest": "Màu đỏ"
+  },
+  {
+   "word": "Máy tính cầm tay",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.0020949807949364185,
+   "nearest": "Cục tẩy"
+  },
+  {
+   "word": "Bận",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.005420871078968048,
+   "nearest": "Ngu ngốc"
+  },
+  {
+   "word": "Cay",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": -0.0770418792963028,
+   "nearest": "Hôi"
+  },
+  {
+   "word": "Cục tẩy",
+   "tune_top1": 0.5,
+   "report_top1": 0.5,
+   "report_gap": 0.24453336000442505,
+   "nearest": "Cái chảo"
+  },
+  {
+   "word": "Muốn",
+   "tune_top1": 0.4444444444444444,
+   "report_top1": 0.4444444444444444,
+   "report_gap": -0.06539236009120941,
+   "nearest": "Thích"
+  },
+  {
+   "word": "Bánh tét",
+   "tune_top1": 0.4444444444444444,
+   "report_top1": 0.4444444444444444,
+   "report_gap": -0.32291945815086365,
+   "nearest": "Bánh chưng"
+  },
+  {
+   "word": "Nắng",
+   "tune_top1": 0.4,
+   "report_top1": 0.4,
+   "report_gap": -0.08532403409481049,
+   "nearest": "Mùa hè"
+  },
+  {
+   "word": "Xem",
+   "tune_top1": 0.375,
+   "report_top1": 0.375,
+   "report_gap": -0.14882341027259827,
+   "nearest": "Chú ý"
+  },
+  {
+   "word": "Dơ",
+   "tune_top1": 0.375,
+   "report_top1": 0.375,
+   "report_gap": -0.14463430643081665,
+   "nearest": "Con heo"
+  },
+  {
+   "word": "Nên",
+   "tune_top1": 0.375,
+   "report_top1": 0.375,
+   "report_gap": -0.034783147275447845,
+   "nearest": "Không nên"
+  },
+  {
+   "word": "Xôi",
+   "tune_top1": 0.375,
+   "report_top1": 0.375,
+   "report_gap": -0.3101058006286621,
+   "nearest": "Ướt"
+  },
+  {
+   "word": "Mách",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.1822068989276886,
+   "nearest": "Đắt"
+  },
+  {
+   "word": "Yên tĩnh",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.24682146310806274,
+   "nearest": "Cái bàn"
+  },
+  {
+   "word": "Bút bi",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.06383484601974487,
+   "nearest": "Giỏi"
+  },
+  {
+   "word": "Thứ bảy",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.20421376824378967,
+   "nearest": "Cậu"
+  },
+  {
+   "word": "Thứ tư",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.20962336659431458,
+   "nearest": "Thứ ba"
+  },
+  {
+   "word": "Không nghe lời",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -1.7159063816070557,
+   "nearest": "Ngày Quốc tế Phụ nữ"
+  },
+  {
+   "word": "Vở",
+   "tune_top1": 0.3333333333333333,
+   "report_top1": 0.3333333333333333,
+   "report_gap": -0.2096150815486908,
+   "nearest": "Cái chảo"
+  },
+  {
+   "word": "Dễ",
+   "tune_top1": 0.25,
+   "report_top1": 0.25,
+   "report_gap": -0.07514701783657074,
+   "nearest": "Nhạt"
+  },
+  {
+   "word": "Gọi",
+   "tune_top1": 0.2,
+   "report_top1": 0.2,
+   "report_gap": -0.36904165148735046,
+   "nearest": "Bắt buộc"
+  },
+  {
+   "word": "Thơm",
+   "tune_top1": 0.2,
+   "report_top1": 0.2,
+   "report_gap": -0.17700468003749847,
+   "nearest": "Bố"
+  },
+  {
+   "word": "Khóc",
+   "tune_top1": 0.16666666666666666,
+   "report_top1": 0.16666666666666666,
+   "report_gap": -0.08703707158565521,
+   "nearest": "Chú ý"
+  },
+  {
+   "word": "Màu hồng",
+   "tune_top1": 0.16666666666666666,
+   "report_top1": 0.16666666666666666,
+   "report_gap": -0.10693109035491943,
+   "nearest": "Màu đỏ"
+  },
+  {
+   "word": "Rượu",
+   "tune_top1": 0.16666666666666666,
+   "report_top1": 0.16666666666666666,
+   "report_gap": -0.8625549077987671,
+   "nearest": "Hư"
+  },
+  {
+   "word": "Dữ",
+   "tune_top1": 0.125,
+   "report_top1": 0.125,
+   "report_gap": -0.06489761173725128,
+   "nearest": "Nếm"
+  },
+  {
+   "word": "Thứ ba",
+   "tune_top1": 0.0,
+   "report_top1": 0.0,
+   "report_gap": -0.256516695022583,
+   "nearest": "Thứ hai"
+  }
+ ]
+}

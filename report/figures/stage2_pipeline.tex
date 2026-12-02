@@ -1,0 +1,49 @@
+% Stage 2 pipeline diagram. Included by sections/06_methodology.tex.
+% Channel colours follow the pitch deck: trajectory blue, hand shape orange,
+% velocity teal.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=4mm and 5mm,
+  stg/.style={draw=#1!70!black, fill=#1!12, rounded corners=2pt, thick,
+              align=center, text width=21mm, minimum height=11mm},
+  iobox/.style={draw=black!60, fill=black!4, rounded corners=2pt, thick,
+                align=center, text width=19mm, minimum height=11mm},
+  chan/.style={draw=#1!75!black, fill=#1!14, rounded corners=2pt, thick,
+               align=center, text width=24mm, minimum height=9mm},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70},
+]
+\definecolor{trajc}{HTML}{2F62D0}
+\definecolor{shapec}{HTML}{E07A2E}
+\definecolor{velc}{HTML}{159C86}
+% ---- query row (online, one camera)
+\node[iobox] (qv) {Query video\\(any single\\camera)};
+\node[iobox, right=of qv] (qk) {RTMW 2D\\keypoints};
+\node[stg=black, right=of qk] (qn) {Confidence mask,\\shoulder normalise,\\rest-pose trim};
+\node[stg=black, right=of qn] (yaw) {Estimate\\query yaw $\hat\theta$\\+ mirror option};
+% ---- bank row (offline, from Stage 1)
+\node[iobox, below=9mm of qv, fill=blue!6] (bank) {3D template bank\\(Stage 1),\\$k$ per gloss};
+\node[stg=blue, below=9mm of yaw] (proj) {Project templates\\to $\hat\theta$\\(cached 3$^\circ$ bins)};
+\draw[arr] (qv) -- (qk);
+\draw[arr] (qk) -- (qn);
+\draw[arr] (qn) -- (yaw);
+\draw[arr] (yaw) -- (proj);
+\draw[arr] (bank) -- node[above, font=\sffamily\tiny, text=black!60]{offline} (proj);
+% ---- three channels
+\coordinate (mid) at ($(yaw.east)!0.5!(proj.east)$);
+\node[chan=shapec, right=10mm of mid] (sh) {Hand shape DTW\\40-D, own KISSME};
+\node[chan=trajc, above=3mm of sh] (tr) {Trajectory DTW\\32-D, own KISSME};
+\node[chan=velc, below=3mm of sh] (ve) {Velocity DTW\\4-D, own KISSME};
+\coordinate (split) at ($(mid)+(4mm,0)$);
+\draw[thick, black!70] (yaw.east) -| (split);
+\draw[thick, black!70] (proj.east) -| (split);
+\foreach \c in {tr, sh, ve} \draw[arr] (split) |- (\c.west);
+% ---- fusion and ranking (second row, right to left)
+\node[stg=violet, below=8mm of ve] (fuse) {Weighted sum\\0.4 / 0.4 / 0.2,\\min over mirror};
+\node[stg=violet, left=8mm of fuse] (hub) {Hub\\correction};
+\node[iobox, left=of hub] (rank) {Nearest template\\per gloss\\$\rightarrow$ Top-5};
+\coordinate (join) at ($(tr.east)+(4mm,0)$);
+\foreach \c in {tr, sh, ve} \draw[thick, black!70] (\c.east) -- (\c.east -| join);
+\draw[arr] (tr.east -| join) -- (join |- fuse.east) -- (fuse.east);
+\draw[arr] (fuse) -- (hub);
+\draw[arr] (hub) -- (rank);
+\end{tikzpicture}

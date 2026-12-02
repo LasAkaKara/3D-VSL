@@ -1,0 +1,248 @@
+{
+  "yaw": -24,
+  "identity": {
+    "format_version": 1,
+    "base_manifest_sha256": "0f4b086a9b0e4a81ba0f827ec09bf4f3a5160b3487bacfff741363649f4555b9",
+    "base_run_id": "dc1d89ed946d92b62b76ba5c7b16af1d815ac4fbf9019e98ba99b5f354ee0e33",
+    "deployment_sha256": "342dfa08171d7438abdc07553d7c889ae8325fcfa15124ecd28391c8c86549ba",
+    "builder_code_sha256": "b97db25daabeb443376daf9f9ad1887aab7364f852d6e82656dd21a7d8dd977d",
+    "templates": 351,
+    "yaws": [
+      -60,
+      -57,
+      -54,
+      -51,
+      -48,
+      -45,
+      -42,
+      -39,
+      -36,
+      -33,
+      -30,
+      -27,
+      -24,
+      -21,
+      -18,
+      -15,
+      -12,
+      -9,
+      -6,
+      -3,
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60
+    ],
+    "gates": [
+      [],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "storage": "Uncompressed float32 features / int64 offsets; exact all-one masks reconstructed"
+  },
+  "views": {
+    "-024:none": {
+      "yaw": -24,
+      "gated_hands": [],
+      "offsets": {
+        "path": "-024/offsets.npy",
+        "sha256": "f756e86314fe7073d01efbffcdf00cff4fc2f31f3a686b6c32e39fa69a126513",
+        "bytes": 2944,
+        "dtype": "<i8",
+        "shape": [
+          352
+        ]
+      },
+      "channels": {
+        "traj": {
+          "path": "-024/gate-none/traj.npy",
+          "sha256": "ee26a669ee90c619f8d22482664ee0a2570e06a185214406dc1b46fd620dbfd9",
+          "bytes": 1218176,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            32
+          ]
+        },
+        "shape": {
+          "path": "-024/gate-none/shape.npy",
+          "sha256": "04a6f68f40bccf68d5a075c997b47c71390667443041d295ad62cb48e04e758c",
+          "bytes": 1522688,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            40
+          ]
+        },
+        "vel": {
+          "path": "-024/gate-none/vel.npy",
+          "sha256": "48cc4a2caf6e121de58e1b02dd92d10dc9176562b32bf33460a9d4b088f2ead6",
+          "bytes": 152384,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            4
+          ]
+        }
+      }
+    },
+    "-024:0": {
+      "yaw": -24,
+      "gated_hands": [
+        0
+      ],
+      "offsets": {
+        "path": "-024/offsets.npy",
+        "sha256": "f756e86314fe7073d01efbffcdf00cff4fc2f31f3a686b6c32e39fa69a126513",
+        "bytes": 2944,
+        "dtype": "<i8",
+        "shape": [
+          352
+        ]
+      },
+      "channels": {
+        "traj": {
+          "path": "-024/gate-0/traj.npy",
+          "sha256": "5bc849ee0683651cb8d140db34988117b8f7b93ba7004d68369620c906d91b58",
+          "bytes": 1218176,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            32
+          ]
+        },
+        "shape": {
+          "path": "-024/gate-0/shape.npy",
+          "sha256": "3591d0e884897991744b8f4cdfb9a6ed4a3eadb2f7145c5f51d2f388dfd844ef",
+          "bytes": 1522688,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            40
+          ]
+        },
+        "vel": {
+          "path": "-024/gate-0/vel.npy",
+          "sha256": "48cc4a2caf6e121de58e1b02dd92d10dc9176562b32bf33460a9d4b088f2ead6",
+          "bytes": 152384,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            4
+          ]
+        }
+      }
+    },
+    "-024:1": {
+      "yaw": -24,
+      "gated_hands": [
+        1
+      ],
+      "offsets": {
+        "path": "-024/offsets.npy",
+        "sha256": "f756e86314fe7073d01efbffcdf00cff4fc2f31f3a686b6c32e39fa69a126513",
+        "bytes": 2944,
+        "dtype": "<i8",
+        "shape": [
+          352
+        ]
+      },
+      "channels": {
+        "traj": {
+          "path": "-024/gate-1/traj.npy",
+          "sha256": "56ffbb79449d18c2cb84a87483a6af18bbcea4bc2aa83c7a4c91f1fb1bf355bf",
+          "bytes": 1218176,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            32
+          ]
+        },
+        "shape": {
+          "path": "-024/gate-1/shape.npy",
+          "sha256": "c46e460b55e95eb5ae854c69cc847506eddc7b2e91d00c3ca0abbb24231c9527",
+          "bytes": 1522688,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            40
+          ]
+        },
+        "vel": {
+          "path": "-024/gate-1/vel.npy",
+          "sha256": "48cc4a2caf6e121de58e1b02dd92d10dc9176562b32bf33460a9d4b088f2ead6",
+          "bytes": 152384,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            4
+          ]
+        }
+      }
+    },
+    "-024:01": {
+      "yaw": -24,
+      "gated_hands": [
+        0,
+        1
+      ],
+      "offsets": {
+        "path": "-024/offsets.npy",
+        "sha256": "f756e86314fe7073d01efbffcdf00cff4fc2f31f3a686b6c32e39fa69a126513",
+        "bytes": 2944,
+        "dtype": "<i8",
+        "shape": [
+          352
+        ]
+      },
+      "channels": {
+        "traj": {
+          "path": "-024/gate-01/traj.npy",
+          "sha256": "62be36a76d83cf1d023b240aabe073753da6f63d51931ca681313e07ee045bfc",
+          "bytes": 1218176,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            32
+          ]
+        },
+        "vel": {
+          "path": "-024/gate-01/vel.npy",
+          "sha256": "48cc4a2caf6e121de58e1b02dd92d10dc9176562b32bf33460a9d4b088f2ead6",
+          "bytes": 152384,
+          "dtype": "<f4",
+          "shape": [
+            9516,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "seconds": 0.8133581389993196
+}

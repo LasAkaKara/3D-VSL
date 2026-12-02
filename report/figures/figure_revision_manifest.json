@@ -1,0 +1,55 @@
+{
+  "numbering_basis": "83-page report before this revision",
+  "removed": {
+    "3": "fig:lit-parameters",
+    "5": "fig:lit-dtw",
+    "7": "fig:approach-loop"
+  },
+  "overlays": {
+    "9": "fig:data-external",
+    "22": "fig:retr-channels",
+    "31": "fig:abl-failure"
+  },
+  "caption_policy": "Short figure titles; explanation and provenance in adjacent prose",
+  "remaining_captions": {
+    "fig:intro-problem": "Classification and retrieval.",
+    "fig:lit-failures": "Pose-estimation disagreement.",
+    "fig:req-guiflow": "Application workflows.",
+    "fig:data-composition": "VSL400 composition.",
+    "fig:data-external": "Cross-corpus sign variants.",
+    "fig:data-mismatch-len": "Camera-view frame counts.",
+    "fig:data-sync": "Timing evidence.",
+    "fig:data-mismatch": "Source-camera mismatch.",
+    "fig:data-hubness": "Template-bank hubness.",
+    "fig:pipeline": "Two-stage recognition pipeline.",
+    "fig:enroll-pipeline": "3D enrolment pipeline.",
+    "fig:enroll-calib": "Camera geometry and bone lengths.",
+    "fig:enroll-fusion": "Multi-view consensus.",
+    "fig:enroll-onecam": "Hand reconstruction under blur.",
+    "fig:enroll-skel3d": "Reconstructed 3D template.",
+    "fig:retr-pipeline": "Query-time retrieval.",
+    "fig:retr-projection": "View projection.",
+    "fig:retr-channels": "Descriptor channels.",
+    "fig:retr-dtwcalc": "DTW distance calculation.",
+    "fig:retr-dtw": "Channel alignment paths.",
+    "fig:exp-budget": "Accuracy by template budget.",
+    "fig:exp-classifiers": "Retrieval and classifier accuracy.",
+    "fig:exp-side": "Accuracy by query view.",
+    "fig:exp-external": "Cross-corpus accuracy.",
+    "fig:abl-waterfall": "Cumulative component gains.",
+    "fig:abl-confusions": "Frequent gloss confusions.",
+    "fig:abl-failure": "May--April confusion.",
+    "fig:sys-arch": "Demonstrator architecture.",
+    "fig:sys-recognise": "Upload and live recognition.",
+    "fig:sys-enrol": "Template enrolment review.",
+    "fig:sys-room": "Three-camera enrolment workflow.",
+    "fig:sys-captions": "Caption review and sentence draft."
+  },
+  "renumbered_overlays": {
+    "6": "fig:data-external",
+    "19": "fig:retr-channels",
+    "28": "fig:abl-failure"
+  },
+  "final_pdf_pages": 80,
+  "figure_count": 33
+}

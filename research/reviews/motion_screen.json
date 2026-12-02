@@ -1,0 +1,16 @@
+{
+ "_about": "Takes flagged by the motion screen (odd-view fit > 0.10) that were visually checked and found compatible; they stay usable.",
+ "compatible": [
+  "011872",
+  "010227",
+  "018836",
+  "008968",
+  "024639",
+  "022706",
+  "012465",
+  "023579",
+  "018208",
+  "008201"
+ ],
+ "threshold": 0.1
+}

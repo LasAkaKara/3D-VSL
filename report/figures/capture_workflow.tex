@@ -1,0 +1,22 @@
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  cbox/.style={draw=#1!65!black,fill=#1!6,rounded corners=2pt,
+    text width=35mm,minimum height=13mm,align=center,thick},
+  carr/.style={-{Stealth[length=2mm]},thick,black!65}]
+\node[cbox=blue] (l) at (0,0) {Laptop controller\\front webcam};
+\node[cbox=blue] (p1) at (5,0) {Phone 1\\left camera};
+\node[cbox=blue] (p2) at (10,0) {Phone 2\\right camera};
+\node[cbox=teal,text width=90mm] (record) at (5,-1.9)
+ {Invitation links over local HTTPS; preview each view;\\schedule a common start and record on each device};
+\draw[carr] (l)--(record);
+\draw[carr] (p1)--(record);
+\draw[carr] (p2)--(record);
+\node[cbox=violet,text width=115mm] (stage) at (5,-3.8)
+ {Upload originals and timestamps to laptop\\Pose extraction $\rightarrow$ time alignment $\rightarrow$ camera fitting\\
+ Consensus triangulation $\rightarrow$ source checks $\rightarrow$ EKF/RTS};
+\draw[carr] (record)--(stage);
+\node[cbox=teal] (review) at (2,-5.9) {Inspect stage previews\\and final skeleton};
+\node[cbox=teal] (publish) at (8,-5.9) {Confirm label;\\publish 3D template};
+\draw[carr] (stage)--(review);
+\draw[carr] (review)--(publish);
+\end{tikzpicture}

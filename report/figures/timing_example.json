@@ -1,0 +1,30 @@
+{
+  "take": "001090",
+  "source_files": {
+    "front": "data/VSL400/Part_1(1)/split_1/front_view/001090.mp4",
+    "left": "data/VSL400/Part_1(1)/split_1/left_view/001090.mp4"
+  },
+  "lag_units": "native encoded frames",
+  "helper": "pipeline/scripts/multiview3d/timing_rgb.py",
+  "supported": true,
+  "best_lag": -0.3,
+  "best_ncc": 0.9544505304855623,
+  "competing_peaks": [
+    {
+      "lag": -0.3,
+      "ncc": 0.9544505304855623
+    },
+    {
+      "lag": 1.8,
+      "ncc": 0.7446120087272554
+    },
+    {
+      "lag": -2.4,
+      "ncc": 0.7239698061680935
+    },
+    {
+      "lag": 3.9,
+      "ncc": 0.34038465461874406
+    }
+  ]
+}

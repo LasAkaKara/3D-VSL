@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>3-camera capture · VSL Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/capture-room.js" defer></script>
+</head>
+<body class="room-app">
+  <a class="skip" href="#captureRoom">Skip to capture room</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="VSL Studio home"><span class="brand-mark" aria-hidden="true">v.</span> VSL Studio</a>
+    <nav class="mode-switch" aria-label="Workspace mode">
+      <a href="/?mode=live">Recognize</a>
+      <a href="/?mode=enrollment">Add a word</a>
+      <a href="/capture-room" aria-current="page">3-camera capture</a>
+    </nav>
+    <div class="global-controls" id="roomGlobal">
+      <div class="backend-choice">
+        <label for="roomLibrary">Library</label>
+        <select id="roomLibrary" disabled><option value="projected">Reconstructed 3D</option><option value="native">2D + saved videos</option></select>
+      </div>
+      <span class="connection" id="roomConnection" role="status">Connecting to server…</span>
+    </div>
+  </header>
+  <main id="captureRoom" class="room-page">
+    <h1 class="sr-only">3-camera capture</h1>
+    <section class="panel room-setup" id="roomSetup" aria-labelledby="setupHeading">
+      <h2 id="setupHeading">Start with the front camera</h2>
+      <p id="setupHelp" class="small">Create a room on this computer, then open the left and right camera invites on phones on the same network.</p>
+      <button id="enterRoom" class="button primary" type="button">Create capture room</button>
+    </section>
+    <div id="roomWorkspace" class="workspace room-workspace" hidden>
+      <section class="capture panel" aria-label="Camera stage">
+        <div id="roomToolbar" class="stage-toolbar room-toolbar" hidden>
+          <span class="room-id" id="roomId"></span><span class="small" id="readyCount"></span>
+          <button id="copyInvites" class="button secondary" type="button">Copy phone invites</button>
+          <button id="closeRoom" class="text-button" type="button">Close room</button>
+        </div>
+        <div class="camera-grid">
+          <div class="room-preview">
+            <div class="camera-hud"><h2 id="cameraHeading">Front · this computer</h2><span id="cameraStatus">Camera off</span></div>
+            <video id="roomVideo" autoplay muted playsinline aria-label="Your local camera preview" hidden></video>
+            <div id="previewHelp" class="room-placeholder"><span class="pose-guide" aria-hidden="true"></span><p>Enable your camera when ready.</p></div>
+            <p id="recordStatus" class="camera-caption" role="status">Waiting for the controller.</p>
+          </div>
+          <div class="room-preview remote-camera">
+            <div class="camera-hud"><h2>Left · phone</h2><span id="leftPreviewStatus">Waiting to pair</span></div>
+            <img id="leftPreview" alt="Live preview from the left phone" hidden>
+            <div id="leftPlaceholder" class="room-placeholder"><span class="pose-guide" aria-hidden="true"></span></div>
+            <p class="camera-caption" id="leftPreviewNote">Open the left camera invite on a phone.</p>
+          </div>
+          <div class="room-preview remote-camera">
+            <div class="camera-hud"><h2>Right · phone</h2><span id="rightPreviewStatus">Waiting to pair</span></div>
+            <img id="rightPreview" alt="Live preview from the right phone" hidden>
+            <div id="rightPlaceholder" class="room-placeholder"><span class="pose-guide" aria-hidden="true"></span></div>
+            <p class="camera-caption" id="rightPreviewNote">Open the right camera invite on a phone.</p>
+          </div>
+        </div>
+        <div class="stage-dock room-dock">
+          <div class="room-fields" id="roomFields" hidden>
+            <label for="takeWord">Word <input id="takeWord" maxlength="100" autocomplete="off" placeholder="Optional"></label>
+            <label for="takeSigner">Signer ID <input id="takeSigner" maxlength="100" autocomplete="off" placeholder="Optional"></label>
+          </div>
+          <button id="enableCamera" class="button primary" type="button">Enable camera</button>
+          <button id="flipCamera" class="button secondary" type="button" hidden>Flip camera</button>
+          <button id="disableCamera" class="button secondary" type="button" hidden>Turn off camera</button>
+          <button id="retryUpload" class="button secondary" type="button" hidden>Retry upload</button>
+          <div id="takeControls" class="take-controls" hidden>
+            <span id="takeTimer" class="small">0.0 / 10 s</span>
+            <button id="startTake" class="button primary" type="button" disabled>Start all cameras</button>
+            <button id="stopTake" class="button record" type="button" disabled>Stop all</button>
+          </div>
+        </div>
+      </section>
+      <section class="matches panel" id="controller" aria-label="Capture room results" hidden>
+        <div class="panel-tabs" role="group" aria-label="Capture room view">
+          <button id="takeResultsButton" type="button" aria-pressed="true" aria-controls="takePanel">Take results</button>
+          <button id="camerasButton" type="button" aria-pressed="false" aria-controls="camerasPanel">Cameras</button>
+        </div>
+        <div id="takePanel" class="result-body">
+          <div id="roomEmpty" class="empty"><h3>Ready when all three cameras are ready</h3><p>Pair both phones and enable each camera, then start a take. Hold still for the first and last second; those seconds are trimmed before processing.</p></div>
+          <section id="takeResults" class="room-results" aria-labelledby="takeHeading" hidden>
+            <h2 id="takeHeading">Captured take</h2>
+            <p id="takeId" class="small"></p>
+            <p class="small">Matching and Add a word trim one second from each end of all three clips. Dataset ZIP keeps the originals. Record at least 2.5 seconds.</p>
+            <div class="room-actions">
+              <button id="exportTake" class="button secondary" type="button" disabled>Dataset ZIP</button>
+              <button id="queryTake" class="button primary" type="button" disabled>Find matching signs</button>
+              <button id="add3dWord" class="button secondary" type="button" aria-expanded="false" aria-controls="enrollment3d" disabled>Add a word</button>
+            </div>
+            <section id="enrollment3d" class="room-enrollment" aria-labelledby="enrollment3dHeading" hidden>
+              <h3 id="enrollment3dHeading">Add to reconstructed 3D library</h3>
+              <label for="enrollment3dLabel">Word label</label>
+              <input id="enrollment3dLabel" maxlength="100" autocomplete="off" placeholder="Name this sign">
+              <p class="small">Process all three videos, review the reconstructed sign, then publish it for 3D recognition.</p>
+              <button id="process3dWord" class="button primary" type="button" disabled>Process labeled take</button>
+              <p id="enrollment3dStatus" class="small" role="status" aria-live="polite"></p>
+              <ol id="enrollment3dStages" class="room-stage-previews" aria-label="Reconstruction stages" hidden></ol>
+              <div id="enrollment3dReview" hidden>
+                <p id="enrollment3dStats" class="small"></p>
+                <ul id="enrollment3dWarnings" class="small"></ul>
+                <p class="small">Reconstructed motion: front and turned views</p>
+                <video id="enrollment3dPreview" controls playsinline preload="metadata" aria-label="Reconstructed 3D sign preview"></video>
+                <details><summary>Review the three trimmed videos</summary>
+                  <div class="room-source-review">
+                    <label>Front <video id="enrollment3dFront" controls playsinline preload="metadata" aria-label="Front source recording"></video></label>
+                    <label>Left <video id="enrollment3dLeft" controls playsinline preload="metadata" aria-label="Left source recording"></video></label>
+                    <label>Right <video id="enrollment3dRight" controls playsinline preload="metadata" aria-label="Right source recording"></video></label>
+                  </div>
+                </details>
+                <label class="check"><input id="approve3dWord" type="checkbox"> I reviewed the word, videos and reconstructed motion.</label>
+                <label id="replace3dWordField" class="check" hidden><input id="replace3dWord" type="checkbox"> Replace the saved 3D template for this word.</label>
+                <button id="publish3dWord" class="button primary" type="button" disabled>Publish to 3D library</button>
+              </div>
+            </section>
+            <p id="queryStatus" class="small" role="status"></p>
+            <h3 id="combinedHeading" hidden>Combined Top 5</h3>
+            <ol id="roomRanking" class="ranking" aria-label="Combined top matches"></ol>
+            <details id="viewMatches" hidden><summary>Results by camera</summary><ul id="viewRanking"></ul></details>
+          </section>
+        </div>
+        <div id="camerasPanel" class="result-body" hidden>
+          <ul id="cameraSlots" class="room-slots" aria-label="Camera readiness"></ul>
+          <div class="room-fields" id="localInviteSetup" hidden>
+            <label for="phoneAddress">Phone HTTPS address
+              <input id="phoneAddress" type="url" placeholder="https://192.168.1.20:8443"
+                     aria-describedby="localInviteHelp" autocapitalize="none" spellcheck="false">
+            </label>
+            <p id="localInviteHelp" class="small">Localhost only reaches this computer. Enter the HTTPS address that points to this VSL Studio server on your Wi-Fi network.</p>
+          </div>
+          <p class="small">Keep all three pages open. Hold still for the first and last second. Put timing flashes after the first second and before the final second so they remain in the processed clips.</p>
+        </div>
+      </section>
+    </div>
+    <p id="roomMessage" class="room-message" role="status"></p>
+  </main>
+</body>
+</html>

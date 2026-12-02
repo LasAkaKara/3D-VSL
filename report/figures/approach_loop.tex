@@ -1,0 +1,25 @@
+% Development scores are exposed repeatedly; reserved test scoring is separate.
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  approachstep/.style={draw=blue!65!black, fill=blue!6, rounded corners=2pt,
+    thick, align=center, text width=32mm, minimum height=15mm},
+  approachresult/.style={approachstep, draw=violet!65!black, fill=violet!6},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!65},
+  lab/.style={font=\sffamily\scriptsize, align=center, fill=white, inner sep=2pt}
+]
+\node[approachstep] (q) at (0,0) {State question\\and baseline};
+\node[approachstep] (i) at (4.3,0) {Implement variant;\\reuse cached inputs};
+\node[approachstep] (s) at (4.3,-2.3) {Select settings\\inside bank;\\inspect tune results};
+\node[approachstep] (r) at (0,-2.3) {Retain or reject;\\save configuration\\and results};
+\draw[arr] (q) -- (i);
+\draw[arr] (i) -- (s);
+\draw[arr] (s) -- (r);
+\draw[arr] (r) -- (q);
+\node[approachresult] (d) at (8.8,-2.3) {Report-signer scores\\for successive variants:\\development evidence};
+\draw[arr, dashed] (s) -- (d);
+\node[approachresult] (v) at (0,-5.0) {Fix procedure; select\\inside 19-signer bank;\\score validation};
+\draw[arr] (r) -- node[lab, right]{after development} (v);
+\node[approachstep, draw=red!65!black, fill=red!5, dashed, text width=39mm]
+  (t) at (5.0,-5.0) {Reserved test signers (4)\\not scored in this loop;\\final run pending};
+\draw[arr, dashed] (v) -- (t);
+\end{tikzpicture}

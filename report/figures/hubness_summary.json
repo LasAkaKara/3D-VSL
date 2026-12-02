@@ -1,0 +1,141 @@
+{
+  "protocol": "ref19 validation, uncorrected fused channel distance, all research-bank columns",
+  "representation": "pv2_trim_kiss_s0.03_m_r1",
+  "queries": 2789,
+  "templates": 7950,
+  "weights": [
+    0.4000000059604645,
+    0.4000000059604645,
+    0.20000000298023224
+  ],
+  "scales": [
+    33.131629943847656,
+    22.548891067504883,
+    4.180688381195068
+  ],
+  "missing_distance_fill": [
+    2.2882564067840576,
+    1.935686469078064,
+    2.5798490047454834
+  ],
+  "n10_skewness": 2.799167827361737,
+  "zero_n10_templates": 2788,
+  "max_n10": 54,
+  "max_wrong_wins": 8,
+  "top_one_percent_n10_share": 0.08368590892793115,
+  "top_one_percent_winner_share": 0.11007529580494801,
+  "top_wrong_templates": [
+    {
+      "take": "003302",
+      "gloss": "Cười",
+      "signer_id": "004",
+      "cohort": "pilot",
+      "status": "usable",
+      "column": 1549,
+      "n10": 48,
+      "wins": 13,
+      "wrong_wins": 8
+    },
+    {
+      "take": "019421",
+      "gloss": "Nhạt",
+      "signer_id": "024",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 5916,
+      "n10": 35,
+      "wins": 11,
+      "wrong_wins": 8
+    },
+    {
+      "take": "019654",
+      "gloss": "Anh",
+      "signer_id": "026",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 6017,
+      "n10": 41,
+      "wins": 7,
+      "wrong_wins": 7
+    },
+    {
+      "take": "000797",
+      "gloss": "Đắng",
+      "signer_id": "001",
+      "cohort": "pilot",
+      "status": "usable",
+      "column": 354,
+      "n10": 30,
+      "wins": 6,
+      "wrong_wins": 6
+    },
+    {
+      "take": "005933",
+      "gloss": "Bác",
+      "signer_id": "009",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 2733,
+      "n10": 24,
+      "wins": 7,
+      "wrong_wins": 6
+    },
+    {
+      "take": "020460",
+      "gloss": "Ông nội",
+      "signer_id": "026",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 6313,
+      "n10": 49,
+      "wins": 7,
+      "wrong_wins": 6
+    },
+    {
+      "take": "002681",
+      "gloss": "Thứ tư",
+      "signer_id": "004",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 1275,
+      "n10": 13,
+      "wins": 6,
+      "wrong_wins": 5
+    },
+    {
+      "take": "003856",
+      "gloss": "Nên",
+      "signer_id": "006",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 1796,
+      "n10": 15,
+      "wins": 8,
+      "wrong_wins": 5
+    },
+    {
+      "take": "008452",
+      "gloss": "Sớm",
+      "signer_id": "011",
+      "cohort": "continuation",
+      "status": "usable",
+      "column": 3892,
+      "n10": 30,
+      "wins": 8,
+      "wrong_wins": 5
+    },
+    {
+      "take": "008636",
+      "gloss": "Dỗi",
+      "signer_id": "011",
+      "cohort": "pilot",
+      "status": "usable",
+      "column": 3973,
+      "n10": 34,
+      "wins": 5,
+      "wrong_wins": 5
+    }
+  ],
+  "source": "pipeline/research/bank_v2_experiments/cache_ref19",
+  "note": "Template-level top-10, not ten distinct glosses. No hub correction or curation applied."
+}

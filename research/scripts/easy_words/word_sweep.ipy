@@ -1,0 +1,58 @@
+# Per-word distances on held-out signers, all templates, k=3 configuration (= website). Low-memory:
+# memory-mapped matrices, one channel / row chunk at a time; mirrors Study.load_rep + Scorer.D('channel').
+import os, json, resource
+os.chdir('src')  # run from research/: ipython scripts/easy_words/word_sweep.ipy
+METHOD_ONLY = True
+%run -i ./02_method.ipynb
+import numpy as np
+OUT = '../results/word_sweep.npz'  # git-ignored (*.npz)
+rss = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+
+study = Study('ref19')
+cfg = {c['k']: c for c in json.load(open('../results/main_results.json'))['configurations']}[3]
+assert cfg['hub'] == 'channel', cfg
+w = np.array(cfg['weights'], np.float32); alpha, nh = cfg['alpha'], cfg['hub_neighbours']
+L = {(o, c): np.load(study.path(f'{FINAL}_{o}_{c}'), mmap_mode='r') for o in ('plain', 'mirq') for c in CHANNEL_NAMES}
+M = len(study.DB)
+
+def norm(x, c):
+    x = x / scales[c]
+    x[~np.isfinite(x)] = fill[c]
+    return x
+
+scales, fill = [], []
+inner2 = study.INNER[::2]
+for c in CHANNEL_NAMES:
+    v = np.asarray(L['plain', c][inner2]).ravel(); v = v[np.isfinite(v)]
+    med = np.median(v); scales.append(med); fill.append(np.percentile(v, 95) / med); del v
+print('scales', scales, 'rss MB', rss(), flush=True)
+
+# channel hub term [M, C]: per template, mean of nh smallest mirror-min distances to database takes of other signers
+sig_rows = study.SIG[study.INNER]
+hub = np.empty((M, 3), np.float32)
+for ci, c in enumerate(CHANNEL_NAMES):
+    m = np.minimum(norm(np.asarray(L['plain', c][study.INNER], np.float32), ci),
+                   norm(np.asarray(L['mirq', c][study.INNER], np.float32), ci))
+    for j in range(M):
+        col = m[sig_rows != study.SDB[j], j]
+        hub[j, ci] = np.partition(col, nh)[:nh].mean()
+    del m
+    print('hub', c, 'rss MB', rss(), flush=True)
+hw = hub @ w
+
+q = np.concatenate([study.queries(study.TUNE), study.queries(study.REPORT)])
+cols = np.argsort(study.YDB, kind='stable'); yc = study.YDB[cols]
+starts = np.flatnonzero(np.r_[True, yc[1:] != yc[:-1]])
+S = np.full((len(q), len(study.labels)), np.inf, np.float32)
+for a in range(0, len(q), 400):
+    rows = q[a:a + 400]
+    best = None
+    for o in ('plain', 'mirq'):
+        d = sum(w[ci] * norm(np.asarray(L[o, c][rows], np.float32), ci) for ci, c in enumerate(CHANNEL_NAMES))
+        best = d if best is None else np.minimum(best, d)
+    best -= alpha * hw[None, :]
+    S[a:a + 400, yc[starts]] = np.minimum.reduceat(best[:, cols], starts, axis=1)
+own = S[np.arange(len(q)), study.Y[q]]
+print('Top-1 held-out (tune+report)', float(((S < own[:, None]).sum(1) == 0).mean()), 'rss MB', rss())
+nt = len(study.queries(study.TUNE))
+np.savez(OUT, S=S, y=study.Y[q], signer=study.SIG[q], report=np.arange(len(q)) >= nt, labels=np.array(study.labels))

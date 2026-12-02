@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>VSL Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/comparison.js" defer></script>
+  <script src="/phone-link.js" defer></script>
+  <script src="/three-camera.js" defer></script>
+  <script src="/live.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to sign capture</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="VSL Studio home"><span class="brand-mark" aria-hidden="true">v.</span> VSL Studio</a>
+    <nav class="mode-switch" aria-label="Workspace mode">
+      <button id="liveMode" type="button" aria-pressed="true">Recognize</button>
+      <button id="enrollMode" type="button" aria-pressed="false">Add a word</button>
+    </nav>
+    <div class="global-controls">
+      <div class="backend-choice">
+        <label for="matchingLibrary">Library</label>
+        <select id="matchingLibrary" aria-describedby="libraryHelp"><option value="projected">Reconstructed 3D</option><option value="native">2D + saved videos</option></select>
+        <span class="sr-only" id="libraryHelp">Saved word videos are searched in the 2D library.</span>
+      </div>
+      <span class="connection" id="connection" role="status">Connecting to server…</span>
+    </div>
+  </header>
+  <main class="studio">
+    <h1 class="sr-only" id="title">Recognize signs</h1>
+    <section class="workspace" id="workspace" aria-label="Sign workspace">
+      <section class="capture panel" aria-label="Capture stage">
+        <div class="stage-toolbar">
+          <div class="source-switch" role="group" aria-label="Video source">
+            <button id="cameraSource" type="button" aria-pressed="true"><span aria-hidden="true">◉</span> Camera</button>
+            <button id="uploadButton" type="button" aria-pressed="false" disabled><span aria-hidden="true">↑</span> Upload video</button>
+            <button id="recordSource" type="button" aria-pressed="false"><span aria-hidden="true">⏺</span> Record clip</button>
+          </div>
+          <select id="cameraDevice" class="camera-device" aria-label="Camera"><option value="">This computer</option><option value="phone">Android phone (Wi-Fi)</option></select>
+          <div class="enrollment-label" id="labelField" hidden>
+            <label for="wordLabel">Word label</label><input id="wordLabel" maxlength="100" autocomplete="off" placeholder="e.g. Xin chào">
+          </div>
+          <label class="overlay-switch" id="threeSwitch" hidden title="Record from this camera and two phones, then publish to the reconstructed 3D library"><input type="checkbox" id="threeCameras"> 3 cameras → 3D library</label>
+          <div class="stage-options">
+            <label class="overlay-switch" id="overlaySwitch" hidden><input type="checkbox" id="showSkeleton"> Skeleton</label>
+            <div id="liveOptions" class="stage-options">
+              <label class="overlay-switch"><input id="liveAuto" type="checkbox"> Auto-split on pause</label>
+              <details id="livePauseMenu" class="settings-popover" hidden>
+                <summary><span aria-hidden="true">☷</span> <span id="pauseSettingLabel">1.2 s · Tolerant</span></summary>
+                <div id="livePauseSettings" class="settings-panel" hidden>
+                  <label for="livePause">Pause to split a word (seconds)</label>
+                  <input id="livePause" type="number" min="0.6" max="2.5" step="0.1" value="1.2">
+                  <label for="liveTolerance">Pause tolerance</label>
+                  <select id="liveTolerance" aria-describedby="liveToleranceHelp"><option value="normal">Normal</option><option value="relaxed" selected>More tolerant of jitter</option><option value="precise">Sensitive to small movements</option></select>
+                  <p id="liveToleranceHelp" class="small">The default tolerates more camera jitter. Translation starts after a pause three times this word interval; unchosen words use option 1.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div id="phonePanel" class="phone-panel small" hidden>
+          <p><strong id="phoneCode" class="phone-code"></strong> <span id="phoneInvite"></span></p>
+          <p><span id="phoneStatus" role="status">Pairing…</span> <span id="phoneHealth"></span></p>
+        </div>
+        <div id="threePanel" class="phone-panel small" hidden>
+          <p id="threeInvite"></p>
+          <div class="three-sides">
+            <p>Left phone <strong id="leftCode" class="phone-code"></strong><br><span id="leftStatus" role="status"></span> <span id="leftHealth"></span></p>
+            <p>Right phone <strong id="rightCode" class="phone-code"></strong><br><span id="rightStatus" role="status"></span> <span id="rightHealth"></span></p>
+          </div>
+        </div>
+        <input id="phoneAddress" class="phone-address" type="url" placeholder="https://172.20.10.2:8443" aria-label="HTTPS address of this server for the phone" autocapitalize="none" spellcheck="false" hidden>
+        <div class="capture-stage" id="captureStage">
+          <div class="media-shell" id="mediaShell" data-view="Front · this computer">
+            <div class="placeholder" id="placeholder"><span class="pose-guide" aria-hidden="true"></span><h2>Bring a sign into view</h2><p>Face the camera with your shoulders and both hands in view.</p></div>
+            <div id="uploadDrop" class="upload-drop" hidden>
+              <div><span class="upload-icon" aria-hidden="true">↑</span><h2>Drop a sign video here</h2><button id="browseVideo" class="button secondary" type="button">Browse files</button><p class="small">Video files · up to 12 seconds · 50 MiB</p></div>
+            </div>
+            <video id="camera" autoplay playsinline muted hidden aria-label="Live camera preview"></video>
+            <video id="playback" controls playsinline hidden aria-label="Sign video preview"></video>
+            <canvas id="liveSnapshot" hidden aria-label="Last analyzed camera frame with its matching skeleton"></canvas>
+            <canvas id="skeleton" hidden aria-label="Detected body and hand landmarks"></canvas>
+            <div id="recordingBadge" class="recording-badge" hidden><span aria-hidden="true">●</span> Recording <span id="recordingTime">0.0s</span></div>
+            <div id="liveCameraInfo" hidden>
+              <div class="live-hud">
+                <h2 id="liveState" role="status">Camera is off</h2><p id="liveMetrics" class="small"></p>
+                <div id="liveSignerControls" hidden><p id="liveSignerStatus" class="small" role="status"></p><div id="liveSigners" class="input-actions" role="group" aria-label="Choose signer"></div></div>
+              </div>
+              <div class="live-meter"><p class="small" id="liveMessage">Start the camera to extract landmarks as you sign.</p><progress id="livePauseProgress" value="0" max="1" aria-label="Stillness before word boundary"></progress></div>
+            </div>
+          </div>
+          <div class="media-shell side-shell" data-view="Left phone" hidden><video id="leftVideo" autoplay muted playsinline aria-label="Left phone view"></video></div>
+          <div class="media-shell side-shell" data-view="Right phone" hidden><video id="rightVideo" autoplay muted playsinline aria-label="Right phone view"></video></div>
+          <section class="sequence panel camera-captions" id="sequencePanel" aria-labelledby="sequenceHeading">
+            <h2 class="eyebrow" id="sequenceHeading">Word captions</h2>
+            <div class="sequence-bar">
+              <div id="wordList" class="word-list" aria-live="polite"></div>
+              <form id="wordForm"><label class="sr-only" for="customWord">Add or correct a word</label><input id="customWord" name="word" maxlength="100" autocomplete="off" placeholder="Type or correct a word"><button class="button secondary" type="submit" aria-label="Add word" title="Add word">+</button></form>
+              <div class="translation-controls"><button class="text-button" id="clearWords" type="button" disabled>Clear</button><button class="button primary" id="translateButton" type="button" disabled>Translate</button></div>
+            </div>
+            <div class="translation-result" id="translationResult" hidden><p id="translatedSentence" class="translated-sentence"></p><p id="translationSource" class="small"></p><p id="translationStale" class="small" role="status"></p></div>
+            <p id="translationStatus" class="small" role="status">Checking sentence generation…</p>
+          </section>
+        </div>
+        <div class="stage-dock">
+          <button id="liveStart" class="button primary" type="button" disabled>Start live camera</button>
+          <button id="cameraButton" class="button secondary" type="button" hidden>Enable camera</button>
+          <button id="recordButton" class="button record" type="button" hidden>Start recording</button>
+          <input class="sr-only" id="fileInput" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" aria-label="Choose sign video" tabindex="-1">
+          <div class="live-controls" id="liveControls" hidden>
+            <div id="liveManualControls" class="input-actions"><button id="liveSignStart" class="button primary" type="button" disabled>Start sign</button><button id="liveSignStop" class="button primary" type="button" disabled>Stop sign &amp; match</button></div>
+            <button id="liveFinish" class="button secondary" type="button" disabled>Finish word now</button>
+            <button id="liveDiscard" class="button text-button" type="button" disabled>Discard</button>
+          </div>
+          <details class="capture-help settings-popover">
+            <summary aria-label="Capture help" title="Capture help">ⓘ</summary>
+            <div class="settings-panel"><p id="captureTip">Keep your head, shoulders and hands visible. Capture one complete word at a time.</p><p id="liveBoundaryHelp" class="small"></p></div>
+          </details>
+          <span id="clipName" class="clip-name">No video selected</span>
+          <button id="livePauseToggle" class="button text-button" type="button" aria-pressed="false" hidden disabled>Pause live</button>
+          <button id="liveStop" class="button secondary" type="button" hidden disabled>Stop camera</button>
+          <button class="button primary" id="queryButton" type="button" hidden disabled>Process labeled video <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="camera-message small" id="cameraMessage" role="status" hidden></p>
+      </section>
+      <section class="matches panel" aria-labelledby="matchesHeading" aria-busy="false" id="matchesPanel">
+        <h2 class="sr-only" id="matchesHeading"><span id="matchesTitle">Closest matches</span></h2>
+        <div class="panel-tabs" role="group" aria-label="Results view">
+          <button id="matchesButton" type="button" aria-pressed="true" aria-controls="matchStates">Matches</button>
+          <button id="followButton" type="button" aria-pressed="false" aria-expanded="false" aria-controls="followPanel">Follow a Sign</button>
+          <button id="captureDetailsButton" type="button" aria-pressed="false" aria-controls="capturePanel">Capture details</button>
+          <button id="reviewButton" type="button" aria-pressed="true" aria-controls="matchStates" hidden>Review</button>
+          <button id="templatesButton" type="button" aria-pressed="false" aria-controls="libraryPanel" hidden>My templates</button>
+        </div>
+        <div class="result-body" id="matchStates">
+          <div class="empty" id="empty"><h3>Your matches will appear here</h3><p>Start with a complete, single-word sign.</p></div>
+          <div class="processing" id="processing" hidden role="status" aria-live="polite">
+            <p class="eyebrow">Processing on server</p><h3 id="progressMessage">Uploading video…</h3><progress id="progress" aria-label="Video processing progress"></progress><p id="progressDetail" class="small">Your video stays available while the server works.</p><p class="small">Elapsed <span id="elapsed">0s</span></p>
+          </div>
+          <div class="error" id="error" hidden role="alert"><h3>Let’s try that again</h3><p id="errorMessage"></p><button class="button secondary" id="retryButton" type="button">Retry this video</button></div>
+          <div id="livePanel" hidden>
+            <div class="empty" id="noMatch" role="status" hidden><h3>No sign found</h3><p>No match was close enough. Try another recording with both hands in view.</p></div>
+            <div class="ranking-heading"><h3 id="matchesTag">Top 5 matches</h3><span class="small">Lower is closer</span></div>
+            <ol id="liveRanking" class="ranking" aria-label="Five closest words"></ol>
+            <p id="liveQueue" class="small" role="status"></p>
+            <p id="liveResultIntro" class="result-intro"></p>
+          </div>
+          <div id="enrollmentReview" class="enrollment-review" hidden>
+            <p class="eyebrow">Ready for your review</p><h3 id="reviewLabel"></h3>
+            <dl class="review-stats" id="reviewStats"></dl><ul class="review-warnings" id="reviewWarnings"></ul>
+            <p class="notice">Passing processing doesn’t verify the word’s meaning or guarantee recognition accuracy.</p>
+            <div class="review-actions">
+              <label class="review-check"><input id="approveTemplate" type="checkbox"> I checked this video and its word label.</label>
+              <label class="review-check" id="replaceField" hidden><input id="replaceTemplate" type="checkbox"> Replace the saved template for this word.</label>
+              <button class="button primary" id="publishButton" type="button" disabled>Publish word template</button>
+              <p id="publishMessage" class="small" role="status"></p>
+            </div>
+          </div>
+        </div>
+        <div id="threeReview" class="enrollment-review" hidden>
+          <p class="eyebrow">Ready for your review · 3D</p><h3 id="threeLabel"></h3>
+          <p id="threeStats" class="small"></p><ul class="review-warnings" id="threeWarnings"></ul>
+          <video id="threePreview" controls playsinline preload="metadata" aria-label="Reconstructed 3D sign preview"></video>
+          <details><summary>The three trimmed videos</summary>
+            <div class="three-sides">
+              <video id="threeFront" controls playsinline preload="metadata" aria-label="Front recording"></video>
+              <video id="threeLeft" controls playsinline preload="metadata" aria-label="Left recording"></video>
+              <video id="threeRight" controls playsinline preload="metadata" aria-label="Right recording"></video>
+            </div>
+          </details>
+          <div class="review-actions">
+            <label class="review-check"><input id="threeApprove" type="checkbox"> I reviewed the word, videos and reconstructed motion.</label>
+            <label class="review-check" id="threeReplaceField" hidden><input id="threeReplace" type="checkbox"> Replace the saved 3D template for this word.</label>
+            <button class="button primary" id="threePublish" type="button" disabled>Publish to 3D library</button>
+            <p id="threeMessage" class="small" role="status"></p>
+          </div>
+        </div>
+        <section id="followPanel" class="follow-panel result-body" aria-labelledby="followHeading" hidden>
+          <div class="follow-heading"><h3 id="followHeading">Watch and imitate</h3><button id="followClose" class="text-button" type="button" aria-label="Close Follow a Sign">Close</button></div>
+          <label class="sr-only" for="followWord">Choose a word</label><select id="followWord" disabled aria-describedby="followStatus"><option>Loading words…</option></select>
+          <video id="followVideo" controls loop muted playsinline preload="metadata" aria-label="Reference sign to imitate"></video>
+          <p id="followStatus" class="small" role="status">Choose a word to see its sign.</p>
+        </section>
+        <section id="capturePanel" class="result-body" aria-label="Capture details" hidden>
+          <p id="captureEmpty" class="small">Record or upload a sign to inspect its capture.</p>
+          <details id="liveDiagnostics" class="live-diagnostics" hidden><summary class="sr-only" tabindex="-1" aria-hidden="true">Capture details</summary>
+            <p id="comparisonStatus" class="small" role="status"></p>
+            <div class="capture-comparison">
+              <div class="capture-views">
+                <figure><figcaption>Raw capture</figcaption><div class="comparison-media"><video id="captureVideo" controls playsinline muted loop preload="none" aria-label="Captured sign with raw skeleton"></video><canvas id="captureOverlay" aria-label="Raw skeleton overlay"></canvas></div></figure>
+                <figure id="postprocessedCapture" hidden><figcaption>Post-processed capture</figcaption><div class="comparison-media"><canvas id="postprocessedCanvas" role="img" aria-label="Captured sign with the Kalman/RTS skeleton"></canvas></div></figure>
+              </div>
+              <figure id="referenceView"><figcaption id="referenceCaption">Retrieved skeleton</figcaption><label class="small" for="referenceChoice">Reference to compare</label><select id="referenceChoice" aria-describedby="comparisonStatus"></select><canvas id="referenceCanvas" width="640" height="400" aria-label="Retrieved reference skeleton"></canvas></figure>
+            </div>
+            <p class="small">Play or seek the raw capture to control playback. The reference follows the relative position in the clip.</p>
+          </details>
+        </section>
+        <section class="library result-body" id="libraryPanel" aria-labelledby="libraryHeading" hidden>
+          <div class="ranking-heading"><h3 id="libraryHeading">Saved word templates</h3><button class="text-button" id="refreshLibrary" type="button">Refresh</button></div>
+          <p class="small" id="libraryMessage" role="status"></p><div class="template-list" id="templateList"></div>
+        </section>
+      </section>
+    </section>
+
+  </main>
+</body>
+</html>

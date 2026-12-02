@@ -1,0 +1,49 @@
+% Stage 1 pipeline diagram. Included by sections/06_methodology.tex.
+% Box colours mark the three groups of Section 6.1 (6.1.1 / 6.1.2 / 6.1.3).
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=4mm and 5mm,
+  stg/.style={draw=#1!70!black, fill=#1!12, rounded corners=2pt, thick,
+               align=center, text width=22mm, minimum height=11mm},
+  iobox/.style={draw=black!60, fill=black!4, rounded corners=2pt, thick,
+             align=center, text width=20mm, minimum height=11mm},
+  refuse/.style={draw=black!45, dashed, rounded corners=2pt, align=center,
+              text width=20mm, minimum height=7mm, text=black!70},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70},
+  rej/.style={-{Stealth[length=1.6mm]}, black!45, dashed},
+]
+% ---- row 1: inputs, 6.1.1 synchronisation and cameras
+\node[iobox] (in) {Front, left, right\\RGB videos\\of one take};
+\node[iobox, right=of in] (pose) {RTMW 2D\\keypoints and\\confidences};
+\node[stg=blue, right=of pose] (src) {Source identity\\check};
+\node[stg=blue, right=of src] (clock) {30\,Hz capture clock\\+ RGB-flow\\view offsets};
+\node[stg=blue, right=of clock] (cam) {Camera estimation\\body joints +\\bone-length prior};
+% ---- row 2: 6.1.2 triangulation, 6.1.3 smoothing, output
+\node[stg=orange, below=12mm of cam] (dlt) {Weighted\\triangulation\\(all views, pairs)};
+\node[stg=orange, left=of dlt] (cons) {Whole-hand\\consensus\\across views};
+\node[stg=orange, left=9mm of cons] (rec) {Two-view\\recovery\\(if no view left)};
+\node[stg=teal, left=of rec] (ekf) {Pixel-space EKF\\+ RTS smoother};
+\node[iobox, left=of ekf, fill=teal!6] (tpl) {3D template\\+ per-joint\\support flags};
+% ---- flow
+\draw[arr] (in) -- (pose);
+\draw[arr] (pose) -- (src);
+\draw[arr] (src) -- (clock);
+\draw[arr] (clock) -- (cam);
+\draw[arr] (cam) -- (dlt);
+\draw[arr] (dlt) -- (cons);
+\draw[arr] (cons) -- node[above, font=\sffamily\tiny, text=black!60]{none agree} (rec);
+\draw[arr] (cons.north) -- ++(0,3.5mm) -| node[pos=0.25, above, font=\sffamily\tiny, text=black!60]{views agree} (ekf.north);
+\draw[arr] (rec) -- (ekf);
+\draw[arr] (ekf) -- (tpl);
+% ---- refusals: evidence that is withheld instead of guessed
+\node[refuse, above=5mm of src] (srcout) {wrong view excluded\\or take held};
+\draw[rej] (src) -- (srcout);
+\node[refuse, below=7mm of rec] (recout) {hand withheld\\for that frame};
+\draw[rej] (rec) -- (recout);
+\node[refuse, below=7mm of tpl] (tplout) {unobserved joints\\masked in Stage 2};
+\draw[rej] (tpl) -- (tplout);
+% ---- legend (left to right: 6.1.1, 6.1.2, 6.1.3)
+\node[stg=teal, text width=14mm, minimum height=5mm, above=5mm of cam] (l3) {6.1.3};
+\node[stg=orange, text width=14mm, minimum height=5mm, left=2mm of l3] (l2) {6.1.2};
+\node[stg=blue, text width=14mm, minimum height=5mm, left=2mm of l2] (l1) {6.1.1};
+\end{tikzpicture}

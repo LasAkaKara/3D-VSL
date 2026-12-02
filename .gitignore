@@ -1,0 +1,21 @@
+# pose models: download with web/download_models.py
+web/data/checkpoints/
+# created when the website runs
+web/runs/
+web/query_runs/
+web/data/gallery/
+web/data/takes/
+web/data/lan-https/
+web/data/follow-signs/
+web/.runtime/
+web/.local-llm/
+web/.venv*/
+# research data (controlled access) and environments
+research/data/
+research/.venv/
+research/results/word_sweep.npz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.so
+*.partial

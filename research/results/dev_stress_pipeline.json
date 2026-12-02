@@ -1,0 +1,114 @@
+{
+ "natural": {
+  "status": {
+   "ok": 100,
+   "warn": 0,
+   "reject": 0
+  },
+  "gated": {
+   "none": 100,
+   "gateL": 0,
+   "gateR": 0,
+   "gateLR": 0
+  },
+  "1": {
+   "top1": 75,
+   "top5": 95,
+   "n": 100
+  },
+  "2": {
+   "top1": 79,
+   "top5": 96,
+   "n": 100
+  },
+  "3": {
+   "top1": 81,
+   "top5": 97,
+   "n": 100
+  }
+ },
+ "inactive_hand_absent": {
+  "status": {
+   "ok": 0,
+   "warn": 100,
+   "reject": 0
+  },
+  "gated": {
+   "none": 0,
+   "gateL": 71,
+   "gateR": 29,
+   "gateLR": 0
+  },
+  "1": {
+   "top1": 55,
+   "top5": 89,
+   "n": 100
+  },
+  "2": {
+   "top1": 62,
+   "top5": 90,
+   "n": 100
+  },
+  "3": {
+   "top1": 62,
+   "top5": 92,
+   "n": 100
+  }
+ },
+ "active_hand_middle_gap": {
+  "status": {
+   "ok": 100,
+   "warn": 0,
+   "reject": 0
+  },
+  "gated": {
+   "none": 100,
+   "gateL": 0,
+   "gateR": 0,
+   "gateLR": 0
+  },
+  "1": {
+   "top1": 71,
+   "top5": 93,
+   "n": 100
+  },
+  "2": {
+   "top1": 75,
+   "top5": 96,
+   "n": 100
+  },
+  "3": {
+   "top1": 75,
+   "top5": 96,
+   "n": 100
+  }
+ },
+ "body_arms_only": {
+  "status": {
+   "ok": 0,
+   "warn": 100,
+   "reject": 0
+  },
+  "gated": {
+   "none": 0,
+   "gateL": 0,
+   "gateR": 0,
+   "gateLR": 100
+  },
+  "1": {
+   "top1": 18,
+   "top5": 49,
+   "n": 100
+  },
+  "2": {
+   "top1": 19,
+   "top5": 50,
+   "n": 100
+  },
+  "3": {
+   "top1": 13,
+   "top5": 43,
+   "n": 100
+  }
+ }
+}

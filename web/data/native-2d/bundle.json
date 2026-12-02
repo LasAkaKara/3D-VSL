@@ -1,0 +1,16 @@
+{
+  "root": ".",
+  "protocol": "pipeline/work/retrieval_fix_v1/runs/bd4a77e260fe445c/protocol.json",
+  "metric": "pipeline/work/retrieval_fix_v1/runs/bd4a77e260fe445c/selected_metric.npz",
+  "metric_sha256": "d34affac7c6fbe98d04204984f68169bb4b8a2073d0be47d189870fd7bab1fb8",
+  "gallery_manifest": "pipeline/work/full_front_dtw_v1/manifest.json",
+  "feature_cache": "pipeline/work/retrieval_fix_v1/feature_cache/ab9177a49dd58d5b5364",
+  "native_cache": "pipeline/work/retrieval_fix_v1/runs/bd4a77e260fe445c/native",
+  "band": 0.3,
+  "run_id": "bd4a77e260fe445c2f3ca14b076b49110cd64eec79fdd894e2025392313e7895",
+  "primary_method": "learned",
+  "entrypoints_sha256": {
+    "pipeline/scripts/retrieval_core/service.py": "2d8249018a42d9c79f94ee1985bb469a32d20a2837e684ca9099bbd1d4bdc496",
+    "pipeline/scripts/recognize_query.py": "5071f04e2fb3f95aaa3c2d8bc35721b4be80f4403b6a0cccc3a1856506793bec"
+  }
+}

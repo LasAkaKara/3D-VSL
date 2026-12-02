@@ -1,0 +1,109 @@
+{
+  "candidates_sha256": "d118eb37ade007682cadebc9ae314eea1ccc9d870ab7a9d7e35f3348682ca28e",
+  "code": {
+    "pipeline/research/bank_v2_experiments/prepare.py": "91a3df5096de1ff8ac1c036da0752ea8cb15bb8c4044afe9f35b187cf5c443e4",
+    "pipeline/research/bank_v2_experiments/distances.py": "2e2c13aa9e9521608c87b341b93c93d066a25437350e3b35f0bea31ae4df87cd",
+    "pipeline/research/bank_v2_experiments/lowshot_distances.py": "c31944574f88e0c7b493c31bf2aa00783bb41cc2a5f45c152c16625f52728a41",
+    "pipeline/research/bank_v2_experiments/visibility.py": "45cfe57c6bf5538dd8031fd23c0f2b0228b15389324acb08fc7ffd5ce9d8d6b7",
+    "pipeline/research/method_1_2/lab.py": "11d058a856a27a12ef3bdbea0c11d25011c9258d8d29e30893bfa2004014030d",
+    "pipeline/research/method_1_2/dtw_valid.cpp": "548e5c98b9e8044e4bc314f737d3143dd967ff759a1df5338356cab8f22d546b",
+    "pipeline/scripts/retrieval_pilot.py": "cac009c01ca33752682833c21e898beffd1c6e8ea47580eb1daa5f4861b81e60",
+    "pipeline/scripts/24_retrieval_features.py": "e734a6b2a63cc9be94d5177c7c9d7909b6ea93e8a2ec593cfd8ee8bd2d3bd0a1",
+    "pipeline/work/retrieval_pilot_v2/policy.json": "dc0d2e60fa8da1b1564c568946410819ba0e61422d2d06c4f3fda83b2c66125b",
+    "pipeline/web/build_projected.py": "7f9071a0531d72077a03086a73a3d7953b3e1c237ba23d05891d73a5ea49d910",
+    "pipeline/web/projected.py": "5687c5c8bdbf3338b3235a39a27ce3ac50093ae799500aed8261edd6fb22e4b7"
+  },
+  "trained_metric_sha256": {
+    "pipeline/research/bank_v2_experiments/cache_ref19/kissme_pv2_trim_kiss_s0.03_m_r1.npz": "38a49961cf6936313ef726d70f0e6ebea486d58b20e76a8584be2b5b6fcb0cd3",
+    "pipeline/research/bank_v2_experiments/cache_ref19/kissme_pv2_trim_kiss_s0.03_m_r1_gateL.npz": "8b7e2a21f7a4f20bc75c48207f84c3d7d746a6fdf12c382cc1cab99b0d66c8d6",
+    "pipeline/research/bank_v2_experiments/cache_ref19/kissme_pv2_trim_kiss_s0.03_m_r1_gateR.npz": "2a453fa6fadb21b1297ea6b4903f0f373b95993a4772dfdecad1728a5a45b20e",
+    "pipeline/research/bank_v2_experiments/cache_ref19/kissme_pv2_trim_kiss_s0.03_m_r1_gateLR.npz": "25fd0a7b4a6ff498c4bee9e6a7343ca13ce461f46795784b220a53872f12f2f8"
+  },
+  "configuration": {
+    "rep": "pv2_trim_kiss_s0.03_m_r1",
+    "k": 3,
+    "weights": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "hub": "channel",
+    "alpha": 0.75,
+    "hub_neighbours": 20,
+    "select": "margin",
+    "min_template_hand_coverage": 0.0,
+    "internal_top1": 0.8163522012578617,
+    "tune": {
+      "top1": 0.8562208676945141,
+      "top5": 0.9756185012549301,
+      "top10": 0.987809250627465
+    },
+    "report": {
+      "top1": 0.8562208676945141,
+      "top5": 0.9756185012549301,
+      "top10": 0.987809250627465
+    }
+  },
+  "configuration_file_sha256": "737070db67efe4bc6dc72d4def1c872b770cbb3fa5aa8dac6c2990a25ae926bd",
+  "descriptor_settings": {
+    "target_fps": 12.5,
+    "max_frames": 64,
+    "confidence_fraction": 0.25,
+    "minimum_anchor_fraction": 0.5,
+    "minimum_trajectory_fraction": 0.5,
+    "minimum_frames": 4,
+    "band_fraction": 0.15,
+    "missing_squared_cost": 4.0,
+    "block_scales": [
+      1.0,
+      0.25,
+      0.1
+    ],
+    "mono_root_depth": 5.14388,
+    "mono_focal": [
+      1145.04940459,
+      1143.78109572
+    ]
+  },
+  "template_selection": "sample: 351 of the 7940 reference templates, 20 words",
+  "calibration": "Cleaned reference rows/columns only; 150 reference queries for visibility-pattern scale factors",
+  "yaw_canonical": "Cleaned reference templates only; validation/test poses excluded",
+  "run_id": "dc1d89ed946d92b62b76ba5c7b16af1d815ac4fbf9019e98ba99b5f354ee0e33",
+  "source_distance_sha256": {
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_plain_traj.npy": "4de43832f38b1adf548845994ca9063095ac852195e530b464b2ab4ff5f26594",
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_mirq_traj.npy": "aa768b53a31228a805d4678155c6e0941c6547cbb8cda3c09adee02a3b24fa98",
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_plain_shape.npy": "e1d05b566e51bf409670c8e72ddd9e87318d52a569b83ec88ca892b08c458340",
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_mirq_shape.npy": "5bdc2f14b9cc6925dbebe266feadef4457f9f9afafd7b6afeb20f914430190b2",
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_plain_vel.npy": "d202be8af70d87a9446fa97caaa333eb48936a9afe73cf0b016af8e55b2c53ac",
+    "pipeline/research/bank_v2_experiments/cache_ref19/L_pv2_trim_kiss_s0.03_m_r1_mirq_vel.npy": "0c9520edb6ee0c42cd2fe9aa0dfd2f405a8055477c7172b6d1ae39e9c9c3df4c"
+  },
+  "artifacts": {
+    "deployment.pkl": "342dfa08171d7438abdc07553d7c889ae8325fcfa15124ecd28391c8c86549ba"
+  },
+  "templates": 351,
+  "labels": 20,
+  "build_seconds": 76.08073128800606,
+  "visibility_scale_factors": {
+    "()": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "(0,)": [
+      1.2307997941970825,
+      2.299548864364624,
+      1.0
+    ],
+    "(1,)": [
+      1.1477497816085815,
+      1.5699776411056519,
+      1.0
+    ],
+    "(0, 1)": [
+      1.4956953525543213,
+      1.0,
+      1.0
+    ]
+  },
+  "sample_of_run_id": "87a833c62c299f34695b490a08c67bce1e106323fd78ac590787590ee82879ce"
+}

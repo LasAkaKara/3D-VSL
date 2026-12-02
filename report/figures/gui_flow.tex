@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  ubox/.style={draw=#1!65!black,fill=#1!6,rounded corners=2pt,
+    text width=30mm,minimum height=15mm,align=center,thick},
+  uarr/.style={-{Stealth[length=2mm]},thick,black!65}]
+\node[ubox=blue] (a1) at (0,0) {Recognise\\upload or live camera};
+\node[ubox=blue] (a2) at (4,0) {Select signer;\\manual cut or\\automatic pause};
+\node[ubox=blue] (a3) at (8,0) {Review Top-5\\word candidates};
+\node[ubox=blue] (a4) at (12,0) {Edit caption queue;\\optional sentence draft};
+\node[ubox=teal] (b1) at (0,-2.5) {Add a word\\labelled video};
+\node[ubox=teal] (b2) at (4,-2.5) {Extract pose\\and descriptor};
+\node[ubox=teal] (b3) at (8,-2.5) {Review skeleton\\and confirm label};
+\node[ubox=teal] (b4) at (12,-2.5) {Publish template;\\query immediately};
+\node[ubox=violet] (c1) at (0,-5) {Three-camera room\\create and invite};
+\node[ubox=violet] (c2) at (4,-5) {Record all views;\\upload originals};
+\node[ubox=violet] (c3) at (8,-5) {Reconstruct;\\review stage previews};
+\node[ubox=violet] (c4) at (12,-5) {Confirm and publish\\valid 3D template};
+\foreach \a/\b in {a1/a2,a2/a3,a3/a4,b1/b2,b2/b3,b3/b4,c1/c2,c2/c3,c3/c4}
+  \draw[uarr] (\a)--(\b);
+\end{tikzpicture}

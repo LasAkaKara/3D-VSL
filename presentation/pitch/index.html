@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-VSL: Multiview-adapted and Time-dynamic retrieval for Vietnamese Sign Language few-shot learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stage:#E4E0D8; --paper:#F7F5F0; --paper2:#EEEAE2; --card:#FFFFFF; --img:#F6F4EF;
+  --ink:#1B2232; --ink2:#465065; --muted:#7A8396; --line:#D9D3C7; --line2:#C9C2B4;
+  --traj:#2F62D0; --shape:#E07A2E; --vel:#159C86; --bad:#D2423A; --good:#1F8A4C;
+  --navy:#131D33; --navy2:#1E2B48; --ours:#2F62D0; --oursl:#8EA9E8;
+  --hud:#1B2232; --hudtext:#F7F5F0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --stage:#0B0E14; --hud:#F7F5F0; --hudtext:#1B2232; }
+}
+:root[data-theme="dark"]{ --stage:#0B0E14; --hud:#F7F5F0; --hudtext:#1B2232; }
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--stage);overflow:hidden}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;
+  background:var(--paper);padding:64px 96px 92px;overflow:hidden;opacity:0;visibility:hidden;
+  transform:scale(var(--s,0.5));transition:opacity .35s ease, visibility .35s;font-size:26px;line-height:1.4}
+.slide.active{opacity:1;visibility:visible}
+.slide.dark{background:var(--navy);color:#EEF1F7}
+.slide.alt{background:var(--paper2)}
+
+/* type scale: 88 / 54 / 34 / 26 / 20 */
+.kicker{font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.dark .kicker{color:#93A3C4}
+h1{font-size:88px;line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0}
+h2{font-size:54px;line-height:1.08;font-weight:700;letter-spacing:-.015em;margin:0 0 14px}
+h3{font-size:34px;line-height:1.15;font-weight:650;margin:0 0 10px}
+p{margin:0}
+.lede{font-size:26px;color:var(--ink2);max-width:1400px}
+.small{font-size:20px;line-height:1.35;color:var(--ink2)}
+.muted{color:var(--muted)}
+.mono{font-family:'JetBrains Mono',monospace}
+b,strong{font-weight:650}
+.c-traj{color:var(--traj)} .c-shape{color:var(--shape)} .c-vel{color:var(--vel)} .c-bad{color:var(--bad)} .c-good{color:var(--good)}
+
+.foot{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;font-size:18px;color:var(--muted)}
+.dark .foot{color:#7D8CAD}
+.note{position:absolute;left:96px;right:96px;bottom:66px;font-size:18px;line-height:1.35;color:var(--muted)}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:28px 32px}
+.dash{border:2.5px dashed var(--line2);border-radius:26px;background:transparent}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--paper2);color:var(--ink2);white-space:nowrap}
+.pill.traj{background:#E3EAFA;color:#2350B0} .pill.shape{background:#FBE9DC;color:#A9521A} .pill.vel{background:#DCF1EC;color:#0F7565}
+.slide.alt .pill:not(.traj):not(.shape):not(.vel):not(.bad):not(.good){background:#fff}
+.pill.bad{background:#F8E0DE;color:#A8312A} .pill.good{background:#DDF0E3;color:#17703C}
+.row{display:flex;gap:24px} .col{display:flex;flex-direction:column;gap:18px}
+.media{background:var(--img);border-radius:18px;overflow:hidden;border:1.5px solid var(--line)}
+.media img,.media video{display:block;width:100%;height:100%;object-fit:contain}
+.cap{font-size:19px;line-height:1.35;color:var(--ink2);margin-top:10px}
+.num{font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.katex{font-size:1.02em}
+.eq{font-size:24px;padding:10px 0;color:var(--ink)}
+.eqlabel{font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* legend chips for measured vs estimated */
+.legend{display:flex;gap:26px;font-size:20px;color:var(--ink2);align-items:center;flex-wrap:wrap}
+.sw{display:inline-block;width:30px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.sw.meas{background:var(--ours)} .sw.rep{background:#5B6478}
+.sw.est{background:repeating-linear-gradient(135deg,#5B6478 0 3px,transparent 3px 7px);border:1.5px solid #5B6478}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;font-size:20px;font-variant-numeric:tabular-nums}
+table.t th{font-weight:600;color:var(--muted);text-align:right;padding:5px 8px;border-bottom:1.5px solid var(--line2);font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:none}
+table.t tr.keep td{font-weight:650;color:var(--ink)}
+table.t tr.keep td:first-child{box-shadow:inset 4px 0 0 var(--ours);padding-left:12px}
+table.t tr.drop td{color:var(--muted)}
+table.t-wide{font-size:25px}
+table.t-wide th{font-size:17px}
+table.t-wide th,table.t-wide td{padding:14px 18px}
+table.t-left th,table.t-left td{text-align:left}
+.foot a{color:inherit}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px}
+.method-grid h3{font-size:29px}
+.method-grid p{font-size:23px;color:var(--ink2)}
+.method-grid p+p{margin-top:12px}
+
+/* HUD */
+.hud{position:fixed;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;font:500 14px 'Be Vietnam Pro',sans-serif;color:var(--hud);opacity:0;transition:opacity .3s;z-index:5;user-select:none}
+.hud:hover,.hud.on,.hud:focus-within{opacity:1}
+.hud button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--hud);color:var(--hudtext);font-size:15px}
+.hud button:focus-visible{outline:2px solid var(--traj);outline-offset:2px}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--traj);transition:width .3s;z-index:5}
+
+/* diagram (slide 4) */
+.dg{position:absolute;inset:0}
+.dg .panel{position:absolute;border:2.5px solid #2A3247;border-radius:28px;background:rgba(255,255,255,.35)}
+.dg .panel>.ptitle{position:absolute;left:28px;top:-22px;background:var(--paper);padding:0 12px;font-size:28px;font-weight:700}
+.dg .sub{position:absolute;border:2.5px dashed #8C93A3;border-radius:22px}
+.dg .sub>.stitle{position:absolute;left:22px;top:12px;font-size:24px;font-weight:700}
+.dg .box{position:absolute;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.25;padding:8px}
+.dg .thumb{position:absolute;border-radius:14px;overflow:hidden;border:1.5px solid var(--line2);background:var(--img)}
+.dg .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.dg .tag{position:absolute;font-size:17px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.dg svg.arrows{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+
+/* related work */
+.gap{flex:1;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;font-size:19px;line-height:1.3}
+.gap .g{color:var(--bad);font-weight:600}.gap .arr{color:var(--muted);font-size:24px}.gap .o{color:var(--ours);font-weight:650}
+/* explainer slides */
+.step{flex:1;display:flex;gap:18px;padding:20px 24px;align-items:flex-start}
+.step .sn{flex:0 0 46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:24px}
+.step h4{margin:2px 0 6px;font-size:27px;line-height:1.15}.step p{font-size:20px;line-height:1.35;color:var(--ink2)}
+.mv{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--ink2)}
+.mv span{flex:0 0 38px;height:38px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:190px 1fr 1.3fr 210px;column-gap:20px;row-gap:18px;align-items:stretch}
+.cmp .ch{font-size:19px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.cmp .rl{font-size:24px;font-weight:700;display:flex;align-items:center;line-height:1.2}
+.cmp .pc,.cmp .oc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.cmp .oc{border-color:#8EA9E8;background:#F5F8FE}
+.cmp p{font-size:20px;line-height:1.34;color:var(--ink2)}
+.cmp .gn{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}
+.cmp .gn b{font-size:28px;color:var(--ours);line-height:1.1}.cmp .gn span{font-size:16px;color:var(--muted)}
+.thumbs{display:flex;gap:6px;flex:0 0 auto}.thumbs img,.thumbs video{height:150px;width:auto;border-radius:8px;border:1px solid var(--line)}
+.vec{display:flex;flex:0 0 360px;height:50px;border-radius:8px;overflow:hidden;gap:2px}
+.vec i{font-style:normal;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.mats{display:flex;gap:6px;flex:0 0 auto}.mats img{width:136px;height:136px;border-radius:6px;border:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:110px repeat(5,310px);column-gap:13px;row-gap:10px;align-items:center}
+.fg img{width:310px;height:228px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line);display:block}
+.fg .fh{font-size:20px;font-weight:700;color:var(--ink2);text-align:center}
+.fg .fr{font-size:18px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fg .fc{font-size:17px;line-height:1.3;color:var(--ink2);text-align:center;align-self:start}
+.vote{display:flex;justify-content:center;gap:8px}.vote i{font-style:normal;width:36px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:16px;font-weight:700;background:#E3EAFA;color:#2350B0}
+.vote i.x{background:#F8E0DE;color:#A8312A;text-decoration:line-through}
+.vposter{display:none!important}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  video{display:none!important}
+  .vposter{display:block!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{overflow:visible;height:auto;background:#fff}
+  .deck{position:static}
+  .slide{position:relative!important;left:0!important;top:0!important;margin:0!important;transform:none!important;opacity:1!important;visibility:visible!important;transition:none!important;page-break-after:always;break-after:page}
+  .hud,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- ============================ 1. TITLE ============================ -->
+<section class="slide dark" data-label="Title">
+  <div style="position:absolute;left:96px;top:120px;width:980px">
+    <p class="kicker">COMP1682 · Vietnamese Sign Language · word-level retrieval</p>
+    <h1 style="margin-top:22px">3D-VSL</h1>
+    <p style="font-size:44px;line-height:1.2;font-weight:650;color:#fff;margin-top:14px;max-width:960px"><span style="color:#F0A26B">Multiview-adapted</span> and <span style="color:#F0A26B">Time-dynamic</span> retrieval for Vietnamese Sign Language few-shot learning</p>
+    <p style="font-size:26px;line-height:1.4;color:#C3CCDF;margin-top:26px;max-width:900px">Learn a new sign from one example. Project refined 3D templates to the query camera and match each channel with DTW.</p>
+  </div>
+  <div style="position:absolute;left:96px;top:690px;display:flex;gap:22px">
+    <div style="background:var(--navy2);border-radius:20px;padding:24px 30px;width:300px">
+      <div class="num" style="font-size:64px;color:#FFFFFF">80.9<span style="font-size:34px">%</span></div>
+      <div class="small" style="color:#AFBAD1">Top-1 over 400 words with <b style="color:#fff">1 template</b> per word</div>
+    </div>
+    <div style="background:var(--navy2);border-radius:20px;padding:24px 30px;width:300px">
+      <div class="num" style="font-size:64px;color:#FFFFFF">93.4<span style="font-size:34px">%</span></div>
+      <div class="small" style="color:#AFBAD1">Top-1 with the full template bank</div>
+    </div>
+    <div style="background:var(--navy2);border-radius:20px;padding:24px 30px;width:300px">
+      <div class="num" style="font-size:64px;color:#FFFFFF">0 <span style="font-size:34px">retrains</span></div>
+      <div class="small" style="color:#AFBAD1">Record, fuse and add a word to the bank</div>
+    </div>
+  </div>
+  <div style="position:absolute;right:96px;top:110px;width:700px;height:700px;border-radius:30px;overflow:hidden;background:var(--img)">
+    <video src="media/hero_001090.mp4" poster="media/hero_001090_poster.jpg" muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video><img class="vposter" src="media/hero_001090_poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+  </div>
+  <p style="position:absolute;right:96px;top:826px;width:700px;font-size:19px;color:#93A3C4">Three cameras fused into one 3D skeleton · “Chơi cờ” (play chess), signer 002.</p>
+  <div class="foot"><span>VSL400 validation. Held-out test pending.</span><span>1</span></div>
+</section>
+
+<!-- ============================ VSL DATASETS ============================ -->
+<section class="slide alt" data-label="VSL datasets">
+  <p class="kicker">01 · Problem and research gap</p>
+  <h2>Vietnamese Sign Language has limited training data</h2>
+  <p class="lede">Multiview benchmarks cover a fraction of dictionary vocabulary. Broader collections have fewer examples per sign.</p>
+  <div class="card" style="margin-top:44px;padding:18px 26px">
+    <table class="t t-wide">
+      <thead><tr><th scope="col">Dataset</th><th scope="col">Views</th><th scope="col">Word-level glosses</th><th scope="col">Videos</th><th scope="col">Signers</th><th scope="col">Signers / gloss</th><th scope="col">Takes / gloss (mean)</th></tr></thead>
+      <tbody>
+        <tr class="keep"><td>VSL400</td><td>3</td><td>400</td><td>74,259</td><td>28 reported</td><td>23–26*</td><td>61.9</td></tr>
+        <tr><td>Multi-VSL 400</td><td>3</td><td>400</td><td>35,147</td><td>30</td><td>23–30*</td><td>29.1</td></tr>
+        <tr><td>Multi-VSL 1000</td><td>3</td><td>1,000</td><td>84,764</td><td>30</td><td>—</td><td>28.2</td></tr>
+        <tr><td>QIPEDC dictionary corpus</td><td>1 per clip</td><td>3,782</td><td>6,046</td><td>11 reported</td><td>—</td><td>1.6</td></tr>
+        <tr><td>VieSign-SI447</td><td>1 per clip</td><td>447</td><td>4,252</td><td>50</td><td>≥ 3</td><td>9.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:24px">Gloss = dataset sign label. A multiview take counts once. *Signer ranges from the local VSL400 benchmark manifest (26 total) and published Multi-VSL 400 split files. — = unavailable.</p>
+  <div class="foot"><span>Sources · <a href="https://zenodo.org/records/17943574">VSL400</a> · <a href="https://openaccess.thecvf.com/content/WACV2025/papers/Dinh_Sign_Language_Recognition_A_Large-Scale_Multi-View_Dataset_and_Comprehensive_Evaluation_WACV_2025_paper.pdf">Multi-VSL Table 3</a> · <a href="https://ijsred.com/volume9/issue1/paper-details/IJSRED-V9I1P55.html">QIPEDC study</a> · <a href="https://zenodo.org/records/23610105">VieSign-SI447</a></span><span></span></div>
+</section>
+
+<!-- ============================ 2. PROBLEM / GAP ============================ -->
+<section class="slide" data-label="Problem">
+  <p class="kicker">01 · Problem and research gap</p>
+  <h2>New signs are hard to add to VSL recognisers</h2>
+  <p class="lede">In QIPEDC, <b>64% of signs (2,422) have just one video</b>.</p>
+
+  <div class="row" style="margin-top:40px;gap:36px">
+    <!-- gap A -->
+    <div class="card" style="flex:1;padding:30px 34px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Model-based recognisers</h3><span class="pill">SPOTER · SAM-SLR</span></div>
+      <svg viewBox="0 0 760 250" width="760" height="250" aria-label="Supervised pipeline: many takes per word, GPU training, closed 400-way classifier; a new word forces retraining" style="display:block;margin:14px 0 8px">
+        <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#465065"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D2423A"/></marker></defs>
+        <!-- stack of takes -->
+        <g transform="translate(10,40)">
+          <rect x="16" y="0" width="140" height="96" rx="10" fill="#EEEAE2" stroke="#C9C2B4"/>
+          <rect x="8" y="8" width="140" height="96" rx="10" fill="#F3F0EA" stroke="#C9C2B4"/>
+          <rect x="0" y="16" width="140" height="96" rx="10" fill="#fff" stroke="#C9C2B4"/>
+          <text x="70" y="64" text-anchor="middle" font-size="30" font-weight="700" fill="#1B2232">~19</text>
+          <text x="70" y="92" text-anchor="middle" font-size="17" fill="#465065">takes / word</text>
+        </g>
+        <path d="M170 104 H236" stroke="#465065" stroke-width="3" marker-end="url(#ah1)"/>
+        <g transform="translate(244,52)">
+          <rect width="190" height="104" rx="14" fill="#1B2232"/>
+          <text x="95" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">GPU training</text>
+          <text x="95" y="76" text-anchor="middle" font-size="17" fill="#AFBAD1">hours, all words</text>
+        </g>
+        <path d="M440 104 H506" stroke="#465065" stroke-width="3" marker-end="url(#ah1)"/>
+        <g transform="translate(514,52)">
+          <rect width="230" height="104" rx="14" fill="#fff" stroke="#C9C2B4" stroke-width="1.5"/>
+          <text x="115" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#1B2232">400-way classifier</text>
+          <text x="115" y="76" text-anchor="middle" font-size="17" fill="#465065">closed vocabulary</text>
+        </g>
+        <!-- retrain loop -->
+        <path d="M630 160 C630 236, 340 236, 340 166" fill="none" stroke="#D2423A" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ahr)"/>
+        <text x="486" y="244" text-anchor="middle" font-size="19" font-weight="600" fill="#D2423A">+1 word → retrain from scratch</text>
+      </svg>
+      <ul class="small" style="margin:6px 0 0;padding-left:24px;display:flex;flex-direction:column;gap:6px">
+        <li>Training uses every take from ~22 signers.</li>
+        <li>Dictionaries often have only <b>1–2 recordings per word</b>.</li>
+      </ul>
+    </div>
+
+    <!-- gap B -->
+    <div class="card" style="flex:1;padding:30px 34px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>DTW / retrieval methods</h3><span class="pill">skeleton + nearest template</span></div>
+      <svg viewBox="0 0 760 250" width="760" height="250" aria-label="DTW methods: unchecked skeleton input and one bundled feature vector mixing arm and hand channels" style="display:block;margin:14px 0 8px">
+        <!-- unchecked skeleton -->
+        <g transform="translate(18,20)">
+          <rect width="200" height="196" rx="14" fill="#F6F4EF" stroke="#C9C2B4"/>
+          <circle cx="100" cy="42" r="15" fill="none" stroke="#5B6478" stroke-width="4"/>
+          <path d="M62 76 H138 M62 76 L52 128 L78 156 M138 76 L150 124 L120 112 M62 76 L70 176 M138 76 L130 176" stroke="#5B6478" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 112 l-10 -18 M120 112 l-16 -10 M120 112 l-18 -2" stroke="#D2423A" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="160" cy="40" r="18" fill="#D2423A"/><text x="160" y="48" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">?</text>
+        </g>
+        <text x="118" y="240" text-anchor="middle" font-size="17" fill="#465065">skeleton taken as-is</text>
+        <path d="M232 118 H286" stroke="#465065" stroke-width="3" marker-end="url(#ah1)"/>
+        <!-- bundled vector -->
+        <g transform="translate(296,62)">
+          <text x="0" y="-14" font-size="18" font-weight="600" fill="#465065">one frame vector</text>
+          <rect x="0" y="0" width="58" height="90" fill="#2F62D0"/><rect x="58" y="0" width="70" height="90" fill="#E07A2E"/><rect x="128" y="0" width="30" height="90" fill="#159C86"/><rect x="158" y="0" width="52" height="90" fill="#2F62D0"/><rect x="210" y="0" width="44" height="90" fill="#E07A2E"/>
+          <rect x="0" y="0" width="254" height="90" fill="none" stroke="#1B2232" stroke-width="2"/>
+          <text x="127" y="122" text-anchor="middle" font-size="17" fill="#465065">arms + hands + motion, one alignment</text>
+        </g>
+        <path d="M562 108 H616" stroke="#465065" stroke-width="3" marker-end="url(#ah1)"/>
+        <g transform="translate(624,58)">
+          <rect width="126" height="100" rx="14" fill="#fff" stroke="#C9C2B4"/>
+          <text x="63" y="44" text-anchor="middle" font-size="20" font-weight="700" fill="#1B2232">DTW</text>
+          <text x="63" y="72" text-anchor="middle" font-size="17" fill="#D2423A">mixed errors</text>
+        </g>
+      </svg>
+      <ul class="small" style="margin:6px 0 0;padding-left:24px;display:flex;flex-direction:column;gap:6px">
+        <li><b>Unchecked skeletons.</b> Clip mismatches, timing drift and bad hand tracks reach the bank.</li>
+        <li><b>One cost for all channels.</b> Hand shape and location account for most reported errors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- error breakdown strip -->
+  <div style="position:absolute;left:96px;right:96px;top:868px;display:flex;align-items:center;gap:28px">
+    <div class="small" style="width:330px;color:var(--ink)"><b>Where sign errors come from</b><br><span class="muted">QIPEDC study, single-sample classes</span></div>
+    <div style="flex:1;display:flex;height:58px;border-radius:12px;overflow:hidden;font-size:20px;font-weight:600;color:#fff">
+      <div style="width:41.3%;background:var(--shape);display:flex;align-items:center;padding-left:16px">Hand shape 38%</div>
+      <div style="width:26.1%;background:#B98A2E;display:flex;align-items:center;padding-left:16px">Location 24%</div>
+      <div style="width:19.6%;background:var(--traj);display:flex;align-items:center;padding-left:16px">Movement 18%</div>
+      <div style="width:13%;background:#6F7890;display:flex;align-items:center;padding-left:14px">Orient. 12%</div>
+    </div>
+  </div>
+  <div class="foot"><span>PTIT study on QIPEDC. Indicative figures due to inconsistencies in the paper.</span><span>2</span></div>
+</section>
+
+<!-- ============================ RELATED WORK A: LEARNED ============================ -->
+<section class="slide" data-label="Related work">
+  <p class="kicker">01 · Related work · learned recognisers</p>
+  <h2>Learned recognisers need many examples per word</h2>
+  <p class="lede">VSL400 baselines train on ~22 signers (80/10/10 signer split).</p>
+
+  <div style="position:absolute;left:96px;top:292px;width:1000px">
+    <div class="legend" style="margin-bottom:6px"><span><i class="sw" style="background:#5B6478"></i>trained on front view</span><span><i class="sw" style="background:#A9B0BE"></i>trained on three views</span><span class="muted" style="font-size:18px">VSL400 Top-1, published · axis from 50%</span></div>
+    <div data-chart="lit" style="width:1000px;height:560px"></div>
+  </div>
+
+  <div class="col" style="position:absolute;left:1160px;top:292px;width:664px;gap:20px">
+    <div class="card" style="padding:22px 28px">
+      <p class="eqlabel" style="margin-bottom:8px">Gains from multiview training</p>
+      <div class="row" style="gap:26px;align-items:flex-end">
+        <div><div class="num" style="font-size:44px">80.7 → 86.6<span style="font-size:24px">%</span></div><div class="small">VTNPF, one → three views<br>Multi-VSL400 (WACV 2025)</div></div>
+        <div><div class="num" style="font-size:44px">88.1<span style="font-size:24px">%</span></div><div class="small">M³-SLR distils 3 views<br>into 1 (Multi-VSL200)</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 28px">
+      <p class="eqlabel" style="margin-bottom:8px">Lower accuracy with one example</p>
+      <div class="row" style="gap:26px;align-items:flex-end">
+        <div><div class="num" style="font-size:44px">58.9<span style="font-size:24px">%</span></div><div class="small">Video Swin on the QIPEDC<br>national dictionary</div></div>
+        <div><div class="num c-bad" style="font-size:44px">~38–45<span style="font-size:24px">%</span></div><div class="small">on signs with a single<br>example video</div></div>
+      </div>
+      <p class="small muted" style="font-size:17px;margin-top:8px">PTIT study. Indicative figures due to inconsistencies in the paper.</p>
+    </div>
+    <div class="row" style="flex-wrap:wrap;gap:10px">
+      <span class="pill">closed vocabulary</span><span class="pill">~22 signers per word</span><span class="pill">GPU training run</span><span class="pill bad">new word → retrain</span>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: VSL400 (Sci. Data 2026) Table 4 · Multi-VSL (WACV 2025) Table 5 · M³-SLR repository · Ha Manh Dung et al. (IJSRED 2026).</span><span>3</span></div>
+</section>
+
+<!-- ============================ RELATED WORK B: TEMPLATE MATCHING ============================ -->
+<section class="slide alt" data-label="Related work">
+  <p class="kicker">01 · Related work · template matching</p>
+  <h2>Template matching scales vocabulary without retraining</h2>
+  <p class="lede">Add recordings and match the closest template. Earlier VSL studies use small vocabularies.</p>
+
+  <div class="card" style="margin-top:30px;padding:10px 24px">
+    <table class="t t-wide t-left">
+      <colgroup><col style="width:20%"><col style="width:23%"><col style="width:32%"><col style="width:25%"></colgroup>
+      <thead><tr><th scope="col">Study</th><th scope="col">Task</th><th scope="col">Input and matching</th><th scope="col">Published result</th></tr></thead>
+      <tbody>
+        <tr><td>Phi et al. (2015)</td><td>VSL · 29 letters</td><td>Sensor glove + DTW</td><td>58–92% on moving letters</td></tr>
+        <tr><td>Bich et al. (2017)</td><td>VSL · 10 digits + 4 tone marks</td><td>Sensor glove + DTW</td><td>60–70% on moving symbols</td></tr>
+        <tr><td>Luan et al. (2020)</td><td>VSL · 5 words</td><td>Depth camera + DTW</td><td>75–90% per word</td></tr>
+        <tr><td>Jangyodsuk et al. (2014)</td><td>ASL · 1,113 signs</td><td>Arm-path DTW + hand appearance (HOG)</td><td>57.3% Top-1 · 86.4% Top-10</td></tr>
+        <tr><td>Conly et al. (2014)</td><td>ASL · tracking quality</td><td>RGB-D skeletal tracking</td><td>Hand tracking affects matches</td></tr>
+        <tr><td>JEANIE (2024)</td><td>Few-shot actions</td><td>Learned time and viewpoint alignment</td><td>39.6 → 52.8%</td></tr>
+        <tr><td>HAA4D (2022)</td><td>5-way action recognition</td><td>One-shot matching with aligned 3D</td><td>45.8 → 52.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row" style="position:absolute;left:96px;top:872px;width:1728px;gap:20px">
+    <div class="gap"><span class="g">Small VSL vocabularies</span><span class="arr">→</span><span class="o">400 words, unseen signers</span></div>
+    <div class="gap"><span class="g">Skeletons used as-is</span><span class="arr">→</span><span class="o">cameras vote, then filter + smooth</span></div>
+    <div class="gap"><span class="g">One alignment, front camera</span><span class="arr">→</span><span class="o">3 channels, query-view projection</span></div>
+  </div>
+  <div class="foot"><span>Reported scores use different tasks and protocols. Study details in related-work.md.</span><span>4</span></div>
+</section>
+
+<!-- ============================ 3. INNOVATION ============================ -->
+<section class="slide" data-label="Innovation">
+  <p class="kicker">01 · Our innovation</p>
+  <h2>Refined skeletons and viewpoint-aware matching</h2>
+
+  <div class="row" style="margin-top:34px;gap:36px">
+    <div class="card" style="flex:1;padding:28px 32px">
+      <div style="display:flex;gap:18px;align-items:center"><span class="num" style="font-size:54px;color:var(--traj)">①</span><h3 style="margin:0">3D templates, 2D queries</h3></div>
+      <div class="row" style="gap:14px;margin-top:20px;height:280px">
+        <div class="media" style="flex:1;background:#fff"><video src="media/innov_views_001090.mp4" poster="media/innov_views_001090_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/innov_views_001090_poster.jpg" alt=""></div>
+      </div>
+      <p class="small" style="margin-top:18px"><b>Three-view templates</b> · Sync, calibrate, triangulate by consensus and filter in pixel space.<br><b>Single-view queries</b> · Mask low-confidence joints, trim rest poses, normalise and estimate yaw.</p>
+    </div>
+    <div class="card" style="flex:1;padding:28px 32px">
+      <div style="display:flex;gap:18px;align-items:center"><span class="num" style="font-size:54px;color:var(--shape)">②</span><h3 style="margin:0">Projected three-channel DTW</h3></div>
+      <div class="row" style="gap:14px;margin-top:20px;height:280px;align-items:stretch">
+        <div class="media" style="flex:1;background:#fff"><video src="media/innov_match.mp4" poster="media/innov_match_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/innov_match_poster.jpg" alt=""></div>
+      </div>
+      <p class="small" style="margin-top:18px"><b>Project 3D templates to the webcam view</b> for real-time matching.<br>Separate DTW and learned metrics for <span class="c-traj"><b>trajectory</b></span>, <span class="c-shape"><b>hand shape</b></span> and <span class="c-vel"><b>velocity</b></span>.</p>
+    </div>
+  </div>
+
+  <!-- comparison matrix -->
+  <table class="t" style="position:absolute;left:96px;right:96px;top:806px;width:auto;font-size:22px">
+    <tr><th style="width:40%"></th><th style="text-align:center">Model-based</th><th style="text-align:center">Pose DTW baseline</th><th style="text-align:center;color:var(--ours)">Ours</th></tr>
+    <tr><td>Add a word without retraining</td><td style="text-align:center" class="c-bad">✕</td><td style="text-align:center" class="c-good">✓</td><td style="text-align:center" class="c-good"><b>✓</b></td></tr>
+    <tr><td>VSL400 front Top-1 · 3 clips per gloss</td><td style="text-align:center">64.2% (SPOTER)</td><td style="text-align:center">38.1% (Soft-DTW)</td><td style="text-align:center" class="c-good"><b>85.6%</b></td></tr>
+    <tr><td>Refined 3D skeletons · separate channels · query-view projection</td><td style="text-align:center" class="muted">n/a</td><td style="text-align:center" class="c-bad">✕</td><td style="text-align:center" class="c-good"><b>✓</b></td></tr>
+  </table>
+  <div class="foot"><span>Validation on the same signers. Ours uses 3 curated multiview templates and a metric fitted on the full reference pool. Classifiers train on 3 front clips per gloss.</span><span>3</span></div>
+</section>
+
+<!-- ============================ 4. PIPELINE DIAGRAM ============================ -->
+<section class="slide" data-label="Pipeline" style="padding:0">
+  <div style="position:absolute;left:96px;top:50px">
+    <p class="kicker">02 · Pipeline</p>
+    <h2 style="font-size:48px">Offline refinement and online matching</h2>
+  </div>
+  <div class="dg">
+    <!-- LEFT PANEL -->
+    <div class="panel" style="left:56px;top:196px;width:890px;height:812px"><div class="ptitle">Stage 1 · 3D skeleton refinement</div></div>
+    <div class="sub" style="left:80px;top:228px;width:842px;height:430px"><div class="stitle">Three views → verified 3D bank <span class="muted" style="font-weight:500;font-size:19px">(database)</span></div></div>
+    <div class="thumb" style="left:104px;top:288px;width:150px;height:166px"><img src="media/view_front_raw_001090.jpg" alt="front view with raw 2D pose"></div>
+    <div class="thumb" style="left:134px;top:340px;width:150px;height:166px"><img src="media/view_left_raw_001090.jpg" alt="left view with raw 2D pose"></div>
+    <div class="thumb" style="left:164px;top:392px;width:150px;height:166px"><img src="media/view_right_raw_001090.jpg" alt="right view with raw 2D pose"></div>
+    <div class="tag" style="left:104px;top:570px">RTMW 2D · F / L / R</div>
+
+    <div class="box" style="left:356px;top:290px;width:268px;height:112px"><b style="font-size:20px">Sync + calibrate</b><span class="muted" style="font-size:17px">30→25 fps clock · bone-length prior</span></div>
+    <div class="box" style="left:356px;top:416px;width:268px;height:112px;border-color:#E9B7B3"><b style="font-size:20px">Consensus triangulation</b><span style="font-size:17px;color:var(--bad)">drop the camera that disagrees</span></div>
+    <div class="box" style="left:356px;top:542px;width:268px;height:96px"><b style="font-size:20px">Pixel-space EKF + RTS</b><span class="muted" style="font-size:17px">gap-aware smoothing</span></div>
+    <div class="thumb" style="left:664px;top:292px;width:236px;height:236px;background:var(--img)"><img src="media/skel3d_001090.png" alt="3D skeleton" style="object-fit:contain"></div>
+    <div class="tag" style="left:664px;top:540px;white-space:normal;width:240px;line-height:1.3">3D bank: 400 words ×<br>k curated takes</div>
+
+    <div class="sub" style="left:80px;top:678px;width:842px;height:306px"><div class="stitle">One view → clean 2D query <span class="muted" style="font-weight:500;font-size:19px">(any webcam)</span></div></div>
+    <div class="thumb" style="left:104px;top:734px;width:170px;height:226px"><img src="media/view_front_001090.jpg" alt="query frame with pose"></div>
+    <div class="box" style="left:312px;top:736px;width:186px;height:64px;font-size:18px">confidence mask</div>
+    <div class="box" style="left:516px;top:736px;width:186px;height:64px;font-size:18px">rest-pose trim</div>
+    <div class="box" style="left:312px;top:814px;width:186px;height:64px;font-size:18px">shoulder normalise</div>
+    <div class="box" style="left:516px;top:814px;width:186px;height:64px;font-size:18px">yaw ψ̂ + mirror</div>
+    <div style="position:absolute;left:312px;top:892px;width:390px;height:70px" data-chart="trim-mini"></div>
+    <div class="tag" style="left:730px;top:760px;white-space:normal;width:170px;line-height:1.3">normalised<br>query clip,<br>camera yaw ψ̂</div>
+
+    <!-- RIGHT PANEL -->
+    <div class="panel" style="left:976px;top:196px;width:890px;height:812px"><div class="ptitle">Stage 2 · Projected three-channel DTW</div></div>
+    <div class="sub" style="left:1000px;top:228px;width:842px;height:430px"><div class="stitle">Project, split, align, fuse</div></div>
+    <div class="thumb" style="left:1024px;top:290px;width:300px;height:118px;background:#fff"><img src="media/proj_yaw_001090.png" alt="template projected to three yaws" style="object-fit:contain"></div>
+    <div class="tag" style="left:1024px;top:416px">bank projected to query yaw ψ̂</div>
+    <div class="box" style="left:1024px;top:456px;width:300px;height:178px;align-items:flex-start;text-align:left;padding:14px 18px;gap:8px">
+      <span class="pill traj" style="font-size:18px">trajectory · 32-D</span>
+      <span class="pill shape" style="font-size:18px">hand shape · 40-D</span>
+      <span class="pill vel" style="font-size:18px">velocity · 4-D</span>
+    </div>
+    <div class="thumb" style="left:1366px;top:292px;width:112px;height:112px"><img src="media/dtw_traj.png" alt="trajectory DTW"></div>
+    <div class="thumb" style="left:1366px;top:414px;width:112px;height:112px"><img src="media/dtw_shape.png" alt="hand-shape DTW"></div>
+    <div class="thumb" style="left:1366px;top:536px;width:112px;height:112px"><img src="media/dtw_vel.png" alt="velocity DTW"></div>
+    <div class="tag" style="left:1488px;top:300px;white-space:normal;width:150px;line-height:1.3">own DTW path per channel</div>
+    <div class="box" style="left:1640px;top:350px;width:182px;height:212px;background:#1B2232;color:#fff;border:none">
+      <b style="font-size:21px">KISSME metric</b><span style="font-size:17px;color:#AFBAD1;margin:4px 0 10px">per channel</span>
+      <b style="font-size:21px">Σ w<sub>c</sub>·d<sub>c</sub></b><span style="font-size:17px;color:#AFBAD1">− hub penalty<br>min over mirror</span>
+    </div>
+
+    <div class="sub" style="left:1000px;top:678px;width:842px;height:306px"><div class="stitle">Upload-and-retrieve</div></div>
+    <div class="thumb" style="left:1024px;top:732px;width:420px;height:232px"><img src="media/demo_results.jpg" alt="web demo showing a query and its five closest words" style="object-fit:cover;object-position:left top"></div>
+    <div style="position:absolute;left:1478px;top:732px;width:340px" id="dg-top5"></div>
+
+    <!-- legend -->
+    <div style="position:absolute;left:56px;right:54px;top:1022px;display:flex;gap:34px;font-size:19px;color:var(--ink2);align-items:center">
+      <span><span class="sw" style="background:var(--traj);width:22px"></span>arm trajectory</span>
+      <span><span class="sw" style="background:var(--shape);width:22px"></span>hand shape</span>
+      <span><span class="sw" style="background:var(--vel);width:22px"></span>wrist velocity</span>
+      <span><span class="sw" style="background:var(--bad);width:22px"></span>rejected evidence</span>
+      <span style="margin-left:auto" class="muted pgnum">4</span>
+    </div>
+
+    <svg class="arrows" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs><marker id="dga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2A3247"/></marker></defs>
+      <g stroke="#2A3247" stroke-width="3" fill="none" marker-end="url(#dga)">
+        <path d="M318 420 H350"/>
+        <path d="M490 402 V412"/><path d="M490 528 V538"/>
+        <path d="M624 470 H658"/>
+        <path d="M278 770 H306"/>
+        <path d="M702 846 H724"/>
+        <!-- bank to projection -->
+        <path d="M900 330 C 960 330, 960 330, 1018 340"/>
+        <!-- query to stage 2 -->
+        <path d="M900 830 C 990 830, 960 560, 1018 560"/>
+        <path d="M1324 350 H1360"/><path d="M1324 545 C1345 545,1340 470,1360 470"/>
+        <path d="M1478 470 H1634"/>
+        <!-- to retrieve -->
+        <path d="M1730 562 V 726"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ STAGE 1: SOURCE AND TIMING FAILURES ============================ -->
+<section class="slide alt" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · why three views and a filter</p>
+  <h2>Camera files can disagree on the take or the time</h2>
+  <div class="row" style="margin-top:50px;gap:28px;align-items:stretch">
+    <div class="card" style="flex:1;min-width:0">
+      <h3>Wrong clip</h3>
+      <div class="media" style="height:302px;background:#fff;margin-top:22px"><video src="media/wrong_clip_002435.mp4" poster="media/wrong_clip_002435_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/wrong_clip_002435_poster.jpg" alt=""></div>
+      <p style="margin-top:24px">Take 002435 pairs the left view with a different performance. The front and right views agree.</p>
+    </div>
+    <div class="card" style="flex:1;min-width:0">
+      <h3>Fractional starts and uneven sampling</h3>
+      <div class="media" style="height:300px;background:#fff;margin-top:22px"><video src="media/sampling_000175.mp4" poster="media/sampling_000175_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/sampling_000175_poster.jpg" alt=""></div>
+      <p style="margin-top:24px">Take 000175 on its estimated 30 Hz capture clock, slowed 3×. Front and right drop different slots, so the gap between views changes over time.</p>
+      <p class="small" style="margin-top:10px">Take 007001 also mixes 25 fps and 30 fps streams.</p>
+    </div>
+  </div>
+  <p style="margin-top:32px;font-weight:650">Use three-view agreement to reject bad inputs. Filter across time when observations go missing.</p>
+  <div class="foot"><span>Sources · VSL400 source audit and timing_sync_v2. The 30 Hz capture grid is inferred from motion and RGB evidence.</span><span></span></div>
+</section>
+
+<!-- ============================ STAGE 1 MOTIVATION: FAILURE CASE ============================ -->
+<section class="slide" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · why three views and a filter</p>
+  <h2>One camera can be confidently wrong</h2>
+  <p class="lede">“Thành phố” (take 010495) · A blurred downward fist is misread as an open hand pointing up.</p>
+
+  <div class="fg" style="position:absolute;left:96px;top:262px">
+    <div></div>
+    <div class="fh c-bad">Front camera alone</div><div class="fh">Left camera</div><div class="fh">Right camera</div>
+    <div class="fh" style="color:#5B6478">Three cameras vote</div><div class="fh c-shape">+ EKF + RTS</div>
+    <div class="fr">frame 58</div>
+    <img src="media/fail_front_58.jpg" alt=""><img src="media/fail_left_58.jpg" alt=""><img src="media/fail_right_58.jpg" alt=""><img src="media/fail_raw_58.jpg" alt=""><img src="media/fail_rts_58.jpg" alt="">
+    <div class="fr">frame 59</div>
+    <img src="media/fail_front_59.jpg" alt=""><img src="media/fail_left_59.jpg" alt=""><img src="media/fail_right_59.jpg" alt=""><img src="media/fail_raw_59.jpg" alt=""><img src="media/fail_rts_59.jpg" alt="">
+    <div></div>
+    <p class="fc"><b class="c-bad">False detection</b> · open hand pointing up</p>
+    <p class="fc" style="grid-column:span 2">Side views disagree with the front detection</p>
+    <p class="fc">Triangulation preserves the curl</p>
+    <p class="fc">Smooth transition into frame 61</p>
+  </div>
+
+  <div class="row" style="position:absolute;left:96px;top:846px;width:1728px;gap:24px">
+    <div class="card" style="flex:1;padding:18px 24px">
+      <p class="eqlabel" style="margin-bottom:6px">Why three views</p>
+      <p class="small">The side views agree at frame 60, so the front view is dropped. At frame 63, the <b>left</b> view is dropped.</p>
+    </div>
+    <div class="card" style="flex:1;padding:18px 24px;border-color:#F0B98E">
+      <p class="eqlabel" style="margin-bottom:6px">Why EKF + RTS</p>
+      <p class="small">Voting leaves 3 of 21 joints missing at frame 60. EKF predicts from motion. RTS smooths toward the clear hand at frame 61.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Fixed crops. Side-view offsets +0.5 / +1.1 frames. 3D shown in the front view (dataset_current_v2).</span><span>7</span></div>
+</section>
+
+<!-- ============================ STAGE 1: PREPROCESSING ============================ -->
+<section class="slide alt" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · preprocessing</p>
+  <h2>Align recordings in time, view and scale</h2>
+  <div class="method-grid">
+    <div class="card">
+      <h3>1 · Synchronise time</h3>
+      <div class="media" style="height:210px;background:#fff;margin:12px 0 16px"><video src="media/pre_sync_002434.mp4" poster="media/pre_sync_002434_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/pre_sync_002434_poster.jpg" alt=""></div>
+      <p>Check clip identity first.</p>
+      <p>Estimate fractional offsets from motion and geometry. Interpolate supported joints onto the reference timeline.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Fit camera geometry</h3>
+      <div class="media" style="height:210px;background:#fff;margin:12px 0 16px"><video src="media/pre_calib_001090.mp4" poster="media/pre_calib_001090_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/pre_calib_001090_poster.jpg" alt=""></div>
+      <p>Use matching shoulders, elbows and wrists across the views.</p>
+      <p>Fit side-camera pose by minimising reprojection error.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Constrain body scale</h3>
+      <div class="media" style="height:210px;background:#fff;margin:12px 0 16px"><video src="media/pre_scale_001090.mp4" poster="media/pre_scale_001090_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/pre_scale_001090_poster.jpg" alt=""></div>
+      <p>Use shared shoulder, upper-arm and forearm lengths to stabilise calibration.</p>
+      <p>Set rig scale with a unit baseline. Normalise templates by median shoulder width.</p>
+    </div>
+  </div>
+  <div class="card row" style="margin-top:30px;align-items:center;gap:30px;padding:18px 28px">
+    <div class="media" style="width:480px;height:166px;flex:0 0 480px;background:#fff"><video src="media/pre_yaw_001090.mp4" poster="media/pre_yaw_001090_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/pre_yaw_001090_poster.jpg" alt=""></div>
+    <div><h3 style="font-size:27px">For a single-camera query</h3><p style="font-size:23px">Fit a projected torso template to the query’s nose, shoulders and hips to estimate yaw. Left camera: −24° found, −21° calibrated.</p></div>
+  </div>
+  <div class="foot"><span>Time alignment uses native timestamps or a supported capture-clock estimate. Source · Methodology, quality-controlled 3D enrollment.</span><span></span></div>
+</section>
+
+<!-- ============================ STAGE 1a: CONSENSUS TRIANGULATION ============================ -->
+<section class="slide" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · consensus triangulation</p>
+  <h2>Triangulate from cameras that agree</h2>
+  <p class="lede">Compare each camera’s 3D estimate for every hand and frame.</p>
+
+  <svg style="position:absolute;left:96px;top:262px" width="1728" height="370" viewBox="0 0 1728 370" role="img" aria-label="Consensus triangulation in three steps">
+    <defs>
+      <marker id="chev" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8C93A3"/></marker>
+      <g id="cam"><rect x="-22" y="-14" width="34" height="28" rx="6" fill="#1B2232"/><path d="M12,-9 L26,-16 L26,16 L12,9 z" fill="#1B2232"/></g>
+    </defs>
+    <g font-family="Be Vietnam Pro, sans-serif">
+      <!-- panel frames -->
+      <rect x="1" y="1" width="554" height="368" rx="22" fill="#fff" stroke="#D9D3C7" stroke-width="1.5"/>
+      <rect x="587" y="1" width="554" height="368" rx="22" fill="#fff" stroke="#D9D3C7" stroke-width="1.5"/>
+      <rect x="1173" y="1" width="554" height="368" rx="22" fill="#fff" stroke="#D9D3C7" stroke-width="1.5"/>
+      <path d="M561,185 L581,185" stroke="#8C93A3" stroke-width="3" marker-end="url(#chev)"/>
+      <path d="M1147,185 L1167,185" stroke="#8C93A3" stroke-width="3" marker-end="url(#chev)"/>
+      <text x="26" y="42" font-size="24" font-weight="700" fill="#1B2232">1 · Each camera guesses</text>
+      <text x="612" y="42" font-size="24" font-weight="700" fill="#1B2232">2 · Compare every pair</text>
+      <text x="1198" y="42" font-size="24" font-weight="700" fill="#1B2232">3 · Triangulate the agreeing views</text>
+
+      <!-- panel 1: three rays, three guesses -->
+      <g>
+        <line x1="278" y1="330" x2="278" y2="96" stroke="#2F62D0" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <line x1="66" y1="120" x2="330" y2="300" stroke="#D2423A" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <line x1="490" y1="120" x2="220" y2="250" stroke="#2F62D0" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <use href="#cam" transform="translate(278,342) rotate(-90)"/><text x="306" y="350" font-size="20" font-weight="700" fill="#1B2232">F</text>
+        <use href="#cam" transform="translate(52,110) rotate(34)"/><text x="30" y="150" font-size="20" font-weight="700" fill="#1B2232">L</text>
+        <use href="#cam" transform="translate(504,112) rotate(154)"/><text x="508" y="152" font-size="20" font-weight="700" fill="#1B2232">R</text>
+        <circle cx="278" cy="178" r="13" fill="#2F62D0"/><circle cx="300" cy="196" r="13" fill="#8EA9E8" stroke="#2F62D0" stroke-width="2"/>
+        <circle cx="236" cy="236" r="13" fill="#D2423A"/>
+        <text x="40" y="278" font-size="18" fill="#A8312A">L's guess is far off</text>
+        <text x="300" y="140" font-size="18" fill="#2350B0">F and R agree</text>
+        <text x="26" y="72" font-size="18" fill="#465065">2D hand + estimated depth, on that camera's ray</text>
+      </g>
+
+      <!-- panel 2: pair distances and the rule -->
+      <g>
+        <line x1="700" y1="112" x2="790" y2="112" stroke="#1F8A4C" stroke-width="6" stroke-linecap="round"/>
+        <line x1="700" y1="112" x2="745" y2="206" stroke="#D2423A" stroke-width="3" stroke-dasharray="6 5"/>
+        <line x1="790" y1="112" x2="745" y2="206" stroke="#D2423A" stroke-width="3" stroke-dasharray="6 5"/>
+        <circle cx="700" cy="112" r="16" fill="#2F62D0"/><text x="700" y="119" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">F</text>
+        <circle cx="790" cy="112" r="16" fill="#2F62D0"/><text x="790" y="119" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">R</text>
+        <circle cx="745" cy="206" r="16" fill="#D2423A"/><text x="745" y="213" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">L</text>
+        <text x="745" y="96" font-size="17" fill="#17703C" text-anchor="middle" font-weight="600">close</text>
+        <text x="840" y="160" font-size="18" fill="#A8312A">≥ 1.3× further</text>
+        <text x="840" y="184" font-size="18" fill="#A8312A">than the closest pair</text>
+        <g font-size="19" fill="#1B2232">
+          <text x="612" y="262"><tspan fill="#1F8A4C" font-weight="700">✓</tspan> All three close → keep all three</text>
+          <text x="612" y="296"><tspan fill="#1F8A4C" font-weight="700">✓</tspan> One pair clearly closer → keep that pair</text>
+          <text x="612" y="330"><tspan fill="#D2423A" font-weight="700">✗</tspan> No clear pair → drop this hand for this frame</text>
+        </g>
+      </g>
+
+      <!-- panel 3: two rays meet -->
+      <g>
+        <line x1="1450" y1="330" x2="1450" y2="140" stroke="#2F62D0" stroke-width="3"/>
+        <line x1="1676" y1="120" x2="1450" y2="190" stroke="#2F62D0" stroke-width="3"/>
+        <line x1="1238" y1="120" x2="1440" y2="262" stroke="#C9C2B4" stroke-width="2.5" stroke-dasharray="4 6"/>
+        <use href="#cam" transform="translate(1450,342) rotate(-90)"/><text x="1478" y="350" font-size="20" font-weight="700" fill="#1B2232">F</text>
+        <use href="#cam" transform="translate(1224,110) rotate(34)" opacity=".3"/><text x="1202" y="150" font-size="20" font-weight="700" fill="#B5B9C3">L</text>
+        <use href="#cam" transform="translate(1690,112) rotate(162)"/><text x="1694" y="152" font-size="20" font-weight="700" fill="#1B2232">R</text>
+        <text x="1300" y="196" font-size="30" font-weight="700" fill="#D2423A">✗</text>
+        <path d="M1450,172 l6,12 13,2 -10,9 3,13 -12,-6 -12,6 3,-13 -10,-9 13,-2z" fill="#E07A2E" stroke="#fff" stroke-width="1.5"/>
+        <text x="1484" y="230" font-size="18" fill="#465065">rays meet: the 3D joint</text>
+        <text x="1198" y="72" font-size="18" fill="#465065">Repeated for all 21 joints of each hand</text>
+      </g>
+    </g>
+  </svg>
+
+  <div style="position:absolute;left:96px;top:652px;width:830px">
+    <div class="media" style="height:278px;border-color:#E9B7B3;background:#fff"><img src="media/qa_002435_47.jpg" alt="Left camera shows a different recording; its hand is rejected"></div>
+    <p class="cap"><b class="c-bad">Mismatched left clip</b> · Take 002435 uses the front and right views for 3D.</p>
+  </div>
+  <div class="col" style="position:absolute;left:966px;top:660px;width:858px;gap:18px">
+    <div class="row" style="gap:16px">
+      <div class="card" style="flex:1.2;padding:16px 20px"><div class="num" style="font-size:42px">4.6→1.6<span style="font-size:24px">%</span></div><div class="small" style="font-size:18px">gross errors on hard takes (hide one camera, predict it)</div></div>
+      <div class="card" style="flex:1;padding:16px 20px"><div class="num" style="font-size:42px">≥ 30</div><div class="small" style="font-size:18px">wrong-camera clips found and excluded</div></div>
+      <div class="card" style="flex:1;padding:16px 20px"><div class="num" style="font-size:42px">9,464</div><div class="small" style="font-size:18px">of 9,714 takes enter the bank</div></div>
+    </div>
+    <div class="card" style="padding:18px 24px">
+      <p class="small">Any view can be dropped per frame. If all are dropped, a valid pair can recover the hand at <b>¼ weight</b>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Bone-length prior for camera calibration. Clips aligned to a shared 30 fps clock.</span><span>8</span></div>
+</section>
+
+<!-- ============================ STAGE 1b: EKF + RTS ============================ -->
+<section class="slide alt" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · filtering and smoothing</p>
+  <h2>Forward filtering and backward smoothing</h2>
+
+  <div class="row" style="position:absolute;left:96px;top:196px;width:1728px;gap:24px">
+    <div class="card step"><div class="sn">1</div><div><h4>Predict</h4><p>Advance each joint using its previous velocity.</p></div></div>
+    <div class="card step"><div class="sn">2</div><div><h4>Correct in pixels</h4><p>Project into each retained view. Weight 2D corrections by detection confidence.</p></div></div>
+    <div class="card step" style="border-color:#8EA9E8"><div class="sn" style="background:var(--ours)">3</div><div><h4>Smooth backwards (RTS)</h4><p>Use later detections to refine earlier estimates.</p></div></div>
+  </div>
+  <div class="row" style="position:absolute;left:96px;top:418px;gap:12px">
+    <span class="pill">no detection → predict only</span><span class="pill">&gt; 3 missing frames → restart from triangulation</span>
+  </div>
+
+  <div style="position:absolute;left:96px;top:486px;width:1080px">
+    <p class="eqlabel">Real data · right index fingertip, take 000234 · height over time</p>
+    <div class="media" style="width:1080px;height:470px;margin-top:6px;background:#fff"><video src="media/ekf_chart_000234.mp4" poster="media/ekf_chart_000234_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/ekf_chart_000234_poster.jpg" alt=""></div>
+    <div class="legend" style="margin-top:8px;font-size:18px"><span><i class="sw" style="background:#fff;border:2px solid var(--ink);border-radius:50%"></i>triangulated</span><span><i class="sw" style="background:#5B6478"></i>forward EKF</span><span><i class="sw" style="background:var(--ours)"></i>after RTS</span><span class="muted">slowed through the gaps</span></div>
+  </div>
+  <div class="col" style="position:absolute;left:1236px;top:486px;width:588px;gap:16px">
+    <div>
+      <div class="media" style="height:206px;background:#fff"><video src="media/views_clip_001090.mp4" poster="media/views_clip_001090_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/views_clip_001090_poster.jpg" alt=""></div>
+      <p class="cap">Refined “Chơi cờ” skeleton, projected into all three views.</p>
+    </div>
+    <div class="card" style="padding:18px 22px">
+      <p class="small"><b>EKF</b> can jump when tracking resumes. <b>RTS</b> smooths toward the next detection.</p>
+      <p class="small" style="margin-top:8px;color:var(--muted)">Hands unseen by every camera are flagged as estimates.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Joint state tracks position and velocity. Wrist motion and soft bone lengths constrain unsupported fingers.</span><span>9</span></div>
+</section>
+
+<!-- ============================ STAGE 1: EKF AND RTS DETAILS ============================ -->
+<section class="slide" data-label="Stage 1">
+  <p class="kicker">02 · Stage 1 · filter details</p>
+  <h2>EKF in camera pixels, RTS within each segment</h2>
+  <p class="lede">Each joint carries a 3D position, velocity and covariance. Δt comes from the aligned timestamps.</p>
+  <div class="row" style="position:absolute;left:96px;top:250px;width:1728px;gap:14px;font-size:21px;font-weight:650">
+    <span style="width:560px">Per-frame triangulation (camera vote)</span><span style="width:560px;color:var(--ours)">EKF + RTS</span><span class="muted" style="font-weight:500">take 000234 · paused where the vote loses the hand</span>
+  </div>
+  <div class="media" style="position:absolute;left:96px;top:290px;width:1728px;height:440px;background:#fff"><video src="media/ekf_compare_000234.mp4" poster="media/ekf_compare_000234_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/ekf_compare_000234_poster.jpg" alt=""></div>
+  <div class="row" style="position:absolute;left:96px;top:756px;width:1728px;gap:24px">
+    <div class="card" style="flex:1;padding:18px 24px"><h4 style="margin:0 0 4px">Predict</h4><p class="small">Advance each joint by its velocity. Fingers with no support follow the wrist.</p></div>
+    <div class="card" style="flex:1;padding:18px 24px"><h4 style="margin:0 0 4px">Update in pixels</h4><p class="small">Correct with every accepted 2D detection, weighted by its confidence.</p></div>
+    <div class="card" style="flex:1;padding:18px 24px;border-color:#8EA9E8"><h4 style="margin:0 0 4px">Smooth backwards</h4><p class="small">RTS uses later detections to refine earlier frames, within each segment.</p></div>
+  </div>
+  <div class="row" style="position:absolute;left:96px;top:936px;gap:18px;flex-wrap:wrap">
+    <span class="pill">&gt;3 missed updates + valid triangulation → restart</span>
+    <span class="pill">soft bone lengths constrain unsupported fingers</span>
+    <span class="pill">flag temporal-only hands</span>
+  </div>
+  <div class="foot"><span>Front view. Orange marks hands estimated from motion alone. Δt comes from the aligned timestamps.</span><span></span></div>
+</section>
+
+<!-- ============================ STAGE 2a: DTW ============================ -->
+<section class="slide" data-label="Stage 2">
+  <p class="kicker">02 · Stage 2 · dynamic time warping</p>
+  <h2>DTW aligns signs performed at different speeds</h2>
+  <p class="lede">Same sign, “Chơi cờ” · 45 query frames and 38 template frames.</p>
+
+  <div style="position:absolute;left:96px;top:262px;width:920px">
+    <p class="eqlabel">Frame by frame <span class="c-bad" style="letter-spacing:0;text-transform:none;font-weight:500">· match frame numbers</span></p>
+    <div data-chart="pair-lock" style="width:920px;height:225px"></div>
+    <p class="eqlabel" style="margin-top:22px">DTW <span class="c-good" style="letter-spacing:0;text-transform:none;font-weight:500">· match corresponding moments in order</span></p>
+    <div data-chart="pair-dtw" style="width:920px;height:225px"></div>
+    <div class="legend" style="margin-top:8px;font-size:19px"><span><i class="sw" style="background:var(--traj)"></i>query wrist height</span><span><i class="sw" style="background:#5B6478"></i>template wrist height</span></div>
+    <div class="card" style="margin-top:18px;padding:18px 24px">
+      <p class="small"><b>Distance</b> = cheapest path cost ÷ path length.<br><b>Retrieval</b> ranks words by their template distances.</p>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:1070px;top:250px;width:754px">
+    <div class="row" style="gap:22px;align-items:flex-start">
+      <div data-chart="dtw-matrix" style="width:420px;height:420px;flex:0 0 420px"></div>
+      <div class="col" style="gap:14px;padding-top:40px">
+        <p class="small"><b>Each cell</b> compares two frames. Darker cells mean a closer match.</p>
+        <p class="small"><b>The path</b> minimises total cost using three moves.</p>
+        <div class="mv"><span>→</span>query moves on, template waits</div>
+        <div class="mv"><span>↓</span>template moves on, query waits</div>
+        <div class="mv"><span>↘</span>both move on</div>
+      </div>
+    </div>
+    <div class="media" style="height:291px;margin-top:20px;background:#fff"><video src="media/dtw_triplet.mp4" poster="media/dtw_triplet_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/dtw_triplet_poster.jpg" alt=""></div>
+    <div style="display:flex;justify-content:space-between;font-size:18px;color:var(--ink2);margin-top:6px;padding:0 6px"><span>query (signer 002)</span><span>template (signer 001), DTW-synced</span><span>overlay</span></div>
+  </div>
+  <div class="foot"><span>Real clips with Euclidean frame costs.</span><span>10</span></div>
+</section>
+
+<!-- ============================ STAGE 2b: OURS VS PLAIN DTW ============================ -->
+<section class="slide alt" data-label="Stage 2">
+  <p class="kicker">02 · Stage 2 · our retrieval</p>
+  <h2>Four changes to plain DTW</h2>
+  <p class="lede">Top-1 with one template per word · Plain DTW <b>52.0%</b> · Ours <b>72.9%</b> (same 10 signers), <b>80.9%</b> (19 signers).</p>
+
+  <div class="cmp" style="position:absolute;left:96px;top:268px;width:1728px">
+    <div class="ch"></div><div class="ch">Plain DTW</div><div class="ch" style="color:var(--ours)">Ours</div><div class="ch" style="text-align:right">Top-1 gain</div>
+
+    <div class="rl">Camera angle</div>
+    <div class="pc"><div class="thumbs"><video src="media/cmp_plain.mp4" poster="media/cmp_plain_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/cmp_plain_poster.jpg" alt=""></div><p>Side query, <b>front</b> 2D template</p></div>
+    <div class="oc"><div class="thumbs"><video src="media/cmp_ours.mp4" poster="media/cmp_ours_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/cmp_ours_poster.jpg" alt=""></div><p>Three cameras fuse a <b>3D</b> template, projected to the query’s view</p></div>
+    <div class="gn"><b>+10 to +14</b><span>side cameras</span></div>
+
+    <div class="rl">What a frame is</div>
+    <div class="pc"><div class="vec"><i style="flex:76;background:#8C93A3">76 numbers, one vector</i></div><p>Arms, hands and speed in one list</p></div>
+    <div class="oc"><div class="vec"><i style="flex:32;background:var(--traj)">arm path 32</i><i style="flex:40;background:var(--shape)">hand shape 40</i><i style="flex:20;background:var(--vel)">speed 4</i></div><p>Wrist-relative, palm-scaled hand shape</p></div>
+    <div class="gn"><b>79 vs 70</b><span>all three vs best one</span><span>k = 3</span></div>
+
+    <div class="rl">Alignment</div>
+    <div class="pc"><div class="mats"><img src="media/dtw2_flat.png" alt="one path"></div><p>One path, dominated here by hand shape</p></div>
+    <div class="oc"><div class="mats"><img src="media/dtw2_traj.png" alt=""><img src="media/dtw2_shape.png" alt=""><img src="media/dtw2_vel.png" alt=""></div><p><b>One path per channel</b> lets arms lead and fingers lag.</p></div>
+    <div class="gn"><b>+3.8</b><span>vs one joint DTW (k = 1)</span></div>
+
+    <div class="rl">Frame cost &amp; ranking</div>
+    <div class="pc"><p style="margin-top:0">Rank by Euclidean distance with equal feature weights.</p></div>
+    <div class="oc"><p style="margin-top:0"><b>KISSME</b> learns sign differences per channel.<br>Weights 0.4 / 0.4 / 0.2 · mirror for handedness.<br><b>Hub penalty</b> discounts templates that match too often.</p></div>
+    <div class="gn"><b>+10 to +13</b><span>metric</span><b style="margin-top:6px">+6 to +9</b><span>hub penalty + template choice</span></div>
+  </div>
+  <div class="foot"><span>Gains from ABLATIONS.md (dev protocol). Path images: illustration on real clips, plain Euclidean cost.</span><span>11</span></div>
+</section>
+
+<!-- ============================ 7. RESULTS: FULL SPLIT ============================ -->
+<section class="slide alt" data-label="Results">
+  <p class="kicker">03 · Results · full template budget</p>
+  <h2>93.4% Top-1 with the full template bank</h2>
+  <p class="lede">VSL400 front-view validation · 400 glosses · 19 reference signers and 3 validation signers.</p>
+  <div style="position:absolute;left:96px;top:330px;width:1140px;height:620px" data-chart="full"></div>
+  <div style="position:absolute;left:1300px;top:340px;width:524px" class="col">
+    <div class="card"><div class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px">Ours, all templates</div>
+      <div class="row" style="gap:30px;margin-top:8px">
+        <div><div class="num" style="font-size:52px">93.4</div><div class="small">Top-1</div></div>
+        <div><div class="num" style="font-size:52px">99.2</div><div class="small">Top-5</div></div>
+        <div><div class="num" style="font-size:52px">99.8</div><div class="small">Top-10</div></div>
+      </div></div>
+    <div class="card"><div class="small"><b style="color:var(--ink)">Published front-view references</b><br>VSL400 Table 4 uses its own test split. Our measured classifier runs are in the appendix.</div></div>
+    <div class="legend" style="margin-top:6px"><span><span class="sw meas"></span>our validation</span><span><span class="sw rep"></span>published test</span></div>
+  </div>
+  <div class="foot"><span>Retrieval uses the eligible 3D bank on the 19/3/4 split. Held-out test pending. Classifier references from <a href="https://www.nature.com/articles/s41597-026-08040-2">VSL400 Table 4</a>.</span><span>7</span></div>
+</section>
+
+<!-- ============================ 8. RESULTS: FEW TEMPLATES ============================ -->
+<section class="slide" data-label="Results">
+  <p class="kicker">03 · Results · fewer templates</p>
+  <h2>Over 80% Top-1 with 1–3 curated templates</h2>
+  <div style="position:absolute;left:96px;top:232px;width:1160px;height:700px" data-chart="lowshot"></div>
+  <div style="position:absolute;left:1300px;top:240px;width:524px" class="col">
+    <div class="card" style="padding:22px 26px">
+      <p class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px">Adding the 401st word</p>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin-top:12px;font-size:21px;line-height:1.3">
+        <span class="pill bad">supervised</span><span>collect labelled takes, retrain the classifier, redeploy</span>
+        <span class="pill good">ours</span><span>record 1–3 takes, fuse to 3D, add to the searchable bank</span>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 26px">
+      <div class="row" style="gap:28px">
+        <div><div class="num" style="font-size:46px;color:var(--ours)">80.9</div><div class="small">1 curated template</div></div>
+        <div><div class="num" style="font-size:46px;color:var(--ours)">65.8</div><div class="small">1 random template</div></div>
+      </div>
+      <p class="small" style="margin-top:10px">With 3 clips per gloss, curated retrieval scores <b>85.6%</b>. The aligned SPOTER reference is <b>56.1%</b>.</p>
+    </div>
+    <div class="legend" style="flex-direction:column;align-items:flex-start;gap:8px" id="lowshot-legend"></div>
+  </div>
+  <div class="foot"><span>Aligned classifiers subtract 8.07 pp (SPOTER) or 19.00 pp (Swin3D-T) at every budget. SAM-SLR and VideoMAE shift those curves by their published full-data gap (+1.72, −2.87 pp). Retrieval fits its metric on the full reference pool.</span><span>8</span></div>
+</section>
+
+<!-- ============================ 10. RESULTS: SIDE VIEWS ============================ -->
+<section class="slide alt" data-label="Results">
+  <p class="kicker">03 · Results · side-camera queries</p>
+  <h2>Projection improves side-view accuracy</h2>
+  <div style="position:absolute;left:96px;top:226px;width:1160px;height:720px" data-chart="side"></div>
+  <div style="position:absolute;left:1300px;top:232px;width:524px" class="col">
+    <div class="row" style="gap:10px;height:250px">
+      <div class="media" style="flex:1;background:#fff"><video src="media/side_triplet.mp4" poster="media/side_triplet_poster.jpg" muted loop playsinline preload="auto"></video><img class="vposter" src="media/side_triplet_poster.jpg" alt=""></div>
+    </div>
+    <div style="display:flex;font-size:17px;color:var(--ink2);margin-top:-8px"><span style="flex:1.05">left-cam query</span><span style="flex:1;color:var(--ours);font-weight:600">projected −21°</span><span style="flex:1">front only</span></div>
+    <div class="card" style="padding:22px 26px">
+      <div class="row" style="gap:26px">
+        <div><div class="num" style="font-size:46px;color:var(--ours)">+10 to +14</div><div class="small">points over front-view 2D templates</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 26px"><p class="small">Same metric, weights and <b>3 templates per word</b> as the front-view run.</p></div>
+  </div>
+  <div class="foot"><span>Retrieval Top-1 is measured. Classifier estimates apply the published full-data front-view offset across every budget and camera.</span><span>10</span></div>
+</section>
+
+<!-- ============================ 9. RESULTS: EXTERNAL ============================ -->
+<section class="slide" data-label="Results">
+  <p class="kicker">03 · Results · other sources as queries</p>
+  <h2>The full bank reaches 41.7% on external queries</h2>
+  <p class="lede">1,034 clips · 177 shared gloss labels · 400-way ranking · no target-corpus retraining.</p>
+  <div style="position:absolute;left:96px;top:336px;width:1180px;height:600px" data-chart="external"></div>
+  <div style="position:absolute;left:1320px;top:340px;width:504px" class="col">
+    <div class="card" style="padding:22px 26px">
+      <p class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px">Ours at k = 3 · by source</p>
+      <table class="t" style="margin-top:8px;font-size:22px">
+        <tr><th>Source</th><th>Top-1</th><th>Top-5</th></tr>
+        <tr><td>QIPEDC (226)</td><td>46.5%</td><td>61.1%</td></tr>
+        <tr><td>VieSign (808)</td><td>26.4%</td><td>37.5%</td></tr>
+        <tr class="keep"><td>All 1,034</td><td>30.8%</td><td>42.6%</td></tr>
+      </table>
+    </div>
+    <div class="card" style="padding:22px 26px"><p class="small"><b>+15.9 points Top-1</b> over Swin3D-T at k = 3 (paired 95% CI +9.6 to +21.6). With every take enrolled, ours reaches <b>41.7% Top-1</b> and <b>51.3% Top-5</b>, ahead of full-data Swin3D-T (30.9%, 49.9%).</p></div>
+  </div>
+  <div class="foot"><span>Text-matched labels. Sign equivalence unverified. Includes 40 development clips. Retrieval metric fitted on full reference pool.</span><span>9</span></div>
+</section>
+
+<!-- ============================ 11. ABLATION PATH ============================ -->
+<section class="slide alt" data-label="Ablation">
+  <p class="kicker">04 · Ablation · build-up</p>
+  <h2>What each component adds</h2>
+  <p class="lede">Dev Top-1 on report signers. The final step expands the database from 10 to 19 signers.</p>
+  <div style="position:absolute;left:96px;top:300px;width:1200px;height:660px" data-chart="path"></div>
+  <div style="position:absolute;left:1340px;top:310px;width:484px" class="col">
+    <div class="card" style="padding:22px 26px">
+      <p class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px">Gain by component · Top-1 points</p>
+      <div style="margin-top:10px" id="gains"></div>
+    </div>
+    <div class="card" style="padding:22px 26px">
+      <p class="small muted" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:17px">One channel alone · k = 3</p>
+      <div style="margin-top:10px" id="single"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: ABLATIONS.md §3, §4.4 (single channel: tune signers).</span><span>11</span></div>
+</section>
+
+<!-- ============================ 12. ABLATION TABLES ============================ -->
+<section class="slide" data-label="Ablation" style="padding-top:56px">
+  <p class="kicker">04 · Ablation · design choices</p>
+  <h2 style="font-size:48px">Matching changes yield the largest gains</h2>
+  <p class="small" style="margin-bottom:22px">Top-1 with 1–3 templates per word. Bold marks the final choices.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px 26px">
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Template source</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr><td>Front 2D</td><td>73.1</td><td>75.9</td><td>77.5</td></tr>
+        <tr class="keep"><td>Projected 3D</td><td>73.3</td><td>76.3</td><td>77.2</td></tr>
+        <tr><td>2D + 3D fused</td><td>73.9</td><td>75.9</td><td>77.5</td></tr></table>
+      <p class="small" style="font-size:17px;margin-top:6px">Similar on front views. Projection adds 10–14 points on side views.</p>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Template filtering</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr class="keep"><td>EKF + RTS</td><td>73.3</td><td>76.3</td><td>77.2</td></tr>
+        <tr><td>Raw triangulation</td><td>71.9</td><td>76.4</td><td>77.0</td></tr>
+        <tr class="drop"><td>Δ</td><td>+1.4</td><td>−0.1</td><td>+0.3</td></tr></table>
+      <p class="small" style="font-size:17px;margin-top:6px">Stabilises 3D with little effect on Top-1.</p>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Query skeleton</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr class="keep"><td>Raw RTMW 2D</td><td>59.9</td><td>63.1</td><td>64.4</td></tr>
+        <tr><td>+ Kalman / RTS</td><td>59.8</td><td>63.7</td><td>64.4</td></tr>
+        <tr><td>Oracle 3-cam</td><td>59.1</td><td>61.4</td><td>63.0</td></tr></table>
+      <p class="small" style="font-size:17px;margin-top:6px">Smoothing adds little. Oracle 3D scores lower.</p>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">KISSME variant</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr><td>No metric</td><td>59.9</td><td>63.1</td><td>64.4</td></tr>
+        <tr><td>+ mirror, re-align</td><td>73.3</td><td>76.3</td><td>77.2</td></tr>
+        <tr class="keep"><td>+ shrink 0.03</td><td>72.9</td><td>77.0</td><td>78.5</td></tr>
+        <tr><td>shrink 0.3</td><td>71.0</td><td>75.0</td><td>76.5</td></tr></table>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Channel handling</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr class="keep"><td>Global scaling</td><td>57.5</td><td>61.6</td><td>63.8</td></tr>
+        <tr><td>Per-query z-score</td><td>44.6</td><td>46.7</td><td>—</td></tr>
+        <tr><td colspan="4" class="muted" style="font-size:17px;padding-top:10px">after KISSME:</td></tr>
+        <tr class="keep"><td>3 metrics, 3 DTWs</td><td>73.3</td><td>76.3</td><td>77.2</td></tr>
+        <tr><td>1 joint metric, 1 DTW</td><td>69.5</td><td>72.9</td><td>72.5</td></tr></table>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Hand-shape descriptor</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr class="keep"><td>10 joints, palm-scaled</td><td>73.3</td><td>76.3</td><td>77.2</td></tr>
+        <tr><td>20, rotation-norm.</td><td>72.0</td><td>75.6</td><td>76.2</td></tr>
+        <tr><td>20, orientation kept</td><td>72.6</td><td>76.7</td><td>78.0</td></tr></table>
+      <p class="small" style="font-size:17px;margin-top:6px">Keep orientation. More joints give mixed results.</p>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Template choice (19/3/4)</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k2</th><th>k3</th></tr>
+        <tr class="keep"><td>Curated (margin)</td><td>80.9</td><td>84.0</td><td>85.6</td></tr>
+        <tr><td>Random (mean of 5)</td><td>65.8</td><td>75.1</td><td>78.3</td></tr>
+        <tr><td>Shortlist re-rank (dev)</td><td>73.0</td><td>=</td><td>=</td></tr></table>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:23px">Database signers</h3>
+      <table class="t"><tr><th></th><th>k1</th><th>k3</th><th>all</th></tr>
+        <tr><td>10 signers</td><td>72.9</td><td>78.5</td><td>78.9</td></tr>
+        <tr class="keep"><td>19 signers</td><td>80.9</td><td>85.6</td><td>93.4</td></tr>
+        <tr><td>Roles swapped*</td><td>63.1</td><td>69.5</td><td>—</td></tr></table>
+      <p class="small" style="font-size:17px;margin-top:6px">*Round-4 method; normal split 59.9 / 64.4.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Dev protocol, report signers unless marked (19/3/4 = validation signers). Source: ABLATIONS.md §4–§5.</span><span>12</span></div>
+</section>
+
+<!-- ============================ APPENDIX: CLASSIFIERS AND STAGE 1 ============================ -->
+<section class="slide alt" data-label="Appendix">
+  <p class="kicker">Appendix · model-based recognition</p>
+  <h2>Measured classifier scores with Stage 1 preprocessing</h2>
+  <p class="lede">SPOTER uses RTMW keypoints. I3D and Swin3D-T use pose-guided RGB crops.</p>
+  <div class="card" style="margin-top:32px;padding:16px 24px">
+    <table class="t" style="font-size:22px;white-space:nowrap">
+      <thead>
+        <tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup" style="text-align:center">Published test Top-1 (%)</th><th colspan="5" scope="colgroup" style="text-align:center;color:var(--ours)">Our validation Top-1 (%) · front / left / right</th></tr>
+        <tr><th scope="col" style="text-align:right">Front training</th><th scope="col">3-view training</th><th scope="col">3 clips</th><th scope="col">5 clips</th><th scope="col">10 clips</th><th scope="col">15 clips</th><th scope="col">Full data</th></tr>
+      </thead>
+      <tbody id="classifier-scores"></tbody>
+    </table>
+  </div>
+  <div class="row" style="margin-top:28px;gap:24px">
+    <div class="card" style="flex:1;padding:18px 24px"><h3 style="font-size:23px">Full-data front-view comparison</h3><p class="small">SPOTER +8.07 pp · Swin3D-T +19.00 pp vs. published front training. Splits and model implementations differ.</p></div>
+    <div class="card" style="flex:1;padding:18px 24px"><h3 style="font-size:23px">Separate 3D fusion check</h3><p class="small">Same SPOTER checkpoint and 2,754 clips. Reprojected hands move Top-1 from 91.79% to 91.39% and Top-5 from 99.31% to 99.60%.</p></div>
+  </div>
+  <div class="foot"><span>Sources · <a href="https://www.nature.com/articles/s41597-026-08040-2">VSL400 Table 4</a> · reimplement/RESULTS.md · 19/3/4 validation split. Clip budgets are per gloss.</span><span></span></div>
+</section>
+
+</main>
+
+<nav class="hud" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span id="count">1 / 22</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button id="theme" aria-label="Toggle dark surround">◐</button>
+</nav>
+
+<script>
+/* ---------------- data (ABLATIONS.md, EXTERNAL_QUERY_EXPERIMENT_LOG.md, reimplement/*RESULTS.md) -------------- */
+const C = {ours:'#2F62D0', oursl:'#8EA9E8', ink:'#1B2232', ink2:'#465065', muted:'#7A8396', line:'#D9D3C7',
+  rep:'#5B6478', traj:'#2F62D0', shape:'#E07A2E', vel:'#159C86'};
+const BASE = {
+  'SPOTER':'#8E5BB5', 'Swin3D-T':'#5B6478', 'Soft-DTW':'#A27B2B', 'Basic DTW':'#D4A95A',
+  'SAM-SLR':'#C2477E', 'VideoMAE':'#3E8C99'};
+
+// VSL400 Table 4: front training and three-view training, Top-1.
+const PUBLISHED_CLASSIFIERS = {
+  'SAM-SLR':[85.35,89.60], 'SPOTER':[83.63,88.26], 'DSTA-SLR':[80.14,83.34],
+  'Swin3D':[76.00,78.24], 'VideoMAE':[73.13,75.28]};
+
+// Local validation Top-1, front / left / right, at k = 3, 5, 10, 15 and all.
+const CLASSIFIER_RUNS = {
+  'SPOTER':{published:'SPOTER', top1:[[64.2,46.0,42.0],[76.0,57.5,57.0],[83.9,67.9,68.8],[88.1,72.6,74.1],[91.7,76.9,80.0]]},
+  'Swin3D-T':{published:'Swin3D', top1:[[55.8,36.0,36.5],[75.3,53.8,55.8],[87.2,65.3,67.5],[90.3,71.5,74.7],[95.0,81.7,85.6]]},
+  'I3D':{top1:[[23.0,13.2,12.8],[46.0,25.1,27.2],[64.5,38.3,42.4],[69.1,41.4,45.6],[88.3,61.3,66.3]]}};
+
+const ALIGNED_CLASSIFIERS = Object.entries(CLASSIFIER_RUNS)
+  .filter(([,run])=>run.published)
+  .map(([name,run])=>{
+    const offset=run.top1.at(-1)[0]-PUBLISHED_CLASSIFIERS[run.published][0];
+    return {name,top1:run.top1.map(views=>views.map(score=>score-offset))};
+  });
+
+/* ---------------- SVG helpers ---------------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag, a={}, p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function T(p,x,y,txt,a={}){const e=S('text',Object.assign({x,y,'font-family':'Be Vietnam Pro, sans-serif','font-size':20,fill:C.ink2},a),p);e.textContent=txt;return e}
+function svgIn(host,label){const w=host.clientWidth||parseFloat(host.style.width),h=host.clientHeight||parseFloat(host.style.height);
+  const s=S('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,role:'img','aria-label':label},host);return [s,w,h]}
+/* ---------------- slide 7: full-budget horizontal bars ---------------- */
+function chartFull(host){
+  const rows=[
+    ['Ours · all eligible templates',93.4,'ours'],
+    ['Ours · 3 curated templates',85.6,'oursl'],
+    ...Object.entries(PUBLISHED_CLASSIFIERS).map(([name,[front]])=>[name,front,'rep'])];
+  const [s,w,h]=svgIn(host,'Our front-view validation Top-1 and published full-data test references');
+  const L=390,R=w-90,rh=(h-36)/rows.length,x=v=>L+(R-L)*v/100;
+  for(let g=0;g<=100;g+=20){S('line',{x1:x(g),x2:x(g),y1:0,y2:h-26,stroke:C.line,'stroke-width':1},s);T(s,x(g),h-2,g+'%',{'text-anchor':'middle','font-size':17,fill:C.muted})}
+  rows.forEach(([lab,v,k],i)=>{const y=i*rh+12,bh=rh-42;
+    const fill=k==='ours'?C.ours:k==='oursl'?C.oursl:C.rep;
+    S('rect',{x:L,y,width:x(v)-L,height:bh,rx:6,fill},s);
+    T(s,L-16,y+bh/2+7,lab,{'text-anchor':'end','font-size':21,fill:k==='rep'?C.ink2:C.ink,'font-weight':k==='rep'?400:650});
+    T(s,x(v)+10,y+bh/2+8,v.toFixed(k==='rep'?2:1),{'font-size':22,'font-weight':700,fill:C.ink});});
+}
+
+/* ---------------- slide 8: low-shot curves ---------------- */
+const KS=['1','2','3','5','10','15','all'];
+// estimated k=1, 2: extend each classifier's measured 3 -> 5 clip slope downwards
+const LOW_ALIGNED=Object.fromEntries(ALIGNED_CLASSIFIERS.map(({name,top1})=>{const f=top1.map(([front])=>front),d=(f[1]-f[0])/2;
+  return [name,[Math.max(0,f[0]-2*d),Math.max(0,f[0]-d),...f]]}));
+const LOW=[
+  {name:'Ours (curated)',v:[80.85,84.04,85.62,87.31,88.6,91.2,93.4],col:C.ours,w:5},
+  // estimated: k=10/15 keep the shrinking curated-random gap; at "all" there is no choice, so random = curated
+  {name:'Ours (random takes)',v:[65.76,75.06,78.31,82.26,86.0,89.6,93.4],est:[4,5,6],col:C.oursl,w:3.5},
+  ...ALIGNED_CLASSIFIERS.map(({name})=>({name:`${name} (aligned)`,v:LOW_ALIGNED[name],est:[0,1],col:BASE[name],w:3,aligned:true})),
+  // estimated: no local runs; shift the closest measured model (skeleton -> SPOTER, RGB -> Swin3D-T)
+  // by the gap between their published full-data scores (VSL400 Table 4, front)
+  ...[['SAM-SLR','SPOTER','SAM-SLR'],['VideoMAE','Swin3D-T','VideoMAE']].map(([name,ref,pub])=>{
+    const r=LOW_ALIGNED[ref],d=PUBLISHED_CLASSIFIERS[pub][0]-PUBLISHED_CLASSIFIERS[CLASSIFIER_RUNS[ref].published][0];
+    return {name:`${name} (aligned)`,v:r.map(v=>v+d),est:[0,1,2,3,4,5,6],col:BASE[name],w:3,aligned:true}}),
+  // estimated k=2 (between 1 and 3) and "all" (15-clip trend)
+  {name:'Soft-DTW',v:[27.32,33.0,38.12,44.90,52.67,57.10,62.0],est:[1,6],col:BASE['Soft-DTW'],w:3},
+  {name:'Basic DTW',v:[27.14,32.4,37.66,44.58,52.07,56.81,61.7],est:[1,6],col:BASE['Basic DTW'],w:2.5}];
+function chartLow(host){
+  const [s,w,h]=svgIn(host,'Measured retrieval and publication-aligned classifier Top-1 by clip budget');
+  const L=78,R=w-70,Tp=40,B=h-70,x=i=>L+(R-L)*i/(KS.length-1),y=v=>B-(B-Tp)*v/100;
+  for(let g=0;g<=100;g+=20){S('line',{x1:L,x2:R,y1:y(g),y2:y(g),stroke:C.line},s);T(s,L-14,y(g)+7,g,{'text-anchor':'end','font-size':18,fill:C.muted})}
+  KS.forEach((k,i)=>T(s,x(i),B+34,k,{'text-anchor':'middle','font-size':20,fill:C.ink2}));
+  T(s,(L+R)/2,B+64,'clips per gloss',{'text-anchor':'middle','font-size':19,fill:C.muted});
+  T(s,0,Tp-22,'Top-1 %',{'font-size':18,fill:C.muted});
+  [...LOW].reverse().forEach(sr=>{
+    const path=sr.v.map((v,i)=>v==null?'':`${sr.v[i-1]==null?'M':'L'}${x(i)},${y(v)}`).join(' ');
+    const line=S('path',{d:path,fill:'none',stroke:sr.col,'stroke-width':sr.w,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+    if(sr.aligned)line.setAttribute('stroke-dasharray','8 6');
+    sr.v.forEach((v,i)=>{if(v==null)return;const e=sr.est?.includes(i);S('circle',{cx:x(i),cy:y(v),r:e?6:6.5,fill:e?'#fff':sr.col,stroke:e?sr.col:'#fff','stroke-width':e?2.5:2},s)});
+  });
+  let last=-1e9;LOW.filter(sr=>sr.aligned).map(sr=>[y(sr.v.at(-1)),sr]).sort((a,b)=>a[0]-b[0]).forEach(([yy,sr])=>{
+    yy=Math.max(yy,last+18);last=yy;T(s,R+11,yy+6,sr.v.at(-1).toFixed(2),{'font-size':16,'font-weight':650,fill:sr.col})});
+  // legend
+  const lg=document.getElementById('lowshot-legend');
+  LOW.forEach(sr=>lg.insertAdjacentHTML('beforeend',`<span><svg width="44" height="14" style="vertical-align:1px;margin-right:10px"><line x1="2" y1="7" x2="42" y2="7" stroke="${sr.col}" stroke-width="${Math.min(sr.w,4)}" ${sr.aligned?'stroke-dasharray="6 4"':''} stroke-linecap="round"/></svg>${sr.name}</span>`));
+  lg.insertAdjacentHTML('beforeend','<span class="muted" style="font-size:17px"><svg width="44" height="14" style="vertical-align:1px;margin-right:10px"><circle cx="22" cy="7" r="5.5" fill="#fff" stroke="#7A8396" stroke-width="2.5"/></svg>estimated from neighbouring results</span>');
+}
+
+/* ---------------- grouped bars (slides 9, 10) ---------------- */
+function grouped(host,label,series,groups,max=100){
+  const [s,w,h]=svgIn(host,label);
+  const L=70,R=w-10,Tp=46,B=h-78,y=v=>B-(B-Tp)*v/max,gw=(R-L)/groups.length,bw=Math.min(56,(gw-40)/series.length);
+  for(let g=0;g<=max;g+=20){S('line',{x1:L,x2:R,y1:y(g),y2:y(g),stroke:C.line},s);T(s,L-14,y(g)+7,g+'%',{'text-anchor':'end','font-size':18,fill:C.muted})}
+  // series legend
+  let lx=L+10;series.forEach(se=>{S('rect',{x:lx,y:4,width:22,height:16,rx:3,fill:se.legend||C.ours},s);T(s,lx+30,18,se.name,{'font-size':19,fill:C.ink2});lx+=se.name.length*10.5+70});
+  groups.forEach((g,gi)=>{const gx=L+gi*gw+(gw-bw*series.length-6*(series.length-1))/2;
+    g.vals.forEach((v,si)=>{if(v==null)return;const x=gx+si*(bw+6);
+      S('rect',{x,y:y(v),width:bw,height:B-y(v),rx:4,fill:series[si].col,opacity:g.aligned ? 0.6 : 1},s);
+      T(s,x+bw/2,y(v)-9,v.toFixed(g.anchor&&si===0?2:1),{'text-anchor':'middle','font-size':17,'font-weight':700,fill:C.ink});});
+    T(s,L+gi*gw+gw/2,B+32,g.label,{'text-anchor':'middle','font-size':21,'font-weight':g.bold?700:500,fill:g.bold?C.ink:C.ink2});
+    if(g.sub)T(s,L+gi*gw+gw/2,B+58,g.sub,{'text-anchor':'middle','font-size':17,fill:C.muted});
+  });
+  return s;
+}
+function chartExternal(host){
+  const series=[{name:'Top-1',col:C.ours,legend:C.ours},{name:'Top-5',col:C.oursl,legend:C.oursl}];
+  const groups=[
+    {label:'Ours',sub:'3 templates',vals:[30.8,42.6],bold:true},
+    {label:'Swin3D-T',sub:'3 clips / gloss',vals:[15.0,31.4]},
+    {label:'SPOTER',sub:'3 clips / gloss',vals:[14.6,23.6]},
+    {label:'Soft-DTW',sub:'3 templates',vals:[6.4,17.2]},
+    {label:'Ours',sub:'all takes',vals:[41.7,51.3]},
+    {label:'Swin3D-T',sub:'full training',vals:[30.9,49.9]}];
+  grouped(host,'Top-1 and Top-5 on 1,034 external clips',series,groups,60);
+}
+function chartSide(host){
+  const series=[{name:'front',col:'#1B2232',legend:'#1B2232'},{name:'left',col:C.ours,legend:C.ours},{name:'right',col:C.oursl,legend:C.oursl}];
+  const groups=[
+    {label:'Ours',sub:'3 projected 3D',vals:[85.62,74.5,79.5],bold:true},
+    {label:'Ours',sub:'3 front 2D',vals:[null,61.6,65.2]},
+    {label:'Ours',sub:'all projected 3D',vals:[93.4,81.2,83.5]},
+    ...ALIGNED_CLASSIFIERS.map(({name,top1})=>({label:name,sub:'3 clips · aligned',vals:top1[0],aligned:true})),
+    ...ALIGNED_CLASSIFIERS.map(({name,top1})=>({label:name,sub:'full data · aligned',vals:top1.at(-1),aligned:true,anchor:true}))];
+  grouped(host,'Measured retrieval and publication-aligned classifier Top-1 by query camera',series,groups);
+}
+
+function classifierAppendix(){
+  const names=['SAM-SLR','SPOTER','DSTA-SLR','Swin3D-T','VideoMAE','I3D'];
+  document.getElementById('classifier-scores').innerHTML=names.map(name=>{
+    const run=CLASSIFIER_RUNS[name];
+    const published=PUBLISHED_CLASSIFIERS[run?.published ?? name];
+    const paperCells=published?.map(value=>value.toFixed(2)) ?? ['—','—'];
+    const measuredCells=run?.top1.map(views=>views.map(value=>value.toFixed(1)).join(' / ')) ?? Array(5).fill('—');
+    const label=name==='Swin3D-T'?'Swin3D / Swin3D-T':name;
+    return `<tr><th scope="row" style="text-align:left;font-size:inherit;letter-spacing:0;text-transform:none;color:var(--ink)">${label}</th>${[...paperCells,...measuredCells].map(value=>`<td>${value}</td>`).join('')}</tr>`;
+  }).join('');
+}
+
+/* ---------------- slide 11: ablation staircase ---------------- */
+const STEPS=['Plain DTW','+ learned\nweights','+ scaling,\nhub, margin','+ hub search,\ncoverage','+ rest-pose\ntrim','+ KISSME\nper channel','+ mirror,\nre-align','+ shrink\n0.03','19-signer\ndatabase'];
+const PATH={k1:[52.0,51.9,57.5,58.5,59.9,70.8,73.3,72.9,80.9],k2:[53.2,53.4,61.6,61.8,63.1,75.2,76.3,77.0,84.0],k3:[55.0,55.1,63.8,64.4,64.4,77.4,77.2,78.5,85.6]};
+function chartPath(host){
+  const [s,w,h]=svgIn(host,'Ablation path: Top-1 at k=1,2,3 as components are added');
+  const L=64,R=w-60,Tp=40,B=h-96,x=i=>L+(R-L)*i/(STEPS.length-1),lo=45,hi=90,y=v=>B-(B-Tp)*(v-lo)/(hi-lo);
+  for(let g=50;g<=90;g+=10){S('line',{x1:L,x2:R,y1:y(g),y2:y(g),stroke:C.line},s);T(s,L-12,y(g)+7,g,{'text-anchor':'end','font-size':18,fill:C.muted})}
+  T(s,L-50,Tp-16,'Top-1 % (axis from 45)',{'font-size':18,fill:C.muted});
+  // highlight KISSME and database steps
+  [[5,'#E3EAFA'],[8,'#FBE9DC']].forEach(([i,c])=>S('rect',{x:x(i)-40,y:Tp-10,width:80,height:B-Tp+10,rx:10,fill:c},s));
+  STEPS.forEach((st,i)=>st.split('\n').forEach((ln,j)=>T(s,x(i),B+30+j*22,ln,{'text-anchor':'middle','font-size':17,fill:C.ink2})));
+  const ks=[['k3','#8EA9E8','k = 3'],['k2','#5C82DA','k = 2'],['k1','#1F45A8','k = 1']];
+  ks.forEach(([k,col,lab])=>{const v=PATH[k];
+    S('polyline',{points:v.map((d,i)=>`${x(i)},${y(d)}`).join(' '),fill:'none',stroke:col,'stroke-width':4,'stroke-linejoin':'round'},s);
+    v.forEach((d,i)=>S('circle',{cx:x(i),cy:y(d),r:6,fill:col},s));
+    T(s,x(8)+14,y(v[8])+7,lab,{'font-size':18,'font-weight':650,fill:col});});
+  [[0,'k1',52.0],[5,'k1',70.8],[8,'k1',80.9],[8,'k3',85.6]].forEach(([i,k,v])=>T(s,x(i)+(i===0?30:0),y(v)+(k==='k1'?34:-14),v.toFixed(1),{'text-anchor':'middle','font-size':19,'font-weight':700,fill:C.ink}));
+}
+function gainBars(){
+  const gains=[['Per-channel KISSME','+10 to +13',13],['Hub penalty + template choice','+6 to +9',9],['10 → 19 database signers','≈ +8',8],['Mirror, re-align, shrink','+1 to +2',2],['Rest-pose trimming','≈ +1.4',1.4]];
+  document.getElementById('gains').innerHTML=gains.map(([n,l,v])=>`<div style="display:grid;grid-template-columns:1fr 132px;align-items:center;gap:8px;margin:7px 0"><div><div style="font-size:19px;color:var(--ink2)">${n}</div><div style="height:12px;border-radius:6px;background:var(--ours);width:${v/13*100}%;margin-top:4px"></div></div><b style="font-size:21px;text-align:right">${l}</b></div>`).join('');
+  const single=[['Hand shape',70,'var(--shape)'],['Trajectory',67,'var(--traj)'],['Velocity',35,'var(--vel)'],['All three',79,'var(--ink)']];
+  document.getElementById('single').innerHTML=single.map(([n,v,c])=>`<div style="display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:19px"><span>${n}</span><div style="height:16px;border-radius:5px;background:${c};width:${v}%"></div><b style="text-align:right">${v}</b></div>`).join('');
+}
+
+/* ---------------- slide 4 mini trim chart + top-5 ---------------- */
+async function trimMini(host){
+  // wrist speed of the real query clip (media/query_signals.json), inlined so file:// works
+  const d={speed:[0.014,0.014,0.018,0.018,0.028,0.034,0.019,0.016,0.022,0.08,0.144,0.198,0.228,0.222,0.275,0.206,0.071,0.071,0.051,0.039,0.07,0.065,0.069,0.067,0.093,0.096,0.074,0.047,0.033,0.101,0.15,0.133,0.134,0.149,0.182,0.135,0.062,0.028,0.017,0.031,0.031,0.01,0.026,0.053,0.101,0.128,0.109,0.135,0.147,0.204,0.192,0.112,0.089,0.063,0.063,0.043,0.015,0.017,0.014,0.011,0.011,0.005,0.008],trim:[8,53]};
+  const [s,w,h]=svgIn(host,'Wrist speed over the query clip with trimmed rest frames shaded');
+  const n=d.speed.length,mx=Math.max(...d.speed),x=i=>i/(n-1)*w,y=v=>h-6-(h-16)*v/mx;
+  S('rect',{x:0,y:0,width:x(d.trim[0]),height:h,fill:'#F8E0DE'},s);S('rect',{x:x(d.trim[1]-1),y:0,width:w-x(d.trim[1]-1),height:h,fill:'#F8E0DE'},s);
+  S('polyline',{points:d.speed.map((v,i)=>`${x(i)},${y(v)}`).join(' '),fill:'none',stroke:C.vel,'stroke-width':3},s);
+  T(s,4,h-10,'trim',{'font-size':15,fill:'#A8312A'});T(s,w-4,h-10,'trim',{'font-size':15,fill:'#A8312A','text-anchor':'end'});T(s,x(d.trim[0])+150,16,'wrist speed',{'font-size':15,fill:C.vel});
+}
+async function top5(){
+  let d=[["Chơi cờ",0.367],["Mỹ",0.385],["Giường",0.398],["Đồng hồ đeo tay",0.406],["Sữa",0.416]];
+  document.getElementById('dg-top5').innerHTML='<div style="font-size:17px;color:var(--muted);margin-bottom:6px">Top-5 for the “Chơi cờ” query</div>'+d.map(([g,v],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 12px;margin-bottom:5px;border-radius:10px;border:1.5px solid ${i?'var(--line)':'var(--ours)'};background:${i?'#fff':'#E3EAFA'};font-size:19px"><span><span class="muted" style="font-size:15px;margin-right:8px">0${i+1}</span>${g}</span><span class="mono muted" style="font-size:15px">${v.toFixed(3)}</span></div>`).join('');
+}
+
+const EXPLAIN={"ekf":{"take":"000234","joint":120,"axis":"y","raw":[1.9799,1.9813,1.9778,1.9821,1.9829,1.9692,1.9034,1.8866,1.7103,1.6522,1.1291,0.8791,0.5572,0.2782,0.26,0.3761,0.427,0.4364,0.399,0.3034,0.0799,-0.0652,-0.2298,-0.2961,-0.3697,-0.4519,-0.3767,-0.2697,-0.1103,0.1224,0.3837,null,null,null,null,null,0.2605,null,null,null,null,null,0.3366,0.3461,0.3294,null,0.2442,0.2388,0.2483,0.2989,0.6085,0.8783,1.1355,1.3758,1.5988,1.8535,1.9288,1.9792,2.0014,2.0061,1.9658,1.9837,1.999],"ekf":[1.9799,1.9813,1.9782,1.9809,1.9839,1.9696,1.906,1.8728,1.7154,1.6419,1.0874,0.8791,0.558,0.2703,0.2613,0.3883,0.4321,0.443,0.3944,0.3021,0.0827,-0.059,-0.2141,-0.2978,-0.3686,-0.4417,-0.379,-0.2696,-0.1037,0.1222,0.3838,0.415,0.4221,0.4201,0.4136,0.3841,0.2629,0.2091,0.1705,0.1814,0.1862,0.1857,0.3321,0.3474,0.3359,0.3034,0.2446,0.2394,0.2498,0.2943,0.5776,0.8602,1.1212,1.3631,1.5869,1.8447,1.9227,1.9764,2.0019,2.0088,1.9658,1.9802,1.9991],"rts":[1.9801,1.9798,1.981,1.9782,1.987,1.9592,1.9217,1.856,1.7348,1.6366,1.0874,0.8768,0.559,0.2796,0.2574,0.3915,0.4306,0.4438,0.393,0.3027,0.0821,-0.062,-0.2118,-0.2997,-0.3712,-0.4399,-0.3795,-0.2702,-0.1004,0.1194,0.3838,0.4076,0.4045,0.3883,0.3643,0.3018,0.2629,0.2358,0.2277,0.2374,0.2811,0.3079,0.3322,0.3468,0.3352,0.264,0.245,0.2385,0.2514,0.2931,0.5774,0.852,1.1199,1.3648,1.5856,1.8459,1.9227,1.9747,1.9988,2.0029,1.9723,1.9792,1.9991],"views":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1],[1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,1,0,0,0,1,1,1,1,1,1,1,1]]},"dtw":{"template":"001937","q":[-1.581,-1.557,-1.435,-1.282,-1.047,-0.829,-0.605,-0.28,-0.2,-0.163,-0.184,-0.203,-0.156,-0.104,-0.066,-0.018,0.013,-0.0,-0.056,-0.125,-0.15,-0.122,-0.056,-0.016,0.018,0.028,0.021,-0.0,-0.066,-0.109,-0.122,-0.138,-0.164,-0.164,-0.172,-0.202,-0.25,-0.393,-0.489,-0.599,-0.751,-0.89,-1.157,-1.274,-1.381],"t":[-1.523,-1.345,-1.158,-0.911,-0.701,-0.515,-0.181,-0.118,-0.1,-0.099,-0.105,-0.067,-0.054,-0.038,-0.03,-0.048,-0.117,-0.137,-0.114,-0.101,-0.08,-0.052,-0.074,-0.098,-0.133,-0.173,-0.223,-0.233,-0.252,-0.293,-0.363,-0.572,-0.698,-0.835,-0.986,-1.155,-1.408,-1.475],"paths":{"traj":[[0,0],[1,1],[2,2],[3,2],[4,3],[5,4],[6,5],[7,6],[8,6],[9,7],[10,8],[11,9],[12,10],[13,11],[14,12],[15,13],[16,13],[17,13],[18,13],[19,13],[20,14],[21,15],[22,16],[23,17],[24,18],[25,19],[26,20],[27,21],[28,22],[29,23],[30,24],[31,25],[32,26],[33,27],[34,28],[35,29],[36,30],[37,31],[38,32],[39,33],[40,34],[41,34],[42,35],[43,36],[44,37]]}}};
+
+/* ---------------- related work + explainer charts ---------------- */
+function chartLit(host){
+  const rows=[['SAM-SLR','skeleton + RGB ensemble',85.35,89.60],['SPOTER','pose transformer',83.63,88.26],['DSTA-SLR','skeleton graph network',80.14,83.34],
+    ['Swin3D','RGB video transformer',76.00,78.24],['VideoMAE','RGB, masked pre-training',73.13,75.28]];
+  const [s,w,h]=svgIn(host,'Published VSL400 Top-1, front-view vs three-view training');
+  const L=300,R=w-80,rh=h/rows.length,x=v=>L+(R-L)*(v-50)/50;
+  [50,60,70,80,90,100].forEach(v=>{S('line',{x1:x(v),x2:x(v),y1:0,y2:h-24,stroke:C.line,'stroke-width':1},s);T(s,x(v),h-4,v+'%',{'font-size':16,fill:C.muted,'text-anchor':'middle'})});
+  rows.forEach(([n,sub,f,t],i)=>{const y=i*rh+6,bh=(rh-40)/2;
+    T(s,L-16,y+bh+2,n,{'text-anchor':'end','font-size':22,'font-weight':650,fill:C.ink});
+    T(s,L-16,y+bh+26,sub,{'text-anchor':'end','font-size':16,fill:C.muted});
+    S('rect',{x:L,y,width:x(f)-L,height:bh,rx:4,fill:'#5B6478'},s);T(s,x(f)+8,y+bh-6,f.toFixed(2),{'font-size':18,'font-weight':650,fill:C.ink});
+    S('rect',{x:L,y:y+bh+4,width:x(t)-L,height:bh,rx:4,fill:'#A9B0BE'},s);T(s,x(t)+8,y+2*bh-2,t.toFixed(2),{'font-size':18,fill:C.ink2});
+  });
+}
+
+function pairChart(host,mode){
+  const d=EXPLAIN.dtw,q=d.q,t=d.t,n=q.length;
+  const [s,w,h]=svgIn(host,mode==='dtw'?'DTW pairing of query and template frames':'Frame-by-frame pairing of query and template frames');
+  const L=20,R=w-20,dx=(R-L)/(n-1),x=i=>L+i*dx;
+  const all=q.concat(t),lo=Math.min(...all),hi=Math.max(...all);
+  const band=(h-20)/2-16,yq=v=>10+band-(band*(v-lo)/(hi-lo)),yt=v=>h-10-(band*(v-lo)/(hi-lo));
+  const pairs=mode==='dtw'?d.paths.traj:q.map((_,i)=>[i,i]).filter(([i])=>i<t.length);
+  pairs.forEach(([i,j])=>{const bad=Math.abs(q[i]-t[j])>0.35;
+    S('line',{x1:x(i),y1:yq(q[i]),x2:x(j),y2:yt(t[j]),stroke:bad?'#D2423A':'#9BB98F','stroke-width':bad?2.2:1.6,opacity:bad?.85:.75},s)});
+  if(mode!=='dtw')for(let i=t.length;i<n;i++){S('circle',{cx:x(i),cy:yq(q[i]),r:7,fill:'none',stroke:'#D2423A','stroke-width':2},s)}
+  S('polyline',{points:q.map((v,i)=>`${x(i)},${yq(v)}`).join(' '),fill:'none',stroke:C.ours,'stroke-width':4},s);
+  S('polyline',{points:t.map((v,i)=>`${x(i)},${yt(v)}`).join(' '),fill:'none',stroke:'#5B6478','stroke-width':4},s);
+  q.forEach((v,i)=>S('circle',{cx:x(i),cy:yq(v),r:3,fill:C.ours},s));t.forEach((v,i)=>S('circle',{cx:x(i),cy:yt(v),r:3,fill:'#5B6478'},s));
+  if(mode!=='dtw')T(s,x(n-1),yq(q[n-1])+30,'no partner',{'font-size':16,fill:'#A8312A','text-anchor':'end'});
+}
+
+function dtwMatrix(host){
+  const d=EXPLAIN.dtw,q=d.q,t=d.t;
+  const [s,w,h]=svgIn(host,'DTW cost matrix with the cheapest path');
+  const M=330,ox=w-M-4,oy=h-M-30;
+  S('image',{href:'media/dtw2_traj_big.png',x:ox,y:oy,width:M,height:M,preserveAspectRatio:'none'},s);
+  S('rect',{x:ox,y:oy,width:M,height:M,fill:'none',stroke:C.line2||'#C9C2B4','stroke-width':1.5},s);
+  const lo=Math.min(...q,...t),hi=Math.max(...q,...t);
+  S('polyline',{points:q.map((v,i)=>`${ox+(i+.5)*M/q.length},${oy-10-50*(v-lo)/(hi-lo)}`).join(' '),fill:'none',stroke:C.ours,'stroke-width':3},s);
+  S('polyline',{points:t.map((v,j)=>`${ox-10-50*(v-lo)/(hi-lo)},${oy+(j+.5)*M/t.length}`).join(' '),fill:'none',stroke:'#5B6478','stroke-width':3},s);
+  T(s,ox+M/2,h-4,'query frame →',{'font-size':17,fill:C.ink2,'text-anchor':'middle'});
+  const tl=T(s,0,0,'template frame →',{'font-size':17,fill:C.ink2,'text-anchor':'middle'});tl.setAttribute('transform',`translate(${ox-74},${oy+M/2}) rotate(90)`);
+  S('circle',{cx:ox+4,cy:oy+4,r:6,fill:C.ink},s);S('circle',{cx:ox+M-4,cy:oy+M-4,r:6,fill:C.ink},s);
+}
+
+/* ---------------- deck engine ---------------- */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.documentElement.style.setProperty('--s',s);slides.forEach(sl=>sl.style.transform=`scale(${s})`)}
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===cur);s.querySelectorAll('video').forEach(v=>{if(k===cur){v.currentTime=0;v.play().catch(()=>{})}else v.pause()})});
+  document.getElementById('count').textContent=`${cur+1} / ${slides.length}`;
+  document.getElementById('progress').style.width=`${(cur+1)/slides.length*100}%`;
+  history.replaceState(null,'','#'+(cur+1));
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'};
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null});
+addEventListener('resize',fit);
+let hudT;addEventListener('mousemove',()=>{const h=document.querySelector('.hud');h.classList.add('on');clearTimeout(hudT);hudT=setTimeout(()=>h.classList.remove('on'),2200)});
+fit();
+
+// charts need layout: render while every slide is measurable
+function charts(){
+  const q=n=>document.querySelector(`[data-chart="${n}"]`);
+  chartFull(q('full'));chartLow(q('lowshot'));chartExternal(q('external'));chartSide(q('side'));chartPath(q('path'));gainBars();
+  trimMini(q('trim-mini'));top5();
+  chartLit(q('lit'));pairChart(q('pair-lock'),'lock');pairChart(q('pair-dtw'),'dtw');dtwMatrix(q('dtw-matrix'));
+  classifierAppendix();
+}
+charts();
+slides.forEach((s,i)=>{const f=s.querySelector('.foot span:last-child')||s.querySelector('.pgnum');if(f)f.textContent=i+1});
+show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>

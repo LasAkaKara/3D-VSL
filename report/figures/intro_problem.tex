@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  ibox/.style={draw=#1!65!black,fill=#1!6,rounded corners=2pt,
+    text width=52mm,minimum height=12mm,align=center,thick},
+  iarr/.style={-{Stealth[length=2mm]},thick,black!65}]
+\node[font=\sffamily\bfseries] at (0,0.8) {Closed-set classification};
+\node[font=\sffamily\bfseries] at (7,0.8) {Template retrieval};
+\node[ibox=blue] (c1) at (0,0) {Labelled clips for every gloss};
+\node[ibox=blue] (c2) at (0,-1.7) {Train classifier\\with fixed output vocabulary};
+\node[ibox=blue] (c3) at (0,-3.4) {New gloss: extend outputs\\and retrain classifier};
+\node[ibox=teal] (r1) at (7,0) {Fit shared metric on reference data};
+\node[ibox=teal] (r2) at (7,-1.7) {Store one or a few\\templates per enrolled gloss};
+\node[ibox=teal] (r3) at (7,-3.4) {New gloss: append template;\\reuse frozen metric};
+\draw[iarr] (c1)--(c2);
+\draw[iarr] (c2)--(c3);
+\draw[iarr] (r1)--(r2);
+\draw[iarr] (r2)--(r3);
+\end{tikzpicture}

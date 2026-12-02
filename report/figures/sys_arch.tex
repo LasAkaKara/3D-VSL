@@ -1,0 +1,46 @@
+% Demonstrator architecture. Included by sections/09_system.tex.
+% Modules follow web/*.py; the HTTPS proxy is the repository Caddyfile.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=#1!70!black, fill=#1!10, rounded corners=2pt, thick,
+              align=center, text width=24mm, minimum height=10mm},
+  mod/.style={draw=black!50, fill=white, rounded corners=1pt, align=left,
+              text width=44mm, minimum height=6.5mm, inner sep=2pt},
+  store/.style={draw=black!60, fill=black!5, thick, align=center,
+                text width=21mm, minimum height=10mm},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, black!65},
+  lab/.style={font=\sffamily\tiny, text=black!65, align=center},
+]
+% ---- server modules (one row each, 9 mm apart)
+\foreach \i/\t in {
+  1/{\textbf{processing.py}: upload jobs, queue, decoding},
+  2/{\textbf{live.py}: sessions, signer lock, pause segmenter},
+  3/{\textbf{gallery.py}, \textbf{projected\_gallery.py}: template libraries},
+  4/{\textbf{capture\_rooms.py}: rooms, shared clock, uploads},
+  5/{\textbf{reconstruction\_enrollment.py}: Stage~1 on a take},
+  6/{\textbf{translation.py}, \textbf{local\_qwen.py}: sentence drafts}}
+  \node[mod] (m\i) at (0, -0.9*\i) {\t};
+\node[draw=black!70, thick, rounded corners=3pt, fit=(m1)(m6), inner sep=3mm,
+      label={[font=\sffamily\scriptsize\bfseries]above:server.py (ThreadingHTTPServer, loopback)}] (srv) {};
+% ---- clients
+\node[box=blue, anchor=east] (pc) at ($(srv.west |- m1)!0.5!(srv.west |- m2) + (-24mm,0)$)
+  {Laptop browser\\recognise, live,\\add a word, room};
+\node[box=blue, anchor=east] (ph) at ($(srv.west |- m4)!0.5!(srv.west |- m5) + (-34mm,0)$)
+  {Two phone browsers\\(left / right\\cameras)};
+\node[box=gray] (proxy) at ($(ph.east)!0.5!(srv.west |- ph.east)$) {Caddy\\HTTPS proxy};
+% ---- workers
+\node[box=orange, anchor=west] (pose) at ($(srv.east |- m1) + (8mm,0)$) {YOLOX + RTMW\\ONNX Runtime\\(CUDA or CPU)};
+\node[box=violet, anchor=west] (match) at ($(srv.east |- m3) + (8mm,-1mm)$) {Matcher: frozen\\KISSME, C++ DTW,\\hub, hand gate};
+\node[store, right=6mm of match] (bank) {Pre-projected\\views: 7,940\\templates};
+\node[box=teal, anchor=west] (llm) at ($(srv.east |- m6) + (8mm,0)$) {Qwen3-1.7B Q8\\llama.cpp,\\2 CPU threads};
+% ---- arrows
+\draw[arr] (pc.east) -- node[lab, above]{video, frames} (pc.east -| srv.west);
+\draw[arr] (ph.east) -- (proxy.west);
+\draw[arr] (proxy.east) -- (proxy.east -| srv.west);
+\node[lab, below=0.5mm of proxy] {preview, clips};
+\draw[arr] (srv.east |- pose) -- node[lab, above]{frames} (pose.west);
+\draw[arr] (pose) -- node[lab, right]{2D pose} (match);
+\draw[arr] (bank) -- (match);
+\draw[arr, dashed] (match.west) -- node[lab, above]{Top-5} (match.west -| srv.east);
+\draw[arr] (srv.east |- llm) -- node[lab, above]{words} (llm.west);
+\end{tikzpicture}

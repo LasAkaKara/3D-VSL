@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vsl"
+version = "1.0.0"
+description = "VSL400 isolated-sign retrieval: dataset preparation, 3D template bank and projected channel DTW"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "opencv-python-headless"]
+
+[project.optional-dependencies]
+pose = ["rtmlib", "onnxruntime-gpu"]
+notebooks = ["jupyter", "nbconvert", "ipykernel", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["vsl*"]
+
+[tool.setuptools.package-data]
+"vsl" = ["*.cpp"]

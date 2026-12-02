@@ -1,0 +1,77 @@
+[
+ {
+  "rep": "pv2_trim_kiss_s0.03_m_r1_b30",
+  "k": 1,
+  "weights": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "hub": "channel",
+  "alpha": 0.75,
+  "hub_neighbours": 20,
+  "select": "margin",
+  "min_template_hand_coverage": 0.0,
+  "internal_top1": 0.7637267080745341,
+  "tune": {
+   "top1": 0.7493431424067262,
+   "top5": 0.9406200735680504,
+   "top10": 0.9668943772990016
+  },
+  "report": {
+   "top1": 0.7324431256181998,
+   "top5": 0.9282888229475766,
+   "top10": 0.9648862512363996
+  }
+ },
+ {
+  "rep": "pv2_trim_kiss_s0.03_m_r1_b30",
+  "k": 2,
+  "weights": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "hub": "channel",
+  "alpha": 0.75,
+  "hub_neighbours": 20,
+  "select": "margin",
+  "min_template_hand_coverage": 0.0,
+  "internal_top1": 0.7967701863354038,
+  "tune": {
+   "top1": 0.7861271676300579,
+   "top5": 0.9464004203888597,
+   "top10": 0.9732002101944298
+  },
+  "report": {
+   "top1": 0.7675568743818002,
+   "top5": 0.947082096933729,
+   "top10": 0.9742828882294757
+  }
+ },
+ {
+  "rep": "pv2_trim_kiss_s0.03_m_r1_b30",
+  "k": 3,
+  "weights": [
+   0.3,
+   0.5,
+   0.2
+  ],
+  "hub": "channel",
+  "alpha": 0.75,
+  "hub_neighbours": 20,
+  "select": "margin",
+  "min_template_hand_coverage": 0.0,
+  "internal_top1": 0.8101863354037268,
+  "tune": {
+   "top1": 0.8024172359432475,
+   "top5": 0.953231739358907,
+   "top10": 0.9705727798213347
+  },
+  "report": {
+   "top1": 0.7858555885262116,
+   "top5": 0.9525222551928784,
+   "top10": 0.9762611275964391
+  }
+ }
+]

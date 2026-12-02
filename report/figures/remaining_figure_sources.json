@@ -1,0 +1,94 @@
+{
+  "lit_pose_failures": {
+    "take": "010495",
+    "frames": [
+      58,
+      59
+    ],
+    "source": "presentation/pitch/media/fail_{front,left}_{58,59}.jpg",
+    "note": "Observed camera disagreement on a blurred hand; not four independently verified failure categories."
+  },
+  "data_external_variants": {
+    "label": "Mùa hè",
+    "frames": {
+      "000106": [
+        24,
+        37
+      ],
+      "qipedc_W02270B": [
+        57,
+        72
+      ],
+      "qipedc_W02270T": [
+        36,
+        54
+      ],
+      "qipedc_W02270N": [
+        31,
+        45
+      ],
+      "viesign_Y0212": [
+        32,
+        46
+      ]
+    },
+    "rendering": "Source RGB frames with native-pixel skeleton overlays",
+    "note": "Two frames per clip; rows are not temporal correspondences. B=North, T=Central, N=South. Sign equivalence unverified."
+  },
+  "data_timing": {
+    "take": "001090",
+    "period_five_ratios": [
+      0.8372157763007677,
+      0.9783764198770912,
+      0.8719308894353449,
+      0.7493222899410611,
+      1.7692493108955099
+    ],
+    "best_lag_native_frames": -0.3,
+    "ncc": 0.9544505304855623,
+    "note": "Displacement and RGB flow are observed; a 30 Hz capture history remains inferred. Native-frame NCC peak is not independent proof of synchronisation."
+  },
+  "stage1_calibration": {
+    "take": "001090",
+    "frame": 24,
+    "raw_bone_cv": [
+      0.022906902173217763,
+      0.06797604128854876,
+      0.08171398496560602,
+      0.17953331729349167,
+      0.12494092656166231
+    ],
+    "filtered_bone_cv": [
+      0.022780141870478728,
+      0.0700433753940001,
+      0.08088094703989039,
+      0.17978798121193015,
+      0.08522549893456223
+    ],
+    "note": "Final camera fit and raw-triangulation versus filtered trajectories. Not an isolated ablation of the bone prior."
+  },
+  "stage2_channels": {
+    "take": "001090",
+    "frame": 25,
+    "dimensions": [
+      32,
+      40,
+      4
+    ],
+    "rendering": "Source RGB frame with native-pixel overlays; active-hand zoom and other-hand inset",
+    "note": "Markers identify descriptor joints; root subtraction and palm scaling are computed features, not image warps. Velocity arrows show 3x two-frame displacements."
+  },
+  "abl_failure_case": {
+    "query_take": "011679",
+    "template_take": "019635",
+    "query_row": 5584,
+    "winner_column": 6004,
+    "query_frame": 30,
+    "template_frame": 31,
+    "yaw": 1.0,
+    "truth_rank": 2,
+    "largest_adverse_channel": "shape",
+    "rendering": "Original front RGB frames with native 2D pose overlays and hand close-ups",
+    "note": "Displayed poses are native observations, not projected templates pasted onto images. Retrieval still uses the 3D projection; frames are illustrative, not learned DTW correspondences."
+  }
+}

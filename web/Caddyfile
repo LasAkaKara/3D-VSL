@@ -1,0 +1,18 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+https://{$VSL_HTTPS_IP}:8443 {
+	bind {$VSL_HTTPS_IP}
+	tls internal
+	reverse_proxy 127.0.0.1:8765
+}
+
+http://{$VSL_HTTPS_IP}:8081 {
+	bind {$VSL_HTTPS_IP}
+	root * .runtime/https/public
+	header /vsl-studio-ca.crt Content-Type application/x-x509-ca-cert
+	file_server
+}
